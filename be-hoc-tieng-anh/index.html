@@ -40,6 +40,11 @@ img,svg{max-width:100%}
 .ic{width:22px;height:22px;flex:none;display:block}
 .muted{color:var(--mute)}
 button,.btn{font:inherit}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,label,select,input,summary,.wc,.wpic,.opt{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.btn,.nav a,.wpic,.fpic,.sppic,.opt,.abc a,.ttl,.dcard,.spk,.stars{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.btn:active,.spk:active,.opt:active:not(:disabled),.micbig:active,.abc a:active,.ttl:active,.dcard:active{transform:scale(.97)}
+.wpic:active .emo,.wpic:active .sw,.wpic:active .num{transform:scale(1.08)}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
 .top{background:var(--band);color:#fff;padding:14px max(4vw,16px) 0}
@@ -57,10 +62,17 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .nav-in{max-width:1180px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .nav-in::-webkit-scrollbar{display:none}
 .nav a{flex:none;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:9px 16px;border-radius:999px;min-height:44px;white-space:nowrap}
-.nav a:hover{background:rgba(255,255,255,.14)}
+@media (hover:hover){.nav a:hover{background:rgba(255,255,255,.14)}}
 .nav a[aria-current=page]{background:#fff;color:#15803d}
 
 main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,16px) 56px}
+@media (min-width:600px) and (max-width:1099px){
+.nav{padding:8px max(2vw,10px) 10px}
+.nav-in{gap:4px}
+.nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:7px 2px 6px;border-radius:16px;font-size:14px;line-height:1.1;min-height:58px}
+.nav a span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nav a .ic{width:24px;height:24px}
+}
 .vh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
 .sub{color:var(--mute);font-size:17px;margin-top:6px}
 .hemo{font-size:.9em}
@@ -76,9 +88,9 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 .back .ic{width:18px;height:18px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:999px;border:2px solid var(--acc);background:var(--panel);color:var(--acc);font-weight:800;font-size:16px;line-height:1.15;cursor:pointer;text-decoration:none;text-align:center}
-.btn:hover{background:var(--soft)}
+@media (hover:hover){.btn:hover{background:var(--soft)}}
 .btn.pri{background:var(--acc);color:var(--panel)}
-.btn.pri:hover{filter:brightness(1.08)}
+@media (hover:hover){.btn.pri:hover{filter:brightness(1.08)}}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.sm{min-height:38px;padding:5px 12px;font-size:15px}
 .btn[aria-pressed=true]{background:var(--acc);color:var(--panel)}
@@ -95,7 +107,7 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 .meter i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
 
 .ipa{font-family:"Segoe UI","Noto Sans","DejaVu Sans","Lucida Grande","Arial Unicode MS",sans-serif;color:var(--acc);text-decoration:none;font-size:16px;font-weight:600;border-bottom:1.5px dotted currentColor;letter-spacing:.01em;overflow-wrap:anywhere}
-.ipa:hover{border-bottom-style:solid}
+@media (hover:hover){.ipa:hover{border-bottom-style:solid}}
 .wb .ipa{align-self:flex-start}
 .ipa-s{font-family:"Segoe UI","Noto Sans","DejaVu Sans",sans-serif;color:var(--acc);font-weight:600}
 
@@ -108,7 +120,7 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 .wc{background:var(--panel);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s}
 .wc.on{border-color:var(--sun);box-shadow:0 0 0 4px var(--sun)}
 .wpic{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;border:0;background:var(--tint);font-size:68px;cursor:pointer;padding:0}
-.wpic:hover .emo,.wpic:hover .sw,.wpic:hover .num{transform:scale(1.08)}
+@media (hover:hover){.wpic:hover .emo,.wpic:hover .sw,.wpic:hover .num{transform:scale(1.08)}}
 .wpic .emo,.wpic .sw,.wpic .num{transition:transform .2s}
 .done{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--panel);display:grid;place-items:center}
 .done .ic{width:18px;height:18px}
@@ -152,7 +164,7 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 .hside{display:grid;gap:20px}
 .tl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
 .trow{width:100%;display:flex;align-items:center;gap:12px;border:2px solid transparent;background:transparent;border-radius:16px;padding:5px 8px 5px 5px;cursor:pointer;text-align:left;color:var(--ink)}
-.trow:hover{background:var(--soft)}
+@media (hover:hover){.trow:hover{background:var(--soft)}}
 .trow.cur{border-color:var(--acc);background:var(--soft)}
 .tp{width:52px;height:52px;border-radius:14px;background:var(--tint);display:grid;place-items:center;font-size:32px;flex:none}
 .tt{flex:1}.tt b{display:block;font:700 19px/1.1 "Baloo 2",Nunito,sans-serif}.tt small{color:var(--mute);font-size:15px;font-weight:600}
@@ -166,7 +178,7 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 
 .abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .abc a{display:grid;place-items:center;min-height:64px;border-radius:18px;background:var(--tint);color:var(--ink);text-decoration:none;font:800 28px/1 "Baloo 2",Nunito,sans-serif;border:2px solid transparent}
-.abc a:hover{border-color:var(--acc)}
+@media (hover:hover){.abc a:hover{border-color:var(--acc)}}
 .abc a[aria-current=true]{background:var(--acc);color:var(--panel)}
 .lp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:20px 0;background:var(--panel);border:2px solid var(--line);border-radius:28px;overflow:hidden}
 .lbig{background:var(--tint);font:800 clamp(96px,14vw,150px)/1 "Baloo 2",Nunito,sans-serif;padding:20px 34px 6px;display:flex;align-items:baseline;gap:6px;height:100%}
@@ -178,14 +190,14 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .ttl{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;background:var(--tint);border-radius:22px;padding:14px 16px;text-decoration:none;color:var(--ink);border:2px solid transparent;min-height:84px}
-.ttl:hover{border-color:var(--acc)}
+@media (hover:hover){.ttl:hover{border-color:var(--acc)}}
 .ttl .te{grid-row:1/3;font-size:44px;line-height:1}
 .ttl b{font:800 19px/1.15 "Baloo 2",Nunito,sans-serif;align-self:end}
 .ttl small{font-size:14px;color:var(--mute);font-weight:700;align-self:start}
 
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .dcard{display:flex;flex-direction:column;gap:2px;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:16px 18px;text-decoration:none;color:var(--ink)}
-.dcard:hover{border-color:var(--acc)}
+@media (hover:hover){.dcard:hover{border-color:var(--acc)}}
 .avs{font-size:34px;letter-spacing:4px;margin-bottom:6px}
 .dcard b{font:800 23px/1.1 "Baloo 2",Nunito,sans-serif}
 .dcard span{font-weight:700}
@@ -222,7 +234,7 @@ select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:v
 .qplay h2{font-size:24px;margin-bottom:6px}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:3px solid transparent;background:var(--tint,var(--soft));border-radius:22px;padding:14px 8px;min-height:150px;font-size:72px;cursor:pointer;color:var(--ink)}
-.opt:hover{border-color:var(--acc)}
+@media (hover:hover){.opt:hover{border-color:var(--acc)}}
 .opt .ol{font-size:16px;text-align:center;line-height:1.2}
 .opt .ol b{display:block;font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}
 .opt.right{border-color:var(--ok);box-shadow:0 0 0 4px var(--okbg)}
@@ -253,8 +265,8 @@ select{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:v
 .ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;overflow:auto}
 .ov[hidden]{display:none}
 .ovb{position:fixed;inset:0;background:rgba(6,28,14,.6)}
-.ov .fc{position:relative;width:min(900px,100%);max-height:calc(100vh - 32px);overflow:auto}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:min(92vw,520px);text-align:center;font-size:15px}
+.ov .fc{position:relative;width:min(900px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:min(92vw,520px);text-align:center;font-size:15px}
 .toast.on{opacity:1}
 .foot{margin-top:44px;padding-top:18px;border-top:2px dashed var(--line);color:var(--mute);font-size:15px;display:grid;gap:6px;max-width:900px}
 
@@ -297,7 +309,7 @@ main{padding:18px 14px 48px}
 .play{width:78px;height:78px}.play .ic{width:38px;height:38px}
 .qplay h2{font-size:20px}
 .ov{padding:8px;align-items:start}
-.ov .fc{max-height:calc(100vh - 16px)}
+.ov .fc{max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
 .vh .tgs{width:100%}
 .lg{display:none}
 .tg{font-size:14px;padding:5px 11px 5px 6px;min-height:38px}
@@ -321,7 +333,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-
 input[type=file]{font:inherit;font-size:15px;color:var(--ink);margin-top:4px;max-width:100%}
 .err{color:var(--bad);font-weight:700;min-height:1.4em;margin:6px 0 4px;font-size:15px}
 .btn.danger{border-color:var(--bad);color:var(--bad)}
-.btn.danger:hover{background:var(--badbg)}
+@media (hover:hover){.btn.danger:hover{background:var(--badbg)}}
 .btn:disabled{opacity:.5;cursor:default}
 .row.end{justify-content:flex-end}
 .qs .ic{display:inline;width:18px;height:18px;vertical-align:-3px;color:var(--sun)}
@@ -333,7 +345,7 @@ input[type=file]{font:inherit;font-size:15px;color:var(--ink);margin-top:4px;max
 .cw .btn{min-height:34px;padding:4px 10px;font-size:14px}
 .cw .dz{color:var(--bad)}
 .modal{position:fixed;inset:0;z-index:90;background:rgba(6,28,14,.6);display:grid;place-items:center;padding:16px}
-.mbox{width:min(480px,100%);display:grid;gap:12px;max-height:90vh;overflow:auto}
+.mbox{width:min(480px,100%);display:grid;gap:12px;max-height:90vh;max-height:90dvh;overflow:auto}
 .mbox textarea{min-height:160px;font-size:13px;resize:vertical}
 
 .wel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:10px}
@@ -414,7 +426,7 @@ input[type=file]{font:inherit;font-size:15px;color:var(--ink);margin-top:4px;max
 .htab{font-size:14px}.htab th,.htab td{padding:7px 4px}
 }
 .out{display:flex;align-items:center;gap:6px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 14px 6px 10px;min-height:44px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
-.out:hover{background:rgba(255,255,255,.14)}
+@media (hover:hover){.out:hover{background:rgba(255,255,255,.14)}}
 .out svg{width:20px;height:20px}
 .pw{display:flex;gap:6px}
 .pw input{flex:1}
@@ -1741,6 +1753,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const I = {
+  copy:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   spk:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h4l5.2 4.2V5L7.5 9.2h-4z" fill="currentColor"/><path d="M16 8.6a4.6 4.6 0 0 1 0 6.8M18.6 6a8.2 8.2 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   mic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   star:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" fill="currentColor"/></svg>',
@@ -1971,9 +1984,12 @@ const SS = window.speechSynthesis || null;
 let VOICES = [];
 const loadV = () => { try { VOICES = SS ? SS.getVoices() : []; } catch(e){ VOICES = []; } };
 if(SS){ loadV(); try { SS.addEventListener('voiceschanged', loadV); } catch(e){} }
+// iPad, iPhone, Mac có sẵn nhiều giọng "vui" (Albert, Bubbles, Zarvox…) và giọng máy Eloquence: không dùng cho bé
+const BADV = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b|eloquence|novelty/i;
 function pickVoice(){
-  const en = VOICES.filter(v => /^en[-_]/i.test(v.lang));
-  return en.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Ava|Allison|Natural|Zira/i.test(v.name)) || en.find(v => /en[-_]US/i.test(v.lang)) || en[0] || null;
+  const en = VOICES.filter(v => /^en[-_]/i.test(v.lang) && !BADV.test(v.name + ' ' + (v.voiceURI || ''))), us = en.filter(v => /en[-_]US/i.test(v.lang));
+  return us.find(v => /Samantha|Google US|Aria|Jenny|Ava|Allison|Natural|Zira/i.test(v.name)) || us.find(v => /Enhanced|Premium|Siri/i.test(v.name + ' ' + (v.voiceURI || ''))) || us[0] ||
+    en.find(v => /Daniel|Karen|Moira|Tessa|Serena|Kate|Google UK/i.test(v.name)) || en[0] || null;
 }
 const canSay = () => !!((TTS && !TTS_OFF) || SS);
 const VNAME = ['airy', 'buttery', 'rounded'];
@@ -2072,6 +2088,11 @@ const say = (t, k, v) => sayList([{t, k, v}]);
 /* ---------- Nói: chuyển giọng nói của bé thành chữ rồi so với câu mẫu ---------- */
 const dictOK = () => !!DICT && !DICT_OFF;
 const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+const UA = navigator.userAgent || '';
+const IOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);   // iPad mới báo là Mac
+const IOS_OTHER = IOS && /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo|Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|TikTok|MicroMessenger/i.test(UA);
+const STANDALONE = (() => { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch(e){ return false; } })();
+let DICT_WHY = '';   // vì sao micro không dùng được: other | none | not_granted | no_service | timeout
 const PAGES_URL = 'https://nguyenlykt305-ops.github.io/be-hoc-tieng-anh/';
 /* Ngoài Claude (GitHub Pages): dùng nhận giọng nói của trình duyệt, cùng cách gọi với dictation của Claude */
 function webDict(){
@@ -2094,7 +2115,7 @@ function webDict(){
           if(part && h.p) h.p({text:part});
           if(fin && h.f) h.f({text:fin});
         };
-        rec.onerror = e => { err = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'not_granted' : (e.error || 'error'); if(!started) rej({code:err}); };
+        rec.onerror = e => { err = e.error === 'not-allowed' ? 'not_granted' : e.error === 'service-not-allowed' ? 'no_service' : (e.error || 'error'); if(!started) rej({code:err}); };
         rec.onend = () => { const r = rec; rec = null; if(r){ r.onresult = r.onerror = r.onend = r.onstart = null; } recEndAt = Date.now(); needKick = true; asSet('playback'); if(started && h.s) h.s({state:'idle', reason:err || 'stopped'}); };
         try { rec.start(); } catch(e){ rej({code:'unavailable'}); }
       });
@@ -2106,7 +2127,7 @@ function bindDict(){
   try {
     DICT.onPartial(({text}) => { if(REC){ REC.partial = text || ''; recPaint(); } });
     DICT.onFinal(({text}) => { if(REC){ REC.final += (REC.final ? ' ' : '') + (text || ''); REC.partial = ''; recPaint(); clearTimeout(REC.t2); REC.t2 = setTimeout(recStop, 600); } });
-    DICT.onState(({state, reason}) => { if(reason === 'not_granted'){ DICT_OFF = true; toast('Máy chưa cho phép dùng micro. Bật quyền micro cho trình duyệt rồi thử lại nhé.'); } if(state === 'idle'){ recEndAt = Date.now(); needKick = true; } if(!REC) return; if(state === 'listening'){ REC.on = true; } else if(state === 'idle'){ if(REC.on && !DICT_OFF) recDone(); else { REC = null; render(); } } });
+    DICT.onState(({state, reason}) => { if(reason === 'not_granted' || reason === 'no_service'){ micOff(reason); } if(state === 'idle'){ recEndAt = Date.now(); needKick = true; } if(!REC) return; if(state === 'listening'){ recOn(REC); } else if(state === 'idle'){ if(REC.on && !DICT_OFF) recDone(); else { REC = null; render(); } } });
   } catch(e){ DICT = null; }
 }
 function recStop(){ try { const p = DICT && DICT.stop(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
@@ -2117,15 +2138,40 @@ function recStart(text, key){
   REC = {text, key, final:'', partial:'', on:false};
   let p;
   try { p = DICT.start(); } catch(e){ REC = null; toast('Chưa bật được micro. Thử lại nhé.'); return; }
-  Promise.resolve(p).catch(e => {
-    const c = e && e.code;
-    if(c === 'not_granted'){ DICT_OFF = true; toast('Micro chưa được cho phép. Bé nghe mẫu và nói theo, bố mẹ chấm giúp nhé.'); }
-    else if(c !== 'dismissed') toast('Chưa bật được micro. Thử lại nhé.');
-    REC = null; render();
-  });
   const r0 = REC;
-  REC.t1 = setTimeout(() => { recStop(); setTimeout(() => { if(REC === r0){ r0.on = true; recDone(); } }, 1500); }, 9000);
+  Promise.resolve(p).then(() => { if(REC === r0) recOn(r0); }, e => {
+    const c = e && e.code;
+    if(REC === r0){ clearTimeout(r0.t1); REC = null; }
+    if(c === 'not_granted' || c === 'no_service') micOff(c);
+    else if(c !== 'dismissed') toast('Chưa bật được micro. Thử lại nhé.');
+    render();
+  });
+  // iPad/iPhone trong trình duyệt khác Safari: micro có thể không bao giờ bật, cũng không báo lỗi
+  REC.t1 = setTimeout(() => { if(REC !== r0 || r0.on) return; recStop(); REC = null; micOff('timeout'); render(); }, 12000);
   S.res = null; render();
+}
+function recOn(r){
+  if(r.on) return;
+  r.on = true; clearTimeout(r.t1);
+  r.t1 = setTimeout(() => { recStop(); setTimeout(() => { if(REC === r) recDone(); }, 1500); }, 9000);
+}
+function micOff(why){
+  DICT_OFF = true; DICT_WHY = why;
+  toast((why === 'not_granted' ? 'Micro chưa được cho phép. ' : 'Micro chưa dùng được ở đây. ') + (S.view === 'luyen-noi' && !S.fc ? 'Xem cách bật ngay bên dưới nhé.' : 'Vào trang Luyện nói để xem cách bật nhé.'));
+}
+function micHint(){
+  const url = IN_CLAUDE ? PAGES_URL : location.href.split('#')[0];
+  const copy = '<button type="button" class="btn sm" data-act="copy-url" data-u="' + esc(url) + '">' + I.copy + 'Chép đường dẫn</button>';
+  const retry = DICT && DICT_OFF ? '<button type="button" class="btn sm" data-act="mic-retry">' + I.mic + 'Thử lại micro</button>' : '';
+  let t, b = '';
+  if(IN_CLAUDE){ t = 'Trong Claude, micro chỉ dùng được trên máy tính (Chrome, Edge hoặc ứng dụng Claude). Trên iPad và điện thoại, mở <a href="' + PAGES_URL + '" target="_blank" rel="noopener">bản trên GitHub</a> để luyện nói bằng micro (iPad, iPhone thì mở bằng Safari).'; }
+  else if(DICT_WHY === 'other'){ t = 'Trên iPad và iPhone, micro chỉ nghe được khi mở trang bằng Safari. Bấm chép đường dẫn rồi dán vào Safari nhé.'; b = copy; }
+  else if(IOS && STANDALONE && (DICT_WHY === 'no_service' || DICT_WHY === 'timeout')){ t = 'Khi mở từ biểu tượng trên màn hình chính, iPad chưa cho dùng micro. Mở trang bằng Safari để luyện nói nhé.'; b = copy + retry; }
+  else if(DICT_WHY === 'no_service'){ t = IOS ? 'iPad chưa bật Đọc chính tả. Vào Cài đặt › Cài đặt chung › Bàn phím, bật Đọc chính tả, rồi bấm Thử lại micro.' : 'Máy chưa bật dịch vụ nhận giọng nói. Thử lại sau nhé.'; b = retry; }
+  else if(DICT_WHY === 'not_granted'){ t = IOS ? 'Safari chưa được dùng micro. Vào Cài đặt › Safari › Micrô (máy mới: Cài đặt › Ứng dụng › Safari › Micrô), chọn Hỏi hoặc Cho phép, rồi bấm Thử lại micro.' : 'Trình duyệt chưa được dùng micro. Bấm biểu tượng cạnh địa chỉ trang, cho phép Micro, rồi bấm Thử lại micro.'; b = retry; }
+  else if(DICT_WHY === 'timeout'){ t = IOS ? 'Micro chưa bật được. Kiểm tra Safari đã được dùng micro và iPad đã bật Đọc chính tả (Cài đặt › Cài đặt chung › Bàn phím), rồi bấm Thử lại micro. Nếu đang mở trang trong ứng dụng khác, hãy mở bằng Safari.' : 'Micro chưa chạy được trên trình duyệt này. Thử Chrome hoặc Edge nhé.'; b = (IOS ? copy : '') + retry; }
+  else { t = IOS ? 'Safari trên máy này chưa nghe được giọng nói (cần iPadOS hoặc iOS 14.5 trở lên).' : 'Trình duyệt này chưa nghe được giọng nói. Dùng Chrome hoặc Edge trên máy tính, Chrome trên Android, Safari trên iPad và iPhone.'; }
+  return '<p class="hint">' + t + ' Bé nói to theo mẫu, bố mẹ chấm giúp:</p>' + (b ? '<div class="row">' + b + '</div>' : '');
 }
 function recPaint(){ const el = document.getElementById('rec-live'); if(el && REC) el.textContent = (REC.final + ' ' + REC.partial).trim() || 'Bé nói to và rõ nhé…'; }
 function recDone(){
@@ -2459,7 +2505,7 @@ function vSpeak(){
     (best ? '<p class="muted best">Lần tốt nhất: ' + starRow(best.b) + '</p>' : '') +
     '<div class="row">' + (canSay() ? '<button type="button" class="btn" data-act="say" data-t="' + esc(it.en) + '" data-pl="spm">' + I.spk + 'Nghe mẫu</button>' : '') + '</div>' +
     (dictOK() ? '<button type="button" class="micbig' + (REC && REC.key === key ? ' rec' : '') + '" data-act="mic" data-t="' + esc(it.en) + '" data-k="' + esc(key) + '"><i>' + I.mic + '</i>' + (REC && REC.key === key ? 'Đang nghe… bấm để dừng' : 'Bấm rồi nói') + '</button>'
-      : '<p class="hint">' + (IN_CLAUDE ? 'Trong Claude, micro chỉ dùng được trên máy tính (Chrome, Edge hoặc ứng dụng Claude). Trên điện thoại, mở <a href="' + PAGES_URL + '" target="_blank" rel="noopener">bản trên GitHub</a> để luyện nói bằng micro.' : 'Trình duyệt này chưa nghe được giọng nói. Thử Chrome trên Android hoặc Safari trên iPhone.') + ' Bé nói to theo mẫu, bố mẹ chấm giúp:</p><div class="row"><button type="button" class="btn pri" data-act="sp-self" data-v="3" data-k="' + esc(key) + '">' + I.star + 'Bé nói đúng rồi</button><button type="button" class="btn" data-act="sp-self" data-v="1" data-k="' + esc(key) + '">Chưa đúng, nói lại</button></div>') +
+      : micHint() + '<div class="row"><button type="button" class="btn pri" data-act="sp-self" data-v="3" data-k="' + esc(key) + '">' + I.star + 'Bé nói đúng rồi</button><button type="button" class="btn" data-act="sp-self" data-v="1" data-k="' + esc(key) + '">Chưa đúng, nói lại</button></div>') +
     resBox(key) +
     '<div class="fnav"><button type="button" class="btn ghost" data-act="sp-go" data-d="-1"' + (P.i ? '' : ' disabled') + '>' + I.prev + 'Trước</button><button type="button" class="btn pri" data-act="sp-go" data-d="1">' + (P.i + 1 < n ? 'Tiếp' : 'Xong') + I.next + '</button></div></div></section>';
 }
@@ -2630,7 +2676,9 @@ function render(){
   kid.innerHTML = '<span class="kav emo" aria-hidden="true">' + esc(S.acc.av) + '</span><span class="knm">' + esc(S.acc.name) + '</span>';
   kid.setAttribute('aria-current', S.view === 'ho-so' ? 'page' : 'false');
   m.innerHTML = notice + (VIEWS[S.view] || vHome)() + FOOT;
-  $('#nav').innerHTML = NAV.filter(n => !n[3] || isParent()).map(n => '<a href="#' + n[0] + '"' + (S.view === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + n[1] + '</a>').join('');
+  $('#nav').innerHTML = NAV.filter(n => !n[3] || isParent()).map(n => '<a href="#' + n[0] + '"' + (S.view === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + '<span>' + n[1] + '</span></a>').join('');
+  { const nv = $('#nav'), cur = nv && nv.querySelector('[aria-current]');   // màn hẹp (điện thoại, iPad chia đôi): cuộn cho mục đang mở hiện ra
+    if(cur && nv.scrollWidth > nv.clientWidth + 2){ const l = cur.offsetLeft - nv.offsetLeft, r = l + cur.offsetWidth; if(l < nv.scrollLeft || r > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = Math.max(0, l - (nv.clientWidth - cur.offsetWidth) / 2); } }
   $('#stars b').textContent = D.stars || 0;
   renderOv();
   if(S.plKey) markPl(S.plKey);
@@ -2796,6 +2844,12 @@ const ACT = {};
 ACT.say = a => { const k = a.dataset.pl; let live = true; try { live = !SS || SS.speaking || (TTS && !TTS_OFF); } catch(e){} if(S.plKey && S.plKey === k && live){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0); act(); };
 ACT.tog = a => { const k = a.dataset.k; D[k] = D[k] ? 0 : 1; save(); render(); };
 ACT.open = a => { const id = a.dataset.w, list = S.ctx.includes(id) ? S.ctx.slice() : [id]; S.fc = {list, i:list.indexOf(id)}; S.res = null; renderOv(); say(WMAP[id].en, 'f' + id); act(); };
+ACT['mic-retry'] = () => { DICT_OFF = false; DICT_WHY = ''; render(); };
+ACT['copy-url'] = a => {
+  const u = a.dataset.u, ok = () => toast('Đã chép đường dẫn. Mở Safari, chạm vào thanh địa chỉ và dán nhé.');
+  try { navigator.clipboard.writeText(u).then(ok, () => ask({title:'Đường dẫn trang', text:'Chép đường dẫn này rồi dán vào Safari:', area:u, copy:u, ok:'Xong', cancel:'Đóng'})); }
+  catch(e){ ask({title:'Đường dẫn trang', text:'Chép đường dẫn này rồi dán vào Safari:', area:u, copy:u, ok:'Xong', cancel:'Đóng'}); }
+};
 ACT.close = () => { S.fc = null; S.res = null; if(REC) recStop(); stopSay(); render(); };
 ACT['fc-go'] = a => {
   const d = +a.dataset.d;
@@ -2922,7 +2976,7 @@ window.addEventListener('hashchange', () => {
 /* ---------- Khởi động ---------- */
 (async () => {
   route(); render();
-  if(!IN_CLAUDE){ DICT = webDict(); if(DICT) bindDict(); }
+  if(!IN_CLAUDE){ if(IOS_OTHER) DICT_WHY = 'other'; else { DICT = webDict(); if(DICT) bindDict(); else DICT_WHY = 'none'; } }
   if(IN_CLAUDE){
     Promise.all([window.claude.use('tts').catch(() => null), window.claude.use('dictation').catch(() => null)]).then(([t, d]) => {
       TTS = t || null; DICT = d || null;

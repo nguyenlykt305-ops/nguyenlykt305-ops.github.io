@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const I = {
+  copy:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.5v-.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   spk:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.2v5.6h4l5.2 4.2V5L7.5 9.2h-4z" fill="currentColor"/><path d="M16 8.6a4.6 4.6 0 0 1 0 6.8M18.6 6a8.2 8.2 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   mic:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
   star:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" fill="currentColor"/></svg>',
@@ -233,9 +234,12 @@ const SS = window.speechSynthesis || null;
 let VOICES = [];
 const loadV = () => { try { VOICES = SS ? SS.getVoices() : []; } catch(e){ VOICES = []; } };
 if(SS){ loadV(); try { SS.addEventListener('voiceschanged', loadV); } catch(e){} }
+// iPad, iPhone, Mac có sẵn nhiều giọng "vui" (Albert, Bubbles, Zarvox…) và giọng máy Eloquence: không dùng cho bé
+const BADV = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Deranged|Hysterical|Fred|Junior|Kathy|Ralph|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b|eloquence|novelty/i;
 function pickVoice(){
-  const en = VOICES.filter(v => /^en[-_]/i.test(v.lang));
-  return en.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Google US|Aria|Jenny|Ava|Allison|Natural|Zira/i.test(v.name)) || en.find(v => /en[-_]US/i.test(v.lang)) || en[0] || null;
+  const en = VOICES.filter(v => /^en[-_]/i.test(v.lang) && !BADV.test(v.name + ' ' + (v.voiceURI || ''))), us = en.filter(v => /en[-_]US/i.test(v.lang));
+  return us.find(v => /Samantha|Google US|Aria|Jenny|Ava|Allison|Natural|Zira/i.test(v.name)) || us.find(v => /Enhanced|Premium|Siri/i.test(v.name + ' ' + (v.voiceURI || ''))) || us[0] ||
+    en.find(v => /Daniel|Karen|Moira|Tessa|Serena|Kate|Google UK/i.test(v.name)) || en[0] || null;
 }
 const canSay = () => !!((TTS && !TTS_OFF) || SS);
 const VNAME = ['airy', 'buttery', 'rounded'];
@@ -334,6 +338,11 @@ const say = (t, k, v) => sayList([{t, k, v}]);
 /* ---------- Nói: chuyển giọng nói của bé thành chữ rồi so với câu mẫu ---------- */
 const dictOK = () => !!DICT && !DICT_OFF;
 const IN_CLAUDE = !!(window.claude && typeof window.claude.use === 'function');
+const UA = navigator.userAgent || '';
+const IOS = /iPad|iPhone|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);   // iPad mới báo là Mac
+const IOS_OTHER = IOS && /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|YaBrowser|DuckDuckGo|Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|TikTok|MicroMessenger/i.test(UA);
+const STANDALONE = (() => { try { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches; } catch(e){ return false; } })();
+let DICT_WHY = '';   // vì sao micro không dùng được: other | none | not_granted | no_service | timeout
 const PAGES_URL = 'https://nguyenlykt305-ops.github.io/be-hoc-tieng-anh/';
 /* Ngoài Claude (GitHub Pages): dùng nhận giọng nói của trình duyệt, cùng cách gọi với dictation của Claude */
 function webDict(){
@@ -356,7 +365,7 @@ function webDict(){
           if(part && h.p) h.p({text:part});
           if(fin && h.f) h.f({text:fin});
         };
-        rec.onerror = e => { err = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'not_granted' : (e.error || 'error'); if(!started) rej({code:err}); };
+        rec.onerror = e => { err = e.error === 'not-allowed' ? 'not_granted' : e.error === 'service-not-allowed' ? 'no_service' : (e.error || 'error'); if(!started) rej({code:err}); };
         rec.onend = () => { const r = rec; rec = null; if(r){ r.onresult = r.onerror = r.onend = r.onstart = null; } recEndAt = Date.now(); needKick = true; asSet('playback'); if(started && h.s) h.s({state:'idle', reason:err || 'stopped'}); };
         try { rec.start(); } catch(e){ rej({code:'unavailable'}); }
       });
@@ -368,7 +377,7 @@ function bindDict(){
   try {
     DICT.onPartial(({text}) => { if(REC){ REC.partial = text || ''; recPaint(); } });
     DICT.onFinal(({text}) => { if(REC){ REC.final += (REC.final ? ' ' : '') + (text || ''); REC.partial = ''; recPaint(); clearTimeout(REC.t2); REC.t2 = setTimeout(recStop, 600); } });
-    DICT.onState(({state, reason}) => { if(reason === 'not_granted'){ DICT_OFF = true; toast('Máy chưa cho phép dùng micro. Bật quyền micro cho trình duyệt rồi thử lại nhé.'); } if(state === 'idle'){ recEndAt = Date.now(); needKick = true; } if(!REC) return; if(state === 'listening'){ REC.on = true; } else if(state === 'idle'){ if(REC.on && !DICT_OFF) recDone(); else { REC = null; render(); } } });
+    DICT.onState(({state, reason}) => { if(reason === 'not_granted' || reason === 'no_service'){ micOff(reason); } if(state === 'idle'){ recEndAt = Date.now(); needKick = true; } if(!REC) return; if(state === 'listening'){ recOn(REC); } else if(state === 'idle'){ if(REC.on && !DICT_OFF) recDone(); else { REC = null; render(); } } });
   } catch(e){ DICT = null; }
 }
 function recStop(){ try { const p = DICT && DICT.stop(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
@@ -379,15 +388,40 @@ function recStart(text, key){
   REC = {text, key, final:'', partial:'', on:false};
   let p;
   try { p = DICT.start(); } catch(e){ REC = null; toast('Chưa bật được micro. Thử lại nhé.'); return; }
-  Promise.resolve(p).catch(e => {
-    const c = e && e.code;
-    if(c === 'not_granted'){ DICT_OFF = true; toast('Micro chưa được cho phép. Bé nghe mẫu và nói theo, bố mẹ chấm giúp nhé.'); }
-    else if(c !== 'dismissed') toast('Chưa bật được micro. Thử lại nhé.');
-    REC = null; render();
-  });
   const r0 = REC;
-  REC.t1 = setTimeout(() => { recStop(); setTimeout(() => { if(REC === r0){ r0.on = true; recDone(); } }, 1500); }, 9000);
+  Promise.resolve(p).then(() => { if(REC === r0) recOn(r0); }, e => {
+    const c = e && e.code;
+    if(REC === r0){ clearTimeout(r0.t1); REC = null; }
+    if(c === 'not_granted' || c === 'no_service') micOff(c);
+    else if(c !== 'dismissed') toast('Chưa bật được micro. Thử lại nhé.');
+    render();
+  });
+  // iPad/iPhone trong trình duyệt khác Safari: micro có thể không bao giờ bật, cũng không báo lỗi
+  REC.t1 = setTimeout(() => { if(REC !== r0 || r0.on) return; recStop(); REC = null; micOff('timeout'); render(); }, 12000);
   S.res = null; render();
+}
+function recOn(r){
+  if(r.on) return;
+  r.on = true; clearTimeout(r.t1);
+  r.t1 = setTimeout(() => { recStop(); setTimeout(() => { if(REC === r) recDone(); }, 1500); }, 9000);
+}
+function micOff(why){
+  DICT_OFF = true; DICT_WHY = why;
+  toast((why === 'not_granted' ? 'Micro chưa được cho phép. ' : 'Micro chưa dùng được ở đây. ') + (S.view === 'luyen-noi' && !S.fc ? 'Xem cách bật ngay bên dưới nhé.' : 'Vào trang Luyện nói để xem cách bật nhé.'));
+}
+function micHint(){
+  const url = IN_CLAUDE ? PAGES_URL : location.href.split('#')[0];
+  const copy = '<button type="button" class="btn sm" data-act="copy-url" data-u="' + esc(url) + '">' + I.copy + 'Chép đường dẫn</button>';
+  const retry = DICT && DICT_OFF ? '<button type="button" class="btn sm" data-act="mic-retry">' + I.mic + 'Thử lại micro</button>' : '';
+  let t, b = '';
+  if(IN_CLAUDE){ t = 'Trong Claude, micro chỉ dùng được trên máy tính (Chrome, Edge hoặc ứng dụng Claude). Trên iPad và điện thoại, mở <a href="' + PAGES_URL + '" target="_blank" rel="noopener">bản trên GitHub</a> để luyện nói bằng micro (iPad, iPhone thì mở bằng Safari).'; }
+  else if(DICT_WHY === 'other'){ t = 'Trên iPad và iPhone, micro chỉ nghe được khi mở trang bằng Safari. Bấm chép đường dẫn rồi dán vào Safari nhé.'; b = copy; }
+  else if(IOS && STANDALONE && (DICT_WHY === 'no_service' || DICT_WHY === 'timeout')){ t = 'Khi mở từ biểu tượng trên màn hình chính, iPad chưa cho dùng micro. Mở trang bằng Safari để luyện nói nhé.'; b = copy + retry; }
+  else if(DICT_WHY === 'no_service'){ t = IOS ? 'iPad chưa bật Đọc chính tả. Vào Cài đặt › Cài đặt chung › Bàn phím, bật Đọc chính tả, rồi bấm Thử lại micro.' : 'Máy chưa bật dịch vụ nhận giọng nói. Thử lại sau nhé.'; b = retry; }
+  else if(DICT_WHY === 'not_granted'){ t = IOS ? 'Safari chưa được dùng micro. Vào Cài đặt › Safari › Micrô (máy mới: Cài đặt › Ứng dụng › Safari › Micrô), chọn Hỏi hoặc Cho phép, rồi bấm Thử lại micro.' : 'Trình duyệt chưa được dùng micro. Bấm biểu tượng cạnh địa chỉ trang, cho phép Micro, rồi bấm Thử lại micro.'; b = retry; }
+  else if(DICT_WHY === 'timeout'){ t = IOS ? 'Micro chưa bật được. Kiểm tra Safari đã được dùng micro và iPad đã bật Đọc chính tả (Cài đặt › Cài đặt chung › Bàn phím), rồi bấm Thử lại micro. Nếu đang mở trang trong ứng dụng khác, hãy mở bằng Safari.' : 'Micro chưa chạy được trên trình duyệt này. Thử Chrome hoặc Edge nhé.'; b = (IOS ? copy : '') + retry; }
+  else { t = IOS ? 'Safari trên máy này chưa nghe được giọng nói (cần iPadOS hoặc iOS 14.5 trở lên).' : 'Trình duyệt này chưa nghe được giọng nói. Dùng Chrome hoặc Edge trên máy tính, Chrome trên Android, Safari trên iPad và iPhone.'; }
+  return '<p class="hint">' + t + ' Bé nói to theo mẫu, bố mẹ chấm giúp:</p>' + (b ? '<div class="row">' + b + '</div>' : '');
 }
 function recPaint(){ const el = document.getElementById('rec-live'); if(el && REC) el.textContent = (REC.final + ' ' + REC.partial).trim() || 'Bé nói to và rõ nhé…'; }
 function recDone(){
@@ -721,7 +755,7 @@ function vSpeak(){
     (best ? '<p class="muted best">Lần tốt nhất: ' + starRow(best.b) + '</p>' : '') +
     '<div class="row">' + (canSay() ? '<button type="button" class="btn" data-act="say" data-t="' + esc(it.en) + '" data-pl="spm">' + I.spk + 'Nghe mẫu</button>' : '') + '</div>' +
     (dictOK() ? '<button type="button" class="micbig' + (REC && REC.key === key ? ' rec' : '') + '" data-act="mic" data-t="' + esc(it.en) + '" data-k="' + esc(key) + '"><i>' + I.mic + '</i>' + (REC && REC.key === key ? 'Đang nghe… bấm để dừng' : 'Bấm rồi nói') + '</button>'
-      : '<p class="hint">' + (IN_CLAUDE ? 'Trong Claude, micro chỉ dùng được trên máy tính (Chrome, Edge hoặc ứng dụng Claude). Trên điện thoại, mở <a href="' + PAGES_URL + '" target="_blank" rel="noopener">bản trên GitHub</a> để luyện nói bằng micro.' : 'Trình duyệt này chưa nghe được giọng nói. Thử Chrome trên Android hoặc Safari trên iPhone.') + ' Bé nói to theo mẫu, bố mẹ chấm giúp:</p><div class="row"><button type="button" class="btn pri" data-act="sp-self" data-v="3" data-k="' + esc(key) + '">' + I.star + 'Bé nói đúng rồi</button><button type="button" class="btn" data-act="sp-self" data-v="1" data-k="' + esc(key) + '">Chưa đúng, nói lại</button></div>') +
+      : micHint() + '<div class="row"><button type="button" class="btn pri" data-act="sp-self" data-v="3" data-k="' + esc(key) + '">' + I.star + 'Bé nói đúng rồi</button><button type="button" class="btn" data-act="sp-self" data-v="1" data-k="' + esc(key) + '">Chưa đúng, nói lại</button></div>') +
     resBox(key) +
     '<div class="fnav"><button type="button" class="btn ghost" data-act="sp-go" data-d="-1"' + (P.i ? '' : ' disabled') + '>' + I.prev + 'Trước</button><button type="button" class="btn pri" data-act="sp-go" data-d="1">' + (P.i + 1 < n ? 'Tiếp' : 'Xong') + I.next + '</button></div></div></section>';
 }
@@ -892,7 +926,9 @@ function render(){
   kid.innerHTML = '<span class="kav emo" aria-hidden="true">' + esc(S.acc.av) + '</span><span class="knm">' + esc(S.acc.name) + '</span>';
   kid.setAttribute('aria-current', S.view === 'ho-so' ? 'page' : 'false');
   m.innerHTML = notice + (VIEWS[S.view] || vHome)() + FOOT;
-  $('#nav').innerHTML = NAV.filter(n => !n[3] || isParent()).map(n => '<a href="#' + n[0] + '"' + (S.view === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + n[1] + '</a>').join('');
+  $('#nav').innerHTML = NAV.filter(n => !n[3] || isParent()).map(n => '<a href="#' + n[0] + '"' + (S.view === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + '<span>' + n[1] + '</span></a>').join('');
+  { const nv = $('#nav'), cur = nv && nv.querySelector('[aria-current]');   // màn hẹp (điện thoại, iPad chia đôi): cuộn cho mục đang mở hiện ra
+    if(cur && nv.scrollWidth > nv.clientWidth + 2){ const l = cur.offsetLeft - nv.offsetLeft, r = l + cur.offsetWidth; if(l < nv.scrollLeft || r > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = Math.max(0, l - (nv.clientWidth - cur.offsetWidth) / 2); } }
   $('#stars b').textContent = D.stars || 0;
   renderOv();
   if(S.plKey) markPl(S.plKey);
@@ -1058,6 +1094,12 @@ const ACT = {};
 ACT.say = a => { const k = a.dataset.pl; let live = true; try { live = !SS || SS.speaking || (TTS && !TTS_OFF); } catch(e){} if(S.plKey && S.plKey === k && live){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0); act(); };
 ACT.tog = a => { const k = a.dataset.k; D[k] = D[k] ? 0 : 1; save(); render(); };
 ACT.open = a => { const id = a.dataset.w, list = S.ctx.includes(id) ? S.ctx.slice() : [id]; S.fc = {list, i:list.indexOf(id)}; S.res = null; renderOv(); say(WMAP[id].en, 'f' + id); act(); };
+ACT['mic-retry'] = () => { DICT_OFF = false; DICT_WHY = ''; render(); };
+ACT['copy-url'] = a => {
+  const u = a.dataset.u, ok = () => toast('Đã chép đường dẫn. Mở Safari, chạm vào thanh địa chỉ và dán nhé.');
+  try { navigator.clipboard.writeText(u).then(ok, () => ask({title:'Đường dẫn trang', text:'Chép đường dẫn này rồi dán vào Safari:', area:u, copy:u, ok:'Xong', cancel:'Đóng'})); }
+  catch(e){ ask({title:'Đường dẫn trang', text:'Chép đường dẫn này rồi dán vào Safari:', area:u, copy:u, ok:'Xong', cancel:'Đóng'}); }
+};
 ACT.close = () => { S.fc = null; S.res = null; if(REC) recStop(); stopSay(); render(); };
 ACT['fc-go'] = a => {
   const d = +a.dataset.d;
@@ -1184,7 +1226,7 @@ window.addEventListener('hashchange', () => {
 /* ---------- Khởi động ---------- */
 (async () => {
   route(); render();
-  if(!IN_CLAUDE){ DICT = webDict(); if(DICT) bindDict(); }
+  if(!IN_CLAUDE){ if(IOS_OTHER) DICT_WHY = 'other'; else { DICT = webDict(); if(DICT) bindDict(); else DICT_WHY = 'none'; } }
   if(IN_CLAUDE){
     Promise.all([window.claude.use('tts').catch(() => null), window.claude.use('dictation').catch(() => null)]).then(([t, d]) => {
       TTS = t || null; DICT = d || null;
