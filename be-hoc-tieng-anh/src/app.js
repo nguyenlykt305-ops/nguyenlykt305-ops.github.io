@@ -814,6 +814,18 @@ function vReport(){
 /* ---------- Trang: Đăng nhập, Hồ sơ, Quản lý ---------- */
 const AVS = ['🐱', '🐶', '🐰', '🐼', '🦊', '🐸', '🦁', '🐵', '🐻', '🐧', '👩', '👨'];
 const ROLE = {kid:'Bé', parent:'Quản lý'};
+// Tài khoản quản trị mặc định của hệ thống: tự tạo khi chưa có, có quyền quản lý và tạo tài khoản, không xoá được
+const ADMIN_U = 'admin', ADMIN_PW = '133456';
+const isSys = a => !!a && a.u === ADMIN_U;
+const roleName = a => isSys(a) ? 'Quản trị' : ROLE[a.role] || ROLE.kid;
+const defPwNote = () => S.defPw ? '<p class="warn" role="note"><span>Tài khoản <b>admin</b> đang dùng mật khẩu mặc định. Bé nào biết mật khẩu này cũng vào được mục Quản lý, nên <a href="#ho-so">đổi mật khẩu</a> ngay nhé.</span></p>' : '';
+async function ensureAdmin(users){
+  if(users.some(isSys)) return;
+  try {
+    const acc = await makeAccount({name:ADMIN_U, u:ADMIN_U, p:ADMIN_PW, role:'parent', av:'🛡️', sys:1});
+    users.push(acc);
+  } catch(e){ /* không ghi được (trình duyệt cũ hoặc chỉ có quyền xem): dùng màn tạo tài khoản đầu tiên */ }
+}
 const avPick = (name, cur) => '<fieldset class="avp"><legend>Hình đại diện</legend>' + AVS.map((a, i) => '<label><input type="radio" name="' + name + '" value="' + a + '"' + ((cur ? cur === a : i === 0) ? ' checked' : '') + '><span class="emo">' + a + '</span></label>').join('') + '</fieldset>';
 const pwField = (id, name, label, ac) => '<label for="' + id + '">' + label + '</label><div class="pw"><input id="' + id + '" name="' + name + '" type="password" autocomplete="' + ac + '" maxlength="40"><button type="button" class="btn ghost sm" data-act="pw-eye" data-for="' + id + '" aria-label="Hiện mật khẩu">Hiện</button></div>';
 const uField = (id, val, ac) => '<label for="' + id + '">Tên đăng nhập</label><input id="' + id + '" name="u" autocomplete="' + (ac || 'username') + '" autocorrect="off" spellcheck="false" maxlength="20" value="' + esc(val || '') + '" placeholder="Ví dụ: Bin">';
@@ -838,8 +850,8 @@ function vFirst(){
 }
 function vProfile(){
   const a = S.acc, lc = BUILTIN.filter(w => D.learned[w.id]).length;
-  return head('Hồ sơ của ' + esc(a.name), '', false) + '<div class="pgrid">' +
-    '<section class="panel"><div class="me"><span class="bigav emo" aria-hidden="true">' + esc(a.av) + '</span><div><h2>' + esc(a.name) + '</h2><p class="muted">' + ROLE[a.role] + '</p><p class="muted">Tạo ngày ' + vnDate(ymd(new Date(a.created))) + ' · ' + (D.stars || 0) + ' sao · ' + lc + ' từ đã thuộc</p></div></div>' +
+  return head('Hồ sơ của ' + esc(a.name), '', false) + defPwNote() + '<div class="pgrid">' +
+    '<section class="panel"><div class="me"><span class="bigav emo" aria-hidden="true">' + esc(a.av) + '</span><div><h2>' + esc(a.name) + '</h2><p class="muted">' + roleName(a) + '</p><p class="muted">Tạo ngày ' + vnDate(ymd(new Date(a.created))) + ' · ' + (D.stars || 0) + ' sao · ' + lc + ' từ đã thuộc</p></div></div>' +
     '<details class="det"><summary>Đổi hình đại diện</summary><form class="kform" data-form="me-edit" novalidate>' + avPick('av', a.av) + '<p class="err" role="alert"></p><button type="submit" class="btn pri">Lưu</button></form></details>' +
     '<details class="det"><summary>Đổi mật khẩu</summary><form class="kform" data-form="pw-change" novalidate>' + pwField('pc-o', 'o', 'Mật khẩu hiện tại', 'current-password') + pwField('pc-n', 'n', 'Mật khẩu mới', 'new-password') + '<p class="err" role="alert"></p><button type="submit" class="btn pri">Đổi mật khẩu</button></form></details></section>' +
     '<section class="panel"><h2>Đăng xuất</h2><p class="muted">Đăng xuất để bé khác đăng nhập trên máy này. Tiến độ đã được lưu.</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="logout">Đăng xuất</button>' + (isParent() ? '<a class="btn" href="#quan-ly">Mở trang Quản lý</a>' : '') + '</div></section></div>';
@@ -870,11 +882,11 @@ function vConsole(){
   const learnedToday = kids.filter(u => { const L = pg(u).log[td]; return L && L.a > 0; }).length;
   const kpi = (b, s) => '<div class="panel kpi"><b>' + b + '</b><span>' + s + '</span></div>';
   const rows = users.map(u => { const d = pg(u), ld = lastDay(d), me = u.u === S.acc.u;
-    return '<tr><td data-l="Tên đăng nhập"><span class="who"><span class="kav2 emo" aria-hidden="true">' + esc(u.av) + '</span><b>' + esc(u.name) + '</b></span></td><td data-l="Vai trò"><span class="rl r-' + u.role + '">' + ROLE[u.role] + '</span></td>' +
+    return '<tr><td data-l="Tên đăng nhập"><span class="who"><span class="kav2 emo" aria-hidden="true">' + esc(u.av) + '</span><b>' + esc(u.name) + '</b></span></td><td data-l="Vai trò"><span class="rl r-' + u.role + (isSys(u) ? ' r-sys' : '') + '">' + roleName(u) + '</span></td>' +
       '<td data-l="Sao" class="n">' + (d.stars || 0) + '</td><td data-l="Từ đã thuộc" class="n">' + BUILTIN.filter(w => d.learned[w.id]).length + '</td><td data-l="Học gần nhất" class="nw">' + (ld ? vnDate(ld) : '–') + '</td><td data-l="Đăng nhập gần nhất" class="nw">' + (u.last ? fmtT(u.last) : 'Chưa') + '</td>' +
-      '<td data-l="" class="ac"><button type="button" class="btn sm" data-act="adm-rep" data-u="' + esc(u.u) + '">Báo cáo</button><button type="button" class="btn sm ghost" data-act="adm-reset" data-u="' + esc(u.u) + '">Đặt lại mật khẩu</button>' + (me ? '' : '<button type="button" class="btn sm ghost dz" data-act="adm-del" data-u="' + esc(u.u) + '">Xóa</button>') + '</td></tr>'; }).join('');
+      '<td data-l="" class="ac"><button type="button" class="btn sm" data-act="adm-rep" data-u="' + esc(u.u) + '">Báo cáo</button>' + (isSys(u) && !me ? '' : '<button type="button" class="btn sm ghost" data-act="adm-reset" data-u="' + esc(u.u) + '">Đặt lại mật khẩu</button>') + (me || isSys(u) ? '' : '<button type="button" class="btn sm ghost dz" data-act="adm-del" data-u="' + esc(u.u) + '">Xóa</button>') + '</td></tr>'; }).join('');
   const logs = A.logins.slice(0, 15).map(x => { const u = A.users.find(y => y.u === x.u); return '<tr><td data-l="Thời gian" class="nw">' + fmtT(x.at) + '</td><td data-l="Tài khoản">' + esc(u ? u.name : x.u) + '</td><td data-l="Sự kiện"><span class="ev ' + esc(x.ev) + '">' + (EV[x.ev] || esc(x.ev)) + '</span></td></tr>'; }).join('');
-  return head('Quản lý tài khoản', '', false) +
+  return head('Quản lý tài khoản', '', false) + defPwNote() +
     '<div class="kpis">' + kpi(kids.length, 'tài khoản bé') + kpi(users.length - kids.length, 'tài khoản quản lý') + kpi(learnedToday + '/' + kids.length, 'bé học hôm nay') + kpi(kids.reduce((s, u) => s + (pg(u).stars || 0), 0), 'sao của các bé') + '</div>' +
     '<section class="panel"><div class="ph"><h2>Bảng tài khoản</h2><button type="button" class="btn sm ghost" data-act="adm-reload">Tải lại</button></div>' +
     '<div class="scroll"><table class="atab stack"><thead><tr><th>Tên đăng nhập</th><th>Vai trò</th><th class="n">Sao</th><th class="n">Từ đã thuộc</th><th>Học gần nhất</th><th>Đăng nhập gần nhất</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div></section>' +
@@ -886,7 +898,7 @@ function vConsole(){
       S.old.map(k => '<form class="oldc" data-form="old-conv" novalidate><input type="hidden" name="key" value="' + esc(k.key) + '"><span class="who"><span class="kav2 emo" aria-hidden="true">' + esc(k.av) + '</span><b>' + esc(k.name) + '</b></span>' +
         '<label class="fld">Tên đăng nhập<input name="u" spellcheck="false" maxlength="20" autocomplete="off" value="' + esc(k.name) + '"></label><label class="fld">Mật khẩu<input name="p" type="password" maxlength="40" autocomplete="new-password"></label><button type="submit" class="btn pri sm">Chuyển</button><p class="err" role="alert"></p></form>').join('') + '</section>' : '') +
     '<div class="pgrid" style="margin-top:20px"><section class="panel"><h2>Từ của nhà mình</h2><p class="muted">' + S.words.length + ' từ, các bé đều thấy.</p><a class="btn" href="#chu-de-nha-minh" style="margin-top:10px">Thêm hoặc sửa từ</a></section>' +
-    '<section class="panel"><h2>Sao lưu và khôi phục</h2><p class="muted">Gồm tài khoản, tiến độ của các bé và từ riêng.</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="bk-save">Tải file sao lưu</button><button type="button" class="btn" data-act="bk-copy">Sao chép dữ liệu</button></div>' +
+    '<section class="panel"><h2>Sao lưu và khôi phục</h2><p class="muted">Gồm tài khoản, tiến độ của các bé, từ riêng và lịch sử đăng nhập. File này cũng dùng để đưa dữ liệu vào bảng (thư mục db).</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="bk-save">Tải file sao lưu</button><button type="button" class="btn" data-act="bk-copy">Sao chép dữ liệu</button></div>' +
       '<label class="fld" for="bk-file" style="margin-top:12px">Khôi phục từ file sao lưu<input type="file" id="bk-file" accept=".json,application/json"></label></section></div>';
 }
 
@@ -939,9 +951,10 @@ function paintAgain(){ cancelAnimationFrame(paintT); paintT = requestAnimationFr
 const FOOT = '';
 
 /* ---------- Tài khoản: đăng nhập, đăng xuất, tạo, sửa ---------- */
-async function enter(acc){
+async function enter(acc, pw){
   await flushAll();
   S.acc = acc;
+  S.defPw = isSys(acc) && (pw !== undefined ? pw === ADMIN_PW : await pwCheck(ADMIN_PW, acc));
   D = fixDat(await Store.get(T.prog, acc.u));
   S.LQ = null; S.SP = null; S.role = null; S.res = null; S.hi = 0; S.fc = null; S.rep = null; S.repD = null; S.adm = null; S.edit = null;
   sessSet(acc.u);
@@ -958,7 +971,7 @@ async function logout(){
 }
 async function makeAccount(o){
   const h = await pwHash(o.p);
-  const acc = Object.assign({u:o.u, name:o.name, av:o.av || AVS[0], role:o.role === 'parent' ? 'parent' : 'kid', created:Date.now(), last:0, logins:0}, h);
+  const acc = Object.assign({u:o.u, name:o.name, av:o.av || AVS[0], role:o.role === 'parent' ? 'parent' : 'kid', created:Date.now(), last:0, logins:0}, o.sys ? {sys:1} : {}, h);
   await Store.set(T.users, acc.u, acc);
   if(!(await Store.get(T.prog, acc.u))) await Store.set(T.prog, acc.u, o.dat || newDat());
   return acc;
@@ -983,8 +996,8 @@ FORM.login = async f => {
     return ferr(f, 'Tên đăng nhập hoặc mật khẩu chưa đúng.');
   }
   S.fail = 0; acc.last = Date.now(); acc.logins = (acc.logins || 0) + 1;
-  await enter(acc); saveAcc(); logEv(u, 'in');
-  toast('Chào ' + acc.name + '!'); go('hom-nay');
+  await enter(acc, p); saveAcc(); logEv(u, 'in');
+  toast('Chào ' + acc.name + '!' + (S.defPw ? ' Nhớ đổi mật khẩu mặc định nhé.' : '')); go(S.defPw ? 'ho-so' : 'hom-nay');
 };
 FORM.first = async f => {
   const name = cleanName(f.u.value), u = normU(f.u.value), p = f.p.value;
@@ -1024,7 +1037,7 @@ FORM['pw-change'] = async f => {
   const o = f.o.value, n = f.n.value;
   if(!(await pwCheck(o, S.acc))) return ferr(f, 'Mật khẩu hiện tại chưa đúng.');
   const e = pwRules(n); if(e) return ferr(f, e);
-  Object.assign(S.acc, await pwHash(n)); saveAcc(); f.reset(); ferr(f, ''); toast('Đã đổi mật khẩu.');
+  Object.assign(S.acc, await pwHash(n)); S.defPw = isSys(S.acc) && n === ADMIN_PW; saveAcc(); f.reset(); ferr(f, ''); toast('Đã đổi mật khẩu.'); render();
 };
 FORM['old-conv'] = async f => {
   if(!isParent()) return;
@@ -1055,8 +1068,9 @@ FORM.word = f => {
 /* ---------- Sao lưu và khôi phục ---------- */
 async function exportData(){
   await flushAll();
-  const [us, pr] = await Promise.all([Store.list(T.users), Store.list(T.prog)]);
-  return {format:'be-hoc-tieng-anh', v:2, at:new Date().toISOString(), users:us.map(x => x.data), progress:Object.fromEntries(pr.map(x => [x.id, x.data])), words:S.words};
+  const [us, pr, lg] = await Promise.all([Store.list(T.users), Store.list(T.prog), Store.list(T.logins).catch(() => [])]);
+  return {format:'be-hoc-tieng-anh', v:2, at:new Date().toISOString(), users:us.map(x => x.data), progress:Object.fromEntries(pr.map(x => [x.id, x.data])), words:S.words,
+    logins:lg.map(x => Object.assign({id:x.id}, x.data))};
 }
 async function saveFile(name, data, mime){
   if(window.claude && typeof window.claude.use === 'function'){
@@ -1160,16 +1174,18 @@ ACT['adm-rep'] = async a => {
 ACT['adm-reset'] = async a => {
   if(!isParent()) return;
   const u = a.dataset.u, acc = await Store.get(T.users, u); if(!acc) return toast('Không tìm thấy tài khoản ' + u + '.');
+  if(isSys(acc) && u !== S.acc.u) return toast('Chỉ tài khoản admin mới đổi được mật khẩu admin.');
   const p = await ask({title:'Đặt lại mật khẩu cho ' + acc.name, text:'Nhớ báo mật khẩu mới cho bé.', input:'Mật khẩu mới', pw:1, ok:'Lưu mật khẩu', check:v => pwRules(v)});
   if(!p) return;
   Object.assign(acc, await pwHash(p));
-  if(u === S.acc.u) Object.assign(S.acc, {salt:acc.salt, hash:acc.hash, it:acc.it});
+  if(u === S.acc.u){ Object.assign(S.acc, {salt:acc.salt, hash:acc.hash, it:acc.it}); S.defPw = isSys(acc) && p === ADMIN_PW; }
   await Store.set(T.users, u, acc); toast('Đã đặt lại mật khẩu cho ' + acc.name + '.');
 };
 ACT['adm-del'] = async a => {
   if(!isParent()) return;
   const u = a.dataset.u; if(u === S.acc.u) return;
   const acc = S.adm && S.adm.users.find(x => x.u === u); if(!acc) return;
+  if(isSys(acc)) return toast('Tài khoản admin là tài khoản hệ thống, không xóa được.');
   if(!(await ask({title:'Xóa tài khoản ' + acc.name + '?', text:'Tài khoản và toàn bộ tiến độ của ' + acc.name + ' sẽ bị xóa, không lấy lại được nếu chưa sao lưu.', ok:'Xóa tài khoản', danger:1}))) return;
   await Store.del(T.users, u); await Store.del(T.prog, u);
   if(S.rep && S.rep.u === u){ S.rep = null; S.repD = null; }
@@ -1237,6 +1253,7 @@ window.addEventListener('hashchange', () => {
   await Store.init();
   const [us, ws] = await Promise.all([Store.list(T.users), Store.list(T.words)]);
   const users = us.map(x => x.data).filter(a => a && a.u);
+  await ensureAdmin(users);
   S.first = !users.length;
   S.words = ws.map(x => x.data).filter(w => w && w.id && w.en).sort((a, b) => (a.at || 0) - (b.at || 0));
   rebuild();

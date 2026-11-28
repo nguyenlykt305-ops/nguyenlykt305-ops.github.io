@@ -1,0 +1,9 @@
+# Không đưa lên GitHub:
+# bản dựng cho artifact trên Claude (dựng lại bằng node tools/build.js)
+dist/
+# cơ sở dữ liệu đầy đủ có tài khoản, tiến độ của các bé
+dist_db/
+# file sao lưu tải từ web
+data/*.json
+__pycache__/
+*.pyc
