@@ -52,6 +52,7 @@ rebuild();
 const DMAP = Object.fromEntries(DIALOGS.map(d => [d.id, d]));
 const LETTERS = 'abcdefghijklmnopqrstuvwxyz'.split('');
 const BUILTIN = WORDS.filter(w => !w.t.hide && !w.t.custom);
+const NUMX = w => w.t.id === 'so-dem' && w.en.includes('-');   // twenty-one…: chỉ hiện trong chủ đề Số đếm
 
 /* ---------- Phiên âm (ký hiệu toPhonetics, giống PMP Tự học) ---------- */
 const toks = s => String(s).replace(/’/g, "'").match(/[A-Za-z]+(?:['-][A-Za-z]+)*|[^A-Za-z]+/g) || [];
@@ -188,7 +189,7 @@ function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let 
 function shuffle(a, r){ r = r || Math.random; a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const now = new Date();
 const DAY = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
-const DAYORDER = shuffle(BUILTIN, rng(2026));
+const DAYORDER = shuffle(BUILTIN.filter(w => !NUMX(w)), rng(2026));
 const today5 = () => { const n = DAYORDER.length, s = (DAY * 5) % n; return [0, 1, 2, 3, 4].map(k => DAYORDER[(s + k) % n]); };
 const todayDlg = () => DIALOGS[DAY % DIALOGS.length];
 const WD = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
@@ -398,8 +399,13 @@ function recDone(){
   render();
   onSpoken(r.key, st);
 }
-const NUMW = {0:'zero', 1:'one', 2:'two', 3:'three', 4:'four', 5:'five', 6:'six', 7:'seven', 8:'eight', 9:'nine', 10:'ten'};
-const normT = s => String(s || '').toLowerCase().replace(/’/g, "'").replace(/\b\d+\b/g, m => NUMW[m] || m).replace(/\bok\b/g, 'okay').replace(/t\.v\./g, 'tv').replace(/[^a-z' ]+/g, ' ').replace(/'/g, '').replace(/\s+/g, ' ').trim();
+const NUMW = (() => {
+  const a = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),
+    t = ',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(','), m = {};
+  for(let n = 0; n <= 100; n++) m[n] = n < 20 ? a[n] : n === 100 ? 'one hundred' : t[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+  return m;
+})();
+const normT = s => String(s || '').toLowerCase().replace(/’/g, "'").replace(/\b\d+\b/g, m => NUMW[m] || m).replace(/\bok\b/g, 'okay').replace(/t\.v\./g, 'tv').replace(/\bp\.\s?e\b\.?/g, 'pe').replace(/[^a-z' ]+/g, ' ').replace(/'/g, '').replace(/\s+/g, ' ').trim();
 function lev(a, b){ const m = a.length, n = b.length; if(!m || !n) return m || n; let p = Array.from({length:n + 1}, (x, j) => j); for(let i = 1; i <= m; i++){ const c = [i]; for(let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
 const sim = (a, b) => 1 - lev(a, b) / Math.max(a.length, b.length, 1);
 function score(target, heard){
@@ -459,6 +465,7 @@ function ask(o){
 /* ---------- Mảnh giao diện ---------- */
 function pic(w){
   const p = w.pic;
+  if(!p) return '<span class="num lt" aria-hidden="true">' + esc(w.en[0].toUpperCase()) + '</span>';
   if(p[0] === '#') return '<span class="sw" style="background:' + esc(p) + '" aria-hidden="true"></span>';
   if(/^\d+$/.test(p)) return '<span class="num" aria-hidden="true">' + esc(p) + '</span>';
   return '<span class="emo" aria-hidden="true">' + esc(p) + '</span>';
@@ -473,10 +480,11 @@ function head(t, sub, tog){
   return '<div class="vh"><div><h1>' + t + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>' +
     (tog ? '<div class="tgs" role="group" aria-label="Hiển thị">' + tgl('ipa', 'Phiên âm') + tgl('vi', 'Nghĩa<span class="lg"> tiếng Việt</span>') + tgl('slow', 'Đọc chậm') + '</div>' : '') + '</div>';
 }
+const longCls = t => { const m = Math.max(...t.split(' ').map(x => x.length)); return m > 10 ? ' xl' : m > 7 ? ' l' : ''; };
 function card(w, extra){
   return '<article class="wc" style="--tint:var(--t' + w.t.tint + ')" data-pl="' + w.id + '">' +
     '<button type="button" class="wpic" data-act="open" data-w="' + w.id + '" aria-label="Mở thẻ ' + esc(w.en) + '">' + pic(w) + (D.learned[w.id] ? '<span class="done" title="Đã thuộc">' + I.check + '</span>' : '') + '</button>' +
-    '<div class="wb"><div class="wr"><b class="en" lang="en">' + esc(w.en) + '</b>' + spk(w.en, w.id, 'Nghe ' + w.en) + '</div>' +
+    '<div class="wb"><div class="wr"><b class="en' + longCls(w.en) + '" lang="en">' + esc(w.en) + '</b>' + spk(w.en, w.id, 'Nghe ' + w.en) + '</div>' +
     (D.ipa ? ipaA(w.en, w.ipa) : '') + (D.vi ? '<p class="vi">' + esc(w.vi) + '</p>' : '') + (extra || '') + '</div></article>';
 }
 function flash(w, n, i, inline){
@@ -519,7 +527,7 @@ function vHome(){
 /* ---------- Trang: Bảng chữ cái ---------- */
 function letterWords(l){
   const seen = new Set(), uniq = w => { const k = w.en.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; };
-  const start = WORDS.filter(w => w.en.toLowerCase().startsWith(l) && uniq(w));
+  const start = WORDS.filter(w => !NUMX(w) && w.en.toLowerCase().startsWith(l) && uniq(w));
   const more = start.length >= 3 ? [] : WORDS.filter(w => !w.en.includes(' ') && w.en.toLowerCase().includes(l) && !seen.has(w.en.toLowerCase()))
     .sort((a, b) => b.en.toLowerCase().endsWith(l) - a.en.toLowerCase().endsWith(l)).filter(uniq).slice(0, 4);
   return {start, more};
@@ -613,13 +621,16 @@ function wordPool(src){
 }
 function mkListen(mode, src){
   let items = [];
+  const PICN = {};
+  WORDS.forEach(w => { if(w.pic && !w.t.hide) PICN[w.pic] = (PICN[w.pic] || 0) + 1; });
   if(mode === 'w'){
     let pool = wordPool(src); if(!pool.length) pool = wordPool('');
     items = shuffle(pool).slice(0, 10).map(a => {
       const ok = x => x !== a && x.pic !== a.pic && x.en.toLowerCase() !== a.en.toLowerCase();
       let ds = shuffle(WORDS.filter(x => x.t === a.t && ok(x))).slice(0, 3);
       if(ds.length < 3) ds = ds.concat(shuffle(WORDS.filter(x => ok(x) && !x.t.hide && !ds.includes(x))).slice(0, 3 - ds.length));
-      return {en:a.en, vi:a.vi, k:a.id, o:shuffle([a].concat(ds))};
+      const o = shuffle([a].concat(ds));
+      return {en:a.en, vi:a.vi, k:a.id, o, lab:o.some(x => !x.pic || (PICN[x.pic] || 0) > 1)};
     });
   } else {
     const seen = new Set(), lines = [];
@@ -663,7 +674,7 @@ function vListen(){
   const opts = it.o.map((o, k) => {
     const cls = ans ? (o.en === it.en ? ' right' : k === Q.pick ? ' wrong' : '') : '';
     return S.lmode === 'w'
-      ? '<button type="button" class="opt' + cls + '" data-act="lq-pick" data-i="' + k + '" style="--tint:var(--t' + o.t.tint + ')"' + (ans ? ' disabled' : '') + ' aria-label="' + esc(o.vi) + '">' + pic(o) + (ans ? '<span class="ol"><b lang="en">' + esc(o.en) + '</b>' + esc(o.vi) + '</span>' : '') + '</button>'
+      ? '<button type="button" class="opt' + cls + '" data-act="lq-pick" data-i="' + k + '" style="--tint:var(--t' + o.t.tint + ')"' + (ans ? ' disabled' : '') + ' aria-label="' + esc(o.vi) + '">' + pic(o) + (ans ? '<span class="ol"><b lang="en">' + esc(o.en) + '</b>' + esc(o.vi) + '</span>' : it.lab ? '<span class="ol">' + esc(o.vi) + '</span>' : '') + '</button>'
       : '<button type="button" class="opt' + cls + '" data-act="lq-pick" data-i="' + k + '"' + (ans ? ' disabled' : '') + '>' + esc(o.vi) + '</button>';
   }).join('');
   return top + '<section class="panel qcard"><div class="qhead"><b>Câu ' + (Q.i + 1) + '/' + n + '</b><div class="meter"><i style="width:' + Q.i * 100 / n + '%"></i></div><b class="qs">' + I.star + ' ' + Q.score + '</b></div>' +
