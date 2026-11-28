@@ -1146,26 +1146,62 @@ function sayOne(text, v){
       const c = e && e.code;
       if(c === 'not_granted') TTS_OFF = true;
       if(c === 'viewer_stopped' || c === 'cancelled') return false;
+      if(c === 'busy') return sleep(600).then(() => TTS.speak(text, {language:'en', rate, voice:VNAME[v || 0]})).then(() => true, () => SS ? ssSay(text, v, rate) : false);
       return SS ? ssSay(text, v, rate) : false;
     });
   }
   return SS ? ssSay(text, v, rate) : Promise.resolve(false);
 }
+/* Sau khi dùng micro, giọng đọc của trình duyệt trên điện thoại hay bị kẹt: câu mới không phát và không báo xong.
+   Nên: giữ tham chiếu câu đang đọc, chờ một nhịp sau khi huỷ, đọc lại một lần nếu không bắt đầu, và luôn có hạn chờ. */
+let ssU = null, needKick = false, recEndAt = 0, silentURL = '';
+const AS = navigator.audioSession || null;
+const asSet = t => { try { if(AS && AS.type !== t) AS.type = t; } catch(e){} };
+function silentWav(){
+  if(silentURL) return silentURL;
+  const n = 1600, b = new Uint8Array(44 + n), dv = new DataView(b.buffer), w = (o, x) => { for(let i = 0; i < x.length; i++) b[o + i] = x.charCodeAt(i); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true); dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, 'data'); dv.setUint32(40, n, true); b.fill(128, 44);
+  try { silentURL = URL.createObjectURL(new Blob([b], {type:'audio/wav'})); } catch(e){ silentURL = ''; }
+  return silentURL;
+}
+/* Trả loa ngoài cho giọng đọc sau khi micro đã dùng xong (iPhone chuyển sang loa nghe gọi khi ghi âm) */
+function kickAudio(){
+  if(!needKick) return;
+  needKick = false;
+  asSet('playback');
+  try { const u = silentWav(); if(u){ const a = new Audio(u); a.volume = 0.01; const p = a.play(); if(p && p.catch) p.catch(() => {}); } } catch(e){}
+}
 function ssSay(text, v, rate){
   return new Promise(res => {
-    try {
-      if(!VOICES.length) loadV();
-      const u = new SpeechSynthesisUtterance(text), vo = pickVoice();
-      if(vo){ u.voice = vo; u.lang = vo.lang; } else u.lang = 'en-US';
-      u.rate = rate; u.pitch = v === 1 ? 1.25 : v === 2 ? 0.9 : 1.1;
-      u.onend = () => res(true); u.onerror = () => res(false);
-      SS.speak(u);
-    } catch(e){ res(false); }
+    let done = false, started = false, tries = 0, wd1 = 0, wd2 = 0, act = null;
+    const fin = ok => { if(done) return; done = true; clearTimeout(wd1); clearTimeout(wd2); res(ok); };
+    const go = () => {
+      if(done) return;
+      try {
+        if(!VOICES.length) loadV();
+        try { if(SS.paused) SS.resume(); } catch(e){}
+        const u = new SpeechSynthesisUtterance(text), vo = pickVoice();
+        if(vo){ u.voice = vo; u.lang = vo.lang; } else u.lang = 'en-US';
+        u.rate = rate; u.pitch = v === 1 ? 1.25 : v === 2 ? 0.9 : 1.1; u.volume = 1;
+        u.onstart = () => { if(u !== act) return; started = true; clearTimeout(wd1); };
+        u.onend = () => { if(u === act) fin(true); };
+        u.onerror = e => { if(u !== act) return; const c = e && e.error; if(c === 'interrupted' || c === 'canceled') return fin(false); if(!started && tries < 1){ tries++; act = null; clearTimeout(wd1); setTimeout(go, 250); } else fin(false); };
+        act = u; ssU = u;
+        SS.speak(u);
+        clearTimeout(wd1); clearTimeout(wd2);
+        wd1 = setTimeout(() => { if(started || done) return; act = null; try { SS.cancel(); } catch(e){} if(tries < 1){ tries++; setTimeout(go, 300); } else fin(false); }, 2500);
+        wd2 = setTimeout(() => { try { if(ssU === u) SS.cancel(); } catch(e){} fin(true); }, 5000 + text.length * 140);
+      } catch(e){ fin(false); }
+    };
+    let busy = false; try { busy = SS.speaking || SS.pending; } catch(e){}
+    if(busy || Date.now() - recEndAt < 1500){ try { SS.cancel(); } catch(e){} setTimeout(go, 220); } else go();
   });
 }
 /* true: đã đọc xong; false: máy không đọc được; null: bị dừng giữa chừng */
 async function sayList(lines, tag){
   stopSay();
+  kickAudio();
   const tok = playTok;
   if(tag){ S.playing = tag; paintAgain(); }
   let any = false;
@@ -1199,6 +1235,7 @@ function webDict(){
         let started = false, err = '';
         try { rec = new SR(); } catch(e){ return rej({code:'unavailable'}); }
         rec.lang = 'en-US'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+        asSet('play-and-record');
         rec.onstart = () => { started = true; if(h.s) h.s({state:'listening'}); res(); };
         rec.onresult = e => {
           let fin = '', part = '';
@@ -1207,18 +1244,18 @@ function webDict(){
           if(fin && h.f) h.f({text:fin});
         };
         rec.onerror = e => { err = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'not_granted' : (e.error || 'error'); if(!started) rej({code:err}); };
-        rec.onend = () => { if(started && h.s) h.s({state:'idle', reason:err || 'stopped'}); };
+        rec.onend = () => { const r = rec; rec = null; if(r){ r.onresult = r.onerror = r.onend = r.onstart = null; } recEndAt = Date.now(); needKick = true; asSet('playback'); if(started && h.s) h.s({state:'idle', reason:err || 'stopped'}); };
         try { rec.start(); } catch(e){ rej({code:'unavailable'}); }
       });
     },
-    stop(){ try { if(rec) rec.stop(); } catch(e){} return Promise.resolve(); }
+    stop(){ try { if(rec) rec.stop(); } catch(e){ try { rec.abort(); } catch(x){} } return Promise.resolve(); }
   };
 }
 function bindDict(){
   try {
     DICT.onPartial(({text}) => { if(REC){ REC.partial = text || ''; recPaint(); } });
     DICT.onFinal(({text}) => { if(REC){ REC.final += (REC.final ? ' ' : '') + (text || ''); REC.partial = ''; recPaint(); clearTimeout(REC.t2); REC.t2 = setTimeout(recStop, 600); } });
-    DICT.onState(({state, reason}) => { if(reason === 'not_granted'){ DICT_OFF = true; toast('Máy chưa cho phép dùng micro. Bật quyền micro cho trình duyệt rồi thử lại nhé.'); } if(!REC) return; if(state === 'listening'){ REC.on = true; } else if(state === 'idle'){ if(REC.on && !DICT_OFF) recDone(); else { REC = null; render(); } } });
+    DICT.onState(({state, reason}) => { if(reason === 'not_granted'){ DICT_OFF = true; toast('Máy chưa cho phép dùng micro. Bật quyền micro cho trình duyệt rồi thử lại nhé.'); } if(state === 'idle'){ recEndAt = Date.now(); needKick = true; } if(!REC) return; if(state === 'listening'){ REC.on = true; } else if(state === 'idle'){ if(REC.on && !DICT_OFF) recDone(); else { REC = null; render(); } } });
   } catch(e){ DICT = null; }
 }
 function recStop(){ try { const p = DICT && DICT.stop(); if(p && p.catch) p.catch(() => {}); } catch(e){} }
@@ -1895,7 +1932,7 @@ async function importData(o){
 
 /* ---------- Hành động ---------- */
 const ACT = {};
-ACT.say = a => { const k = a.dataset.pl; if(S.plKey && S.plKey === k){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0); act(); };
+ACT.say = a => { const k = a.dataset.pl; let live = true; try { live = !SS || SS.speaking || (TTS && !TTS_OFF); } catch(e){} if(S.plKey && S.plKey === k && live){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0); act(); };
 ACT.tog = a => { const k = a.dataset.k; D[k] = D[k] ? 0 : 1; save(); render(); };
 ACT.open = a => { const id = a.dataset.w, list = S.ctx.includes(id) ? S.ctx.slice() : [id]; S.fc = {list, i:list.indexOf(id)}; S.res = null; renderOv(); say(WMAP[id].en, 'f' + id); act(); };
 ACT.close = () => { S.fc = null; S.res = null; if(REC) recStop(); stopSay(); render(); };
