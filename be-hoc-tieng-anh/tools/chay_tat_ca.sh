@@ -38,6 +38,7 @@ run python3 test/db_check.py
 run python3 test/chay_tu_dong.py
 if [ $NHANH = 0 ]; then
   run python3 test/tai_khoan.py
+  run python3 test/hai_may.py
   run python3 test/noi.py
   run python3 test/giao_dien.py
 fi

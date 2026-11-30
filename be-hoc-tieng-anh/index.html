@@ -449,6 +449,9 @@ input[type=file]{font:inherit;font-size:15px;color:var(--ink);margin-top:4px;max
 .rl.r-sys{background:var(--band);color:#fff}
 .warn{background:#fff4d6;border:2px solid #f2c94c;color:#6b4e00;border-radius:16px;padding:12px 16px;margin:0 0 18px;font-weight:600;line-height:1.45}
 .warn a{color:inherit;font-weight:800}
+.steps{margin:6px 0 12px;padding-left:22px;display:grid;gap:5px;line-height:1.45}
+.det.move{margin-top:14px}.det.move .muted{margin-top:6px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 :root[data-theme=dark] .warn{background:#33290b;border-color:#7a5f14;color:#ffe08a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .warn{background:#33290b;border-color:#7a5f14;color:#ffe08a}}
 .ev{font-weight:700}.ev.fail{color:var(--bad)}.ev.in{color:var(--acc)}
@@ -1921,14 +1924,21 @@ const sessGet = () => { try { return JSON.parse(localStorage.getItem(SESS) || 'n
 const sessSet = u => { try { if(u) localStorage.setItem(SESS, JSON.stringify({u, at:Date.now()})); else localStorage.removeItem(SESS); } catch(e){} };
 const b64 = a => btoa(String.fromCharCode.apply(null, Array.from(a)));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function pwHash(pw, salt, it){
+async function pwHash(pw, salt, it){ return pwHashRaw(String(pw).normalize('NFC'), salt, it); }
+async function pwHashRaw(pw, salt, it){
   if(!(window.crypto && crypto.subtle)) throw new Error('nocrypto');
   const sb = salt ? unb64(salt) : crypto.getRandomValues(new Uint8Array(16)), n = it || 120000;
   const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
   const bits = await crypto.subtle.deriveBits({name:'PBKDF2', salt:sb, iterations:n, hash:'SHA-256'}, k, 256);
   return {salt:b64(sb), hash:b64(new Uint8Array(bits)), it:n};
 }
-async function pwCheck(pw, acc){ try { if(!acc || !acc.salt) return false; return (await pwHash(pw, acc.salt, acc.it)).hash === acc.hash; } catch(e){ return false; } }
+async function pwCheck(pw, acc){
+  try {
+    if(!acc || !acc.salt) return false;
+    if((await pwHash(pw, acc.salt, acc.it)).hash === acc.hash) return true;
+    return String(pw).normalize('NFC') !== pw && (await pwHashRaw(pw, acc.salt, acc.it)).hash === acc.hash;   // mật khẩu đặt từ bản cũ
+  } catch(e){ return false; }
+}
 const cleanName = s => String(s || '').normalize('NFC').trim().replace(/\s+/g, ' ');
 const normU = s => cleanName(s).toLowerCase();
 const validU = u => /^[\p{L}\p{N} ._-]{2,20}$/u.test(u);
@@ -2595,8 +2605,17 @@ function vLogin(){
   const locked = Date.now() < S.lockUntil;
   return authShell('<h2>Đăng nhập</h2><form class="kform" data-form="login" novalidate>' + uField('lg-u', S.lastU) + pwField('lg-p', 'p', 'Mật khẩu', 'current-password') +
     '<p class="err" role="alert">' + (locked ? 'Sai nhiều lần, chờ 30 giây rồi thử lại.' : '') + '</p><button type="submit" class="btn pri">Đăng nhập</button></form>' +
-    '<p class="muted note2">Chưa có tài khoản? Nhờ bố mẹ hoặc cô giáo tạo trong mục Quản lý.</p>' +
+    '<p class="muted note2">Chưa có tài khoản? Nhờ bố mẹ hoặc cô giáo tạo trong mục Quản lý.</p>' + moveNote() +
     (Store.owner ? '<details class="det"><summary>Quên mật khẩu? Chủ trang đặt lại tại đây</summary><form class="kform" data-form="owner-reset" novalidate>' + uField('or-u', '', 'off') + pwField('or-p', 'p', 'Mật khẩu mới', 'new-password') + '<p class="err" role="alert"></p><button type="submit" class="btn">Đặt lại mật khẩu</button></form></details>' : ''));
+}
+function moveNote(){
+  if(Store.mode !== 'local') return '';
+  if(IN_CLAUDE) return '<p class="warn">Chưa kết nối được dữ liệu chung trên Claude, nên máy này chỉ thấy tài khoản lưu trên chính máy này. Tải lại trang; nếu vẫn vậy, hãy mở trên máy tính hoặc dùng <a href="' + PAGES_URL + '" target="_blank" rel="noopener">bản GitHub</a>.</p>';
+  return '<details class="det move"' + (S.fresh ? ' open' : '') + '><summary>Đăng nhập ở máy khác được, máy này báo sai?</summary>' +
+    '<p class="muted">Bản này lưu tài khoản riêng trên từng máy: tài khoản tạo (hoặc mật khẩu đổi) ở máy khác chưa có ở máy này. Chuyển sang:</p>' +
+    '<ol class="steps"><li>Trên máy cũ: đăng nhập tài khoản quản lý › <b>Quản lý</b> › <b>Tải file sao lưu</b>.</li><li>Gửi file sang máy này (AirDrop, Zalo, email…).</li>' +
+    (S.fresh ? '<li>Bấm nút dưới đây, chọn file vừa nhận.</li></ol><label class="btn pri" for="bk-file">Nhận tài khoản từ máy khác</label><input type="file" id="bk-file" class="vh" accept=".json,application/json">'
+             : '<li>Trên máy này: đăng nhập tài khoản quản lý › <b>Quản lý</b> › <b>Khôi phục từ file sao lưu</b>, chọn file vừa nhận.</li></ol>') + '</details>';
 }
 function vFirst(){
   return authShell('<h2>Tạo tài khoản quản lý</h2><p class="muted" style="margin-bottom:8px">Trang chưa có tài khoản nào. Tài khoản đầu tiên dành cho bố mẹ hoặc cô giáo: tạo tài khoản cho các bé, xem bảng tài khoản và báo cáo.</p>' +
@@ -2653,7 +2672,7 @@ function vConsole(){
       S.old.map(k => '<form class="oldc" data-form="old-conv" novalidate><input type="hidden" name="key" value="' + esc(k.key) + '"><span class="who"><span class="kav2 emo" aria-hidden="true">' + esc(k.av) + '</span><b>' + esc(k.name) + '</b></span>' +
         '<label class="fld">Tên đăng nhập<input name="u" spellcheck="false" maxlength="20" autocomplete="off" value="' + esc(k.name) + '"></label><label class="fld">Mật khẩu<input name="p" type="password" maxlength="40" autocomplete="new-password"></label><button type="submit" class="btn pri sm">Chuyển</button><p class="err" role="alert"></p></form>').join('') + '</section>' : '') +
     '<div class="pgrid" style="margin-top:20px"><section class="panel"><h2>Từ của nhà mình</h2><p class="muted">' + S.words.length + ' từ, các bé đều thấy.</p><a class="btn" href="#chu-de-nha-minh" style="margin-top:10px">Thêm hoặc sửa từ</a></section>' +
-    '<section class="panel"><h2>Sao lưu và khôi phục</h2><p class="muted">Gồm tài khoản, tiến độ của các bé, từ riêng và lịch sử đăng nhập. File này cũng dùng để đưa dữ liệu vào bảng (thư mục db).</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="bk-save">Tải file sao lưu</button><button type="button" class="btn" data-act="bk-copy">Sao chép dữ liệu</button></div>' +
+    '<section class="panel"><h2>Sao lưu và khôi phục</h2><p class="muted">Gồm tài khoản, tiến độ của các bé, từ riêng và lịch sử đăng nhập. File này cũng dùng để đưa dữ liệu vào bảng (thư mục db).' + (Store.mode === 'local' ? ' Bản này lưu trên từng máy: muốn dùng tài khoản ở máy khác, tải file này rồi khôi phục trên máy kia.' : '') + '</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="bk-save">Tải file sao lưu</button><button type="button" class="btn" data-act="bk-copy">Sao chép dữ liệu</button></div>' +
       '<label class="fld" for="bk-file" style="margin-top:12px">Khôi phục từ file sao lưu<input type="file" id="bk-file" accept=".json,application/json"></label></section></div>';
 }
 
@@ -2748,7 +2767,10 @@ FORM.login = async f => {
   if(!ok){
     if(acc) logEv(u, 'fail');
     if(++S.fail >= 5){ S.fail = 0; S.lockUntil = Date.now() + 30000; return ferr(f, 'Sai nhiều lần, chờ 30 giây rồi thử lại.'); }
-    return ferr(f, 'Tên đăng nhập hoặc mật khẩu chưa đúng.');
+    const here = Store.mode === 'local';
+    if(!acc) return ferr(f, here ? 'Máy này chưa có tài khoản “' + u + '”. Tài khoản tạo ở máy khác phải chuyển sang máy này (xem hướng dẫn bên dưới).' : 'Chưa có tài khoản “' + u + '”. Kiểm tra lại tên đăng nhập.');
+    if(here && isSys(acc) && p !== ADMIN_PW && await pwCheck(ADMIN_PW, acc)) return ferr(f, 'Mật khẩu chưa đúng. Trên máy này admin vẫn dùng mật khẩu mặc định: mật khẩu đổi ở máy khác không tự chuyển sang máy này.');
+    return ferr(f, 'Mật khẩu chưa đúng.' + (here ? ' Nếu đã đổi mật khẩu ở máy khác thì máy này vẫn giữ mật khẩu cũ.' : ''));
   }
   S.fail = 0; acc.last = Date.now(); acc.logins = (acc.logins || 0) + 1;
   await enter(acc, p); saveAcc(); logEv(u, 'in');
@@ -2845,7 +2867,7 @@ async function importData(o){
   const ok = await ask({title:'Khôi phục dữ liệu?', text:'Sẽ thêm hoặc thay ' + o.users.length + ' tài khoản và ' + (o.words || []).length + ' từ riêng bằng dữ liệu trong file. Tài khoản đang đăng nhập được giữ nguyên.', ok:'Khôi phục'});
   if(!ok) return;
   for(const a of o.users){
-    if(!a || !validU(String(a.u || '')) || !a.name || !a.hash || !a.salt || a.u === S.acc.u) continue;
+    if(!a || !validU(String(a.u || '')) || !a.name || !a.hash || !a.salt || (S.acc && a.u === S.acc.u)) continue;
     await Store.set(T.users, a.u, {u:a.u, name:String(a.name).slice(0, 30), av:String(a.av || AVS[0]).slice(0, 8), role:a.role === 'parent' ? 'parent' : 'kid', salt:String(a.salt), hash:String(a.hash), it:+a.it || 120000, created:+a.created || Date.now(), last:+a.last || 0, logins:+a.logins || 0});
     if(o.progress && o.progress[a.u]) await Store.set(T.prog, a.u, fixDat(o.progress[a.u]));
   }
@@ -2855,7 +2877,8 @@ async function importData(o){
     const i = S.words.findIndex(x => x.id === c.id); if(i >= 0) S.words[i] = c; else S.words.push(c);
     await Store.set(T.words, c.id, c);
   }
-  rebuild(); S.adm = null; toast('Đã khôi phục dữ liệu.'); render();
+  rebuild(); S.adm = null; S.fresh = false;
+  toast(S.acc ? 'Đã khôi phục dữ liệu.' : 'Đã nhận ' + o.users.length + ' tài khoản. Đăng nhập như ở máy cũ nhé.'); render();
 }
 
 /* ---------- Hành động ---------- */
@@ -2975,6 +2998,7 @@ document.addEventListener('change', async e => {
   else if(t.id === 'ssrc'){ S.ssrc = t.value; S.SP = null; S.res = null; if(REC) recStop(); render(); }
   else if(t.id === 'rep-u'){ ACT['adm-rep']({dataset:{u:t.value}}); }
   else if(t.id === 'bk-file' && t.files && t.files[0]){
+    if(!(S.acc ? isParent() : S.fresh)){ t.value = ''; return toast('Chỉ tài khoản quản lý mới khôi phục được dữ liệu.'); }
     const r = new FileReader();
     r.onload = () => { let o = null; try { o = JSON.parse(r.result); } catch(x){} t.value = ''; importData(o); };
     r.readAsText(t.files[0]);
@@ -3010,6 +3034,7 @@ window.addEventListener('hashchange', () => {
   const users = us.map(x => x.data).filter(a => a && a.u);
   await ensureAdmin(users);
   S.first = !users.length;
+  S.fresh = Store.mode === 'local' && users.length === 1 && isSys(users[0]) && await pwCheck(ADMIN_PW, users[0]);
   S.words = ws.map(x => x.data).filter(w => w && w.id && w.en).sort((a, b) => (a.at || 0) - (b.at || 0));
   rebuild();
   const ss = sessGet();

@@ -57,6 +57,7 @@ Cần Node, Python 3, Google Chrome và Playwright cho Python (`pip3 install pla
 
 ```bash
 python3 test/tai_khoan.py     # admin mặc định, tạo tài khoản, phân quyền, sao lưu (bản Claude giả lập + bản lưu trên máy)
+python3 test/hai_may.py       # dùng trên nhiều máy: báo lỗi rõ, nhận tài khoản từ máy khác
 python3 test/noi.py           # đọc mẫu sau khi dùng micro, chấm điểm nói, micro trên iPad/iPhone, chọn giọng đọc
 python3 test/giao_dien.py     # điện thoại, iPad dọc/ngang/chia đôi, máy tính
 python3 test/db_check.py      # SQLite + script Oracle (đổi sang SQLite chạy thử, so từng dòng)
