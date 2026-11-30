@@ -3190,6 +3190,9 @@ function sayOne(text, v, slow){
 let ssU = null, needKick = false, recEndAt = 0, silentURL = '';
 const AS = navigator.audioSession || null;
 const asSet = t => { try { if(AS && AS.type !== t) AS.type = t; } catch(e){} };
+/* iPhone, iPad mặc định để âm thanh web ở kiểu "ambient": gạt nút im lặng là mất tiếng. Chuyển sang "playback" như ứng dụng nghe nhạc (Safari 17 trở lên) */
+asSet('playback');
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, function first(){ document.removeEventListener(ev, first, true); asSet('playback'); needKick = true; kickAudio(); }, true));
 function silentWav(){
   if(silentURL) return silentURL;
   const n = 1600, b = new Uint8Array(44 + n), dv = new DataView(b.buffer), w = (o, x) => { for(let i = 0; i < x.length; i++) b[o + i] = x.charCodeAt(i); };
@@ -3244,7 +3247,28 @@ async function sayList(lines, tag){
     if(i < lines.length - 1) await sleep(lines[i].gap || 380);
   }
   if(tok === playTok){ markPl(null); if(S.playing){ S.playing = null; paintAgain(); } }
+  if(!any && tok === playTok && lines.length){ S.ttsTest = {ok:false, at:Date.now()}; if(Date.now() - sayWarnAt > 15000){ sayWarnAt = Date.now(); toast('Máy chưa phát được giọng đọc. ' + sayTip() + ' Xem thêm: Hồ sơ › Âm thanh trên máy này.', 9000); } }
   return any;
+}
+/* Lý do thường gặp khi không nghe được và cách sửa theo từng loại máy */
+let sayWarnAt = 0;
+const IN_APP = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|TikTok|MicroMessenger/i.test(navigator.userAgent || '');
+const enVoices = () => VOICES.filter(x => /^en[-_]/i.test(x.lang));
+function voiceHelp(){
+  const ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'Thêm giọng tiếng Anh: Cài đặt (Settings) › Trợ năng (Accessibility) › Spoken Content › Voices › English.';
+  if(/Android/.test(ua)) return 'Thêm giọng tiếng Anh: Cài đặt › tìm "Chuyển văn bản thành giọng nói" (Text-to-speech), chọn công cụ của Google và tải tiếng Anh.';
+  if(/Mac OS X|Macintosh/.test(ua)) return 'Thêm giọng tiếng Anh: System Settings › Accessibility › Spoken Content › System Voice › Manage Voices, tải một giọng English (US).';
+  if(/Windows/.test(ua)) return 'Thêm giọng tiếng Anh: Settings › Time & language › Speech › Add voices › English (United States).';
+  return '';
+}
+function sayTip(){
+  if(IN_APP) return 'Trang đang mở trong trình duyệt của ứng dụng (Zalo, Facebook, Messenger…), loại này thường không có giọng đọc. Mở bằng Safari hoặc Chrome.';
+  if(!canSay()) return 'Trình duyệt này không có giọng đọc. Dùng Safari, Chrome hoặc Edge.';
+  if(!enVoices().length) return (VOICES.length ? 'Máy chưa có giọng đọc tiếng Anh. ' : 'Trình duyệt chưa thấy giọng đọc nào trên máy. ') + voiceHelp();
+  const ua = navigator.userAgent || '';
+  if(/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'Kiểm tra âm lượng, tắt chế độ im lặng (nút gạt bên hông máy) rồi bấm lại.';
+  return 'Kiểm tra âm lượng, loa hoặc tai nghe Bluetooth rồi bấm lại.';
 }
 const say = (t, k, v, slow) => sayList([{t, k, v, slow}]);
 
@@ -3373,7 +3397,7 @@ function coverage(target, heard){
 }
 const MSG = ['Chưa nghe rõ. Nghe mẫu rồi nói lại chậm và to hơn.', 'Gần được rồi. Chú ý các từ tô xám rồi nói lại.', 'Tốt lắm! Nói lại một lần nữa cho trôi chảy.', 'Xuất sắc! Phát âm rất rõ.'];
 let tT = 0;
-function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 3600); }
+function toast(m, ms){ const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), ms || 3600); }
 function ask(o){
   return new Promise(res => {
     const m = document.createElement('div'); m.className = 'modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
@@ -3585,7 +3609,19 @@ const meter = (pct, cls) => '<div class="meter' + (cls ? ' ' + cls : '') + '"><i
 const tgl = (k, l) => '<button type="button" class="tg" data-act="tog" data-k="' + k + '" aria-pressed="' + !!D[k] + '">' + l + '</button>';
 function head(t, sub, tog){
   return '<div class="vh"><div><h1>' + t + '</h1>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + '</div>' +
-    (tog ? '<div class="tgs" role="group" aria-label="Hiển thị">' + tgl('ipa', 'Phiên âm') + tgl('vi', 'Nghĩa<span class="lg"> tiếng Việt</span>') + tgl('slow', 'Đọc chậm') + '</div>' : '') + '</div>';
+    (tog ? '<div class="tgs" role="group" aria-label="Hiển thị">' + tgl('ipa', 'Phiên âm') + tgl('vi', 'Nghĩa<span class="lg"> tiếng Việt</span>') + tgl('slow', 'Đọc chậm') + '</div>' : '') + '</div>' +
+    (tog && (!canSay() || IN_APP) ? '<p class="warn" role="note">Không có nút nghe vì máy này chưa đọc được tiếng Anh. ' + esc(sayTip()) + '</p>' : '');
+}
+/* Hồ sơ: kiểm tra âm thanh ngay trên máy đang dùng */
+function soundPanel(){
+  const T = S.ttsTest, claude = TTS && !TTS_OFF, vo = !claude && SS ? pickVoice(0) : null, n = enVoices().length;
+  const voice = claude ? 'giọng đọc của Claude' : !SS ? 'không có' : vo ? esc(vo.name) + ' (' + esc(vo.lang) + (vo.localService === false ? ', cần mạng' : '') + ')' : 'giọng mặc định của máy';
+  return '<section class="panel" id="am-thanh"><h2>' + I.spk + 'Âm thanh trên máy này</h2>' +
+    '<p class="muted">Giọng đọc đang dùng: <b>' + voice + '</b>' + (claude || !SS ? '' : ' · ' + n + ' giọng tiếng Anh trên máy') + '</p>' +
+    '<div class="row" style="margin-top:10px">' + (canSay() ? '<button type="button" class="btn pri" data-act="tts-test" data-pl="tts-test">' + I.play + 'Phát thử</button>' : '') + '</div>' +
+    (T ? '<p class="' + (T.ok ? 'okt' : 'warn') + '" role="status" style="margin-top:12px">' + (T.ok ? 'Máy đã đọc xong câu thử. Nếu vẫn không nghe thấy: tăng âm lượng, tắt chế độ im lặng trên iPhone, iPad, kiểm tra tai nghe Bluetooth.' : 'Máy chưa phát được. ' + esc(sayTip())) + '</p>' : '') +
+    (!canSay() || IN_APP ? '<p class="warn" style="margin-top:12px">' + esc(sayTip()) + '</p>' : '') +
+    (voiceHelp() ? '<p class="muted sm2" style="margin-top:10px">Muốn giọng rõ hơn hoặc máy chưa có giọng tiếng Anh: ' + esc(voiceHelp().replace(/^Thêm giọng tiếng Anh: /, '')) + '</p>' : '') + '</section>';
 }
 const segBtn = (a, v, cur, l) => '<button type="button" data-act="' + a + '" data-v="' + v + '" aria-pressed="' + (v === cur) + '">' + l + '</button>';
 const lesLink = (l, txt) => '<a href="#bai-' + l.id + '">' + (txt || 'Bài ' + l.no) + '</a>';
@@ -4112,7 +4148,7 @@ function vProfile(){
     '<details class="det" open><summary>Thông tin của bạn</summary><form class="kform" data-form="me-edit" novalidate><label for="me-n">Họ tên</label><input id="me-n" name="name" maxlength="40" value="' + esc(a.name) + '">' + jobSel('me-j', a.job) + '<p class="err" role="alert"></p><button type="submit" class="btn pri">Lưu</button></form></details>' +
     '<details class="det"' + (S.defPw ? ' open' : '') + '><summary>Đổi mật khẩu</summary><form class="kform" data-form="pw-change" novalidate>' + pwField('pc-o', 'o', 'Mật khẩu hiện tại', 'current-password') + pwField('pc-n', 'n', 'Mật khẩu mới (ít nhất 6 ký tự)', 'new-password') + '<p class="err" role="alert"></p><button type="submit" class="btn pri">Đổi mật khẩu</button></form></details></section>' +
     '<section class="panel"><h2>Quyền của bạn</h2><ul class="perm">' + PERMS.filter(p => can(p[0])).map(p => '<li>' + I.check + '<span><b>' + esc(p[1]) + '</b><small>' + esc(p[2]) + '</small></span></li>').join('') + '</ul>' +
-    '<h2 style="margin-top:18px">Đăng xuất</h2><p class="muted">Tiến độ đã được lưu.' + (Store.mode === 'local' ? ' Bản này lưu trên trình duyệt của máy này.' : '') + '</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="logout">' + I.out + 'Đăng xuất</button>' + (anyAdmin() ? '<a class="btn" href="#quan-ly">Mở trang Quản lý</a>' : '') + '</div></section></div>';
+    '<h2 style="margin-top:18px">Đăng xuất</h2><p class="muted">Tiến độ đã được lưu.' + (Store.mode === 'local' ? ' Bản này lưu trên trình duyệt của máy này.' : '') + '</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="logout">' + I.out + 'Đăng xuất</button>' + (anyAdmin() ? '<a class="btn" href="#quan-ly">Mở trang Quản lý</a>' : '') + '</div></section>' + soundPanel() + '</div>';
 }
 async function loadAdmin(){
   if(S.admBusy || !(can('report.all') || anyAdmin())) return;
@@ -4381,6 +4417,7 @@ async function importData(o){
 /* ---------- Hành động ---------- */
 const ACT = {};
 ACT.say = a => { const k = a.dataset.pl; let live = true; try { live = !SS || SS.speaking || (TTS && !TTS_OFF); } catch(e){} if(S.plKey && S.plKey === k && live){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0, a.dataset.slow === '1'); act(); };
+ACT['tts-test'] = async () => { const r = await say('Hello. This is a sound test for Business English.', 'tts-test'); if(r === null) return; S.ttsTest = {ok:!!r, at:Date.now()}; render(); };
 ACT.tog = a => { const k = a.dataset.k; D[k] = D[k] ? 0 : 1; save(); render(); };
 ACT.tab = a => { stopSay(); if(REC) recStop(); S.role = null; S.res = null; history.replaceState(null, '', '#bai-' + S.les + '-' + a.dataset.k); S.tab = a.dataset.k; render(); window.scrollTo(0, Math.min(window.scrollY, ($('.tabs') || {offsetTop:0}).offsetTop - 70)); };
 ACT['step-done'] = a => {
