@@ -62,6 +62,37 @@ async def main():
         check('Hội thoại' in await pg.locator('.tabs [aria-selected=true]').inner_text() and 'Meeting New Colleagues' in await pg.inner_text('#main h1'), 'đường dẫn #bai-u1-l02-d mở thẳng phần Hội thoại của bài 1.2')
         await go(pg, '#hom-nay', 500)
         check(await pg.locator('.wd.cur.ok').count() == 1, 'Hôm nay: ô ngày hôm nay chuyển màu đã xong')
+        check(await pg.locator('.hside .tdl a[href^="#hoi-thoai-u1-"]').count() == 3, 'Hôm nay: gợi ý 3 hội thoại chủ đề của Unit đang học')
+
+        print('[hội thoại chủ đề]')
+        await go(pg, '#hoi-thoai', 500)
+        check(await pg.locator('.tcard').count() == 15 and await pg.locator('#nav a[aria-current=page][href="#hoi-thoai"]').count() == 1, 'trang Hội thoại: 15 hội thoại chủ đề, 3 mỗi Unit')
+        check(await pg.locator('.dlist').count() == 5 and await pg.locator('.dlist .lr').count() == 50 and await pg.locator('.dlist .lr.dn').count() == 1, '  kèm hội thoại của 50 bài gom theo Unit, bài 1.1 đã đóng vai có dấu xong')
+        await pg.click('[data-act=djob][data-v=pm]'); await pg.wait_for_timeout(300)
+        check(await pg.locator('.tcard').count() == 5 and await pg.locator('.tcard .jb:not(.j-pm)').count() == 0, '  lọc nghề Quản lý dự án: 5 hội thoại chủ đề')
+        await pg.click('[data-act=djob][data-v=""]'); await pg.wait_for_timeout(300)
+        await go(pg, '#hoi-thoai-u2-c3', 500)
+        check('Chasing a customer payment' in await pg.inner_text('#main h1') and await pg.locator('.chat .msg').count() == 12 and await pg.locator('.chat .ipa:not(.none)').count() == 12,
+              'mở hội thoại Unit 2 · Kế toán: 12 câu, câu nào cũng có phiên âm')
+        check(await pg.locator('.intro a[href^="#bai-u2-"]').count() == 3 and await pg.locator('#nav a[aria-current=page][href="#hoi-thoai"]').count() == 1, '  có đường dẫn tới 3 bài được ôn lại, menu sáng mục Hội thoại')
+        await pg.click('[data-act=role][data-k=B]'); await pg.wait_for_timeout(500)
+        for i in range(16):
+            if 'Xong hội thoại' in await pg.inner_text('.rolebar'): break
+            if await pg.locator('.turn [data-act=mic]').count(): await pg.click('.turn [data-act=mic]')
+            await pg.wait_for_timeout(1900)
+        check('Xong hội thoại' in await pg.inner_text('.rolebar'), 'đóng vai Peter: nói hết các câu của mình, máy đọc phần của Hoa')
+        try: await pg.wait_for_function("((JSON.parse(localStorage.getItem('bizen:bz_progress/admin') || '{}').dl || {})['u2-c3'] || {}).r === 1", timeout=5000)
+        except Exception: pass
+        d = await D()
+        check(d['dl']['u2-c3']['r'] == 1 and sum(1 for k in d['sp'] if k.startswith('l:u2-c3:')) == 6, '  lưu số lần đóng vai và điểm nói 6 câu của Peter')
+        await pg.click('[data-act=go-speak][data-t="g:u2-c3"]'); await pg.wait_for_timeout(500)
+        check('Hội thoại Unit 2 · Kế toán · Hoa' in await pg.inner_text('.spc .chip') and 'Chasing' in await pg.locator('#ssrc option:checked').inner_text(), 'Luyện nói từng câu của hội thoại chủ đề, theo đúng thứ tự')
+        await go(pg, '#luyen-nghe', 400); await pg.select_option('#lsrc', 'ht'); await pg.wait_for_timeout(300)
+        await pg.click('[data-act=lq-mode][data-v=s]'); await pg.wait_for_timeout(300)
+        check(await pg.locator('.opt').count() == 3, 'Luyện nghe câu của mọi hội thoại chủ đề')
+        await pg.click('[data-act=lq-mode][data-v=w]'); await pg.select_option('#lsrc', 'today'); await pg.wait_for_timeout(200)
+        await go(pg, '#bai-u2-l01-d', 500)
+        check(await pg.locator('.dmore a[href^="#hoi-thoai-u2-"]').count() == 3, 'phần Hội thoại của bài có đường dẫn tới 3 hội thoại chủ đề của Unit')
 
         print('[luyện nghe, chép chính tả, luyện nói]')
         await go(pg, '#luyen-nghe', 500)

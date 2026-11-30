@@ -27,7 +27,13 @@ n = lambda q: db.execute(q).fetchone()[0]
 print('SQLite: ' + str(DB))
 check(n('SELECT COUNT(*) FROM units') == 5 and n('SELECT COUNT(*) FROM lessons') == 50, 'đủ 5 Unit, 50 bài')
 check(n("SELECT COUNT(*) FROM vocabulary WHERE source = 'builtin'") == len(C['vocab']) and n('SELECT COUNT(*) FROM phrases') == len(C['phrases']), f"đủ {len(C['phrases'])} cụm từ, {len(C['vocab'])} từ vựng")
-check(n('SELECT COUNT(*) FROM dialog_lines') == len(C['lines']) and n('SELECT COUNT(*) FROM dialog_speakers') == 100, f"đủ {len(C['lines'])} câu thoại, 2 vai mỗi bài")
+check(n("SELECT COUNT(*) FROM dialogs WHERE dialog_kind = 'lesson'") == 50 and n("SELECT COUNT(*) FROM dialogs WHERE dialog_kind = 'topic'") == 15 and len(C['dialogs']) == 65, 'đủ 65 hội thoại: 50 của bài, 15 hội thoại chủ đề')
+check(n('SELECT COUNT(*) FROM dialog_lines') == len(C['lines']) and n('SELECT COUNT(*) FROM dialog_speakers') == 130, f"đủ {len(C['lines'])} câu thoại, 2 vai mỗi hội thoại")
+check([tuple(r) for r in db.execute("SELECT unit_id, GROUP_CONCAT(job_code) FROM (SELECT unit_id, job_code FROM dialogs WHERE dialog_kind = 'topic' ORDER BY unit_id, sort_order) GROUP BY unit_id")] ==
+      [(f'u{i}', 'erp,pm,acc') for i in range(1, 6)], 'mỗi Unit có 3 hội thoại chủ đề: ERP, PM, Kế toán')
+check(n("SELECT COUNT(*) FROM dialog_lessons x JOIN dialogs g ON g.dialog_id = x.dialog_id JOIN lessons l ON l.lesson_id = x.lesson_id WHERE g.dialog_kind <> 'topic' OR l.unit_id <> g.unit_id") == 0 and
+      n("SELECT COUNT(*) FROM dialogs g WHERE g.dialog_kind = 'topic' AND NOT EXISTS (SELECT 1 FROM dialog_lessons x WHERE x.dialog_id = g.dialog_id)") == 0, 'hội thoại chủ đề nào cũng gắn với các bài của chính Unit đó')
+check(n("SELECT COUNT(*) FROM dialogs WHERE (dialog_kind = 'lesson') <> (lesson_id IS NOT NULL) OR (dialog_kind = 'lesson' AND dialog_id <> lesson_id)") == 0, 'hội thoại của bài trùng mã bài, hội thoại chủ đề không thuộc bài nào')
 check(n('SELECT COUNT(*) FROM ipa_dictionary') == len(C['ipa']), f"đủ {len(C['ipa'])} mục từ điển phiên âm")
 check(n("SELECT COUNT(*) FROM phrases WHERE ipa IS NULL") + n("SELECT COUNT(*) FROM dialog_lines WHERE ipa IS NULL") + n("SELECT COUNT(*) FROM vocabulary WHERE source = 'builtin' AND (ipa IS NULL OR example_ipa IS NULL)") + n('SELECT COUNT(*) FROM lessons WHERE sample_answer_ipa IS NULL') == 0,
       'mọi cụm từ, câu thoại, từ vựng, câu mẫu đều có phiên âm')
@@ -102,7 +108,8 @@ check(not mismatch, 'số dòng từng bảng Oracle khớp bản SQLite' + (': 
 cmp = lambda q1, q2: [tuple(r) for r in ora.execute(q1)] == [tuple(r) for r in db.execute(q2)]
 check(cmp('SELECT VOCAB_ID, TERM_EN, MEANING_VI, IPA, EXAMPLE_EN, EXAMPLE_VI, EXAMPLE_IPA FROM BE_VOCABULARY ORDER BY 1', 'SELECT vocab_id, term_en, meaning_vi, ipa, example_en, example_vi, example_ipa FROM vocabulary ORDER BY 1'),
       'từ vựng (chữ có dấu, dấu nháy, phiên âm) giữ nguyên')
-check(cmp('SELECT LESSON_ID, LINE_NO, TEXT_EN, TEXT_VI, IPA FROM BE_DIALOG_LINES ORDER BY 1, 2', 'SELECT lesson_id, line_no, text_en, text_vi, ipa FROM dialog_lines ORDER BY 1, 2'), 'câu thoại giữ nguyên')
+check(cmp('SELECT DIALOG_ID, LINE_NO, TEXT_EN, TEXT_VI, IPA FROM BE_DIALOG_LINES ORDER BY 1, 2', 'SELECT dialog_id, line_no, text_en, text_vi, ipa FROM dialog_lines ORDER BY 1, 2'), 'câu thoại giữ nguyên')
+check(cmp('SELECT DIALOG_ID, DIALOG_KIND, LESSON_ID, TITLE_EN, TITLE_VI, SCENARIO_VI FROM BE_DIALOGS ORDER BY 1', 'SELECT dialog_id, dialog_kind, lesson_id, title_en, title_vi, scenario_vi FROM dialogs ORDER BY 1'), 'hội thoại giữ nguyên')
 check(cmp('SELECT LESSON_ID, SCENARIO_VI, TIP_VI, SAMPLE_ANSWER_EN, SAMPLE_ANSWER_IPA FROM BE_LESSONS ORDER BY 1', 'SELECT lesson_id, scenario_vi, tip_vi, sample_answer_en, sample_answer_ipa FROM lessons ORDER BY 1'), 'bài học giữ nguyên')
 check(cmp('SELECT USER_ID, USERNAME, DISPLAY_NAME, PASSWORD_HASH, IS_SYSTEM, STATUS FROM BE_USERS ORDER BY 1', 'SELECT user_id, username, display_name, password_hash, is_system, status FROM users ORDER BY 1'), 'tài khoản giữ nguyên')
 vs = re.findall(r'CREATE OR REPLACE VIEW (\w+) AS\n(.*?);', (ORA / '03_view.sql').read_text(encoding='utf8'), re.S)

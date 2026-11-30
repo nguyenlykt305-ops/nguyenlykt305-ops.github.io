@@ -103,6 +103,8 @@ for i, w in enumerate(sorted(custom, key=lambda w: w.get('at') or 0)):
                        'job_code': w.get('job') if w.get('job') in {j['job_code'] for j in C['jobs']} else 'all', 'ipa': own or ipa_of(w['en']),
                        'example_en': w.get('ex') or None, 'example_vi': w.get('exv') or None, 'example_ipa': ipa_of(w.get('ex')),
                        'source': 'custom', 'created_by': uid.get(w.get('by')), 'created_at': ts(w.get('at'))})
+for g in C['dialogs']: ins('dialogs', g)
+for x in C['dialog_lessons']: ins('dialog_lessons', x)
 for s in C['speakers']: ins('dialog_speakers', s)
 for l in C['lines']: ins('dialog_lines', l)
 for s in C['sounds']: ins('pronunciation_sounds', s)
@@ -111,17 +113,20 @@ cur.executemany('INSERT INTO ipa_dictionary VALUES (?, ?, ?)', [(r['token'], r['
 
 # ---- 4. kế hoạch, tiến độ
 lessons = {r[0] for r in cur.execute('SELECT lesson_id FROM lessons')}
+dialogs = {r[0] for r in cur.execute('SELECT dialog_id FROM dialogs')}
+dlg_les = dict(cur.execute('SELECT dialog_id, lesson_id FROM dialogs'))
 vocab = {r[0] for r in cur.execute('SELECT vocab_id FROM vocabulary')}
 items = {r[0] for r in cur.execute('SELECT item_key FROM phrases UNION SELECT item_key FROM dialog_lines')} | vocab | {'t:' + l for l in lessons}
 KIND = {'p': 'phrase', 'v': 'vocab', 'c': 'vocab', 'l': 'line', 't': 'task', 'sh': 'task'}
 skipped = 0
 def item(k):
-    """Khoá trên web -> (loại, bài) hoặc None nếu mục không còn."""
+    """Khoá trên web -> (loại, bài, hội thoại) hoặc None nếu mục không còn. Câu của hội thoại chủ đề không thuộc bài nào."""
     pre = k.split(':', 1)[0]
-    if pre == 'sh': return ('task', k[3:]) if k[3:] in lessons else None
+    if pre == 'sh': return ('task', k[3:], None) if k[3:] in lessons else None
     if k not in items: return None
-    les = k.split(':')[1] if pre in ('p', 'v', 'l', 't') else None
-    return KIND[pre], les
+    if pre == 'l': g = k.split(':')[1]; return 'line', dlg_les.get(g), g
+    les = k.split(':')[1] if pre in ('p', 'v', 't') else None
+    return KIND[pre], les, None
 
 prog = {} if public else (bk.get('progress') or {})
 plans = {u: d['plan'] for u, d in prog.items() if u in uid and isinstance(d, dict) and isinstance(d.get('plan'), dict)}
@@ -155,14 +160,14 @@ for u, d in prog.items():
     for k, s in (d.get('lw') or {}).items():
         it = item(k)
         if not it: skipped += 1; continue
-        ins('listening_progress', {'user_id': i, 'item_key': k, 'item_kind': it[0], 'lesson_id': it[1], 'attempts': int(s.get('n') or 0), 'correct_count': int(s.get('c') or 0), 'last_attempt_at': ts(s.get('t'))})
+        ins('listening_progress', {'user_id': i, 'item_key': k, 'item_kind': it[0], 'lesson_id': it[1], 'dialog_id': it[2], 'attempts': int(s.get('n') or 0), 'correct_count': int(s.get('c') or 0), 'last_attempt_at': ts(s.get('t'))})
     for k, s in (d.get('sp') or {}).items():
         it = item(k)
         if not it: skipped += 1; continue
-        ins('speaking_progress', {'user_id': i, 'item_key': k, 'item_kind': it[0], 'lesson_id': it[1], 'attempts': int(s.get('n') or 0),
+        ins('speaking_progress', {'user_id': i, 'item_key': k, 'item_kind': it[0], 'lesson_id': it[1], 'dialog_id': it[2], 'attempts': int(s.get('n') or 0),
                                   'best_stars': max(0, min(3, int(s.get('b') or 0))), 'last_stars': None if s.get('l') is None else max(0, min(3, int(s['l']))), 'last_attempt_at': ts(s.get('t'))})
-    for les, s in (d.get('dl') or {}).items():
-        if les in lessons: ins('dialog_progress', {'user_id': i, 'lesson_id': les, 'play_count': int(s.get('p') or 0), 'roleplay_count': int(s.get('r') or 0), 'last_at': ts(s.get('t'))})
+    for g, s in (d.get('dl') or {}).items():
+        if g in dialogs and isinstance(s, dict): ins('dialog_progress', {'user_id': i, 'dialog_id': g, 'play_count': int(s.get('p') or 0), 'roleplay_count': int(s.get('r') or 0), 'last_at': ts(s.get('t'))})
         else: skipped += 1
     for day, s in sorted((d.get('log') or {}).items()):
         if re.fullmatch(r'\d{4}-\d\d-\d\d', day):

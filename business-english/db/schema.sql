@@ -120,27 +120,47 @@ CREATE TABLE vocabulary (
   created_at TEXT
 );
 
--- Hai vai A, B của hội thoại mỗi bài
-CREATE TABLE dialog_speakers (
+-- Hội thoại: hội thoại của từng bài (lesson) và hội thoại chủ đề tổng hợp theo nghề, 3 hội thoại mỗi Unit (topic)
+CREATE TABLE dialogs (
+  dialog_id TEXT PRIMARY KEY,   -- Hội thoại của bài: trùng mã bài (u1-l01); hội thoại chủ đề: u<unit>-c<số>, cũng là đường dẫn #hoi-thoai-u1-c1 trên web
+  dialog_kind TEXT NOT NULL CHECK (dialog_kind IN ('lesson', 'topic')),   -- lesson: hội thoại trong bài; topic: hội thoại chủ đề của Unit
+  unit_id TEXT NOT NULL REFERENCES units(unit_id),
+  lesson_id TEXT UNIQUE REFERENCES lessons(lesson_id) ON DELETE CASCADE,   -- Bài chứa hội thoại; trống với hội thoại chủ đề
+  sort_order INTEGER NOT NULL,
+  title_en TEXT NOT NULL,
+  title_vi TEXT NOT NULL,
+  job_code TEXT NOT NULL REFERENCES jobs(job_code),   -- Nghề của tình huống
+  scenario_vi TEXT NOT NULL
+);
+
+-- Hội thoại chủ đề ôn lại mẫu câu của những bài nào trong Unit
+CREATE TABLE dialog_lessons (
+  dialog_id TEXT NOT NULL REFERENCES dialogs(dialog_id) ON DELETE CASCADE,
   lesson_id TEXT NOT NULL REFERENCES lessons(lesson_id) ON DELETE CASCADE,
+  PRIMARY KEY (dialog_id, lesson_id)
+);
+
+-- Hai vai A, B của từng hội thoại
+CREATE TABLE dialog_speakers (
+  dialog_id TEXT NOT NULL REFERENCES dialogs(dialog_id) ON DELETE CASCADE,
   speaker_role TEXT NOT NULL CHECK (speaker_role IN ('A', 'B')),
   speaker_name TEXT NOT NULL,
   job_title_en TEXT NOT NULL,
   job_title_vi TEXT NOT NULL,
-  PRIMARY KEY (lesson_id, speaker_role)
+  PRIMARY KEY (dialog_id, speaker_role)
 );
 
 -- Từng câu hội thoại
 CREATE TABLE dialog_lines (
-  lesson_id TEXT NOT NULL,
+  dialog_id TEXT NOT NULL,
   line_no INTEGER NOT NULL,   -- Từ 1
   speaker_role TEXT NOT NULL,
-  item_key TEXT NOT NULL UNIQUE,   -- Khoá trên web: l:<bài>:<số từ 0>
+  item_key TEXT NOT NULL UNIQUE,   -- Khoá trên web: l:<mã hội thoại>:<số từ 0>
   text_en TEXT NOT NULL,
   text_vi TEXT NOT NULL,
   ipa TEXT,
-  PRIMARY KEY (lesson_id, line_no),
-  FOREIGN KEY (lesson_id, speaker_role) REFERENCES dialog_speakers(lesson_id, speaker_role) ON DELETE CASCADE
+  PRIMARY KEY (dialog_id, line_no),
+  FOREIGN KEY (dialog_id, speaker_role) REFERENCES dialog_speakers(dialog_id, speaker_role) ON DELETE CASCADE
 );
 
 -- Bảng âm Anh-Mỹ (ký hiệu toPhonetics) ở trang Phát âm
@@ -238,7 +258,8 @@ CREATE TABLE listening_progress (
   user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
   item_key TEXT NOT NULL,   -- p:… cụm từ, v:… / c:… từ vựng, l:… câu thoại, t:… bài nói
   item_kind TEXT NOT NULL CHECK (item_kind IN ('phrase', 'vocab', 'line', 'task')),
-  lesson_id TEXT REFERENCES lessons(lesson_id) ON DELETE CASCADE,
+  lesson_id TEXT REFERENCES lessons(lesson_id) ON DELETE CASCADE,   -- Bài của mục; trống với câu của hội thoại chủ đề, từ riêng
+  dialog_id TEXT REFERENCES dialogs(dialog_id) ON DELETE CASCADE,   -- Hội thoại của câu thoại (l:…)
   attempts INTEGER NOT NULL,
   correct_count INTEGER NOT NULL,
   last_attempt_at TEXT,
@@ -250,7 +271,8 @@ CREATE TABLE speaking_progress (
   user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
   item_key TEXT NOT NULL,   -- Như listening_progress, thêm sh:<bài> là nói theo câu mẫu
   item_kind TEXT NOT NULL CHECK (item_kind IN ('phrase', 'vocab', 'line', 'task')),
-  lesson_id TEXT REFERENCES lessons(lesson_id) ON DELETE CASCADE,
+  lesson_id TEXT REFERENCES lessons(lesson_id) ON DELETE CASCADE,   -- Bài của mục; trống với câu của hội thoại chủ đề, từ riêng
+  dialog_id TEXT REFERENCES dialogs(dialog_id) ON DELETE CASCADE,   -- Hội thoại của câu thoại (l:…)
   attempts INTEGER NOT NULL,
   best_stars INTEGER NOT NULL,
   last_stars INTEGER,
@@ -258,14 +280,14 @@ CREATE TABLE speaking_progress (
   PRIMARY KEY (user_id, item_key)
 );
 
--- Hội thoại: số lần nghe cả bài, số lần đóng vai
+-- Hội thoại (của bài và chủ đề): số lần nghe cả bài, số lần đóng vai
 CREATE TABLE dialog_progress (
   user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
-  lesson_id TEXT NOT NULL REFERENCES lessons(lesson_id) ON DELETE CASCADE,
+  dialog_id TEXT NOT NULL REFERENCES dialogs(dialog_id) ON DELETE CASCADE,
   play_count INTEGER NOT NULL DEFAULT 0,
   roleplay_count INTEGER NOT NULL DEFAULT 0,
   last_at TEXT,
-  PRIMARY KEY (user_id, lesson_id)
+  PRIMARY KEY (user_id, dialog_id)
 );
 
 -- Mỗi ngày học: số hoạt động và thời gian học (giây)
@@ -283,7 +305,7 @@ CREATE TABLE practice_sessions (
   user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
   kind TEXT NOT NULL CHECK (kind IN ('listening', 'speaking')),
   practice_mode TEXT NOT NULL CHECK (practice_mode IN ('vocab', 'sentence', 'dictation', 'model')),   -- vocab từ vựng, sentence câu, dictation chép chính tả, model nói theo câu mẫu
-  source TEXT,   -- Nội dung đã chọn: today, review, done, u:<unit>, l:<bài>, j:<nghề>, w:<ngày ôn tập>, trống là tất cả
+  source TEXT,   -- Nội dung đã chọn: today, review, done, u:<unit>, l:<bài>, j:<nghề>, w:<ngày ôn tập>, g:<hội thoại>, ht (mọi hội thoại chủ đề), trống là tất cả
   correct_count INTEGER NOT NULL,
   question_count INTEGER NOT NULL,
   score_pct INTEGER,
@@ -305,7 +327,7 @@ CREATE VIEW v_lessons AS
 SELECT l.lesson_id, l.lesson_code, u.unit_no, u.title_en AS unit_en, l.title_en, l.title_vi, j.name_vi AS job,
        (SELECT COUNT(*) FROM phrases p WHERE p.lesson_id = l.lesson_id) AS phrase_count,
        (SELECT COUNT(*) FROM vocabulary v WHERE v.lesson_id = l.lesson_id) AS vocab_count,
-       (SELECT COUNT(*) FROM dialog_lines d WHERE d.lesson_id = l.lesson_id) AS line_count, l.sort_order
+       (SELECT COUNT(*) FROM dialog_lines d JOIN dialogs g ON g.dialog_id = d.dialog_id WHERE g.lesson_id = l.lesson_id) AS line_count, l.sort_order
   FROM lessons l JOIN units u ON u.unit_id = l.unit_id JOIN jobs j ON j.job_code = l.job_code;
 
 -- Từ vựng kèm bài, Unit, nghề
@@ -314,11 +336,20 @@ SELECT v.vocab_id, v.term_en, v.ipa, v.meaning_vi, j.name_vi AS job, v.job_code,
   FROM vocabulary v JOIN jobs j ON j.job_code = v.job_code
   LEFT JOIN lessons l ON l.lesson_id = v.lesson_id LEFT JOIN units u ON u.unit_id = l.unit_id;
 
--- Kịch bản hội thoại từng bài
+-- Hội thoại của bài và hội thoại chủ đề, kèm Unit, nghề, số câu
+CREATE VIEW v_dialogs AS
+SELECT g.dialog_id, g.dialog_kind, u.unit_no, u.title_en AS unit_en, l.lesson_code, g.title_en, g.title_vi, j.name_vi AS job,
+       (SELECT COUNT(*) FROM dialog_lines d WHERE d.dialog_id = g.dialog_id) AS line_count,
+       (SELECT COUNT(*) FROM dialog_lessons x WHERE x.dialog_id = g.dialog_id) AS practiced_lessons, g.sort_order
+  FROM dialogs g JOIN units u ON u.unit_id = g.unit_id JOIN jobs j ON j.job_code = g.job_code
+  LEFT JOIN lessons l ON l.lesson_id = g.lesson_id;
+
+-- Kịch bản từng hội thoại (của bài và chủ đề)
 CREATE VIEW v_dialog_script AS
-SELECT d.lesson_id, l.lesson_code, d.line_no, s.speaker_name, s.job_title_vi, d.text_en, d.ipa, d.text_vi
-  FROM dialog_lines d JOIN lessons l ON l.lesson_id = d.lesson_id
-  JOIN dialog_speakers s ON s.lesson_id = d.lesson_id AND s.speaker_role = d.speaker_role;
+SELECT g.dialog_id, g.dialog_kind, u.unit_no, l.lesson_code, g.title_en AS dialog_en, d.line_no, s.speaker_name, s.job_title_vi, d.text_en, d.ipa, d.text_vi
+  FROM dialog_lines d JOIN dialogs g ON g.dialog_id = d.dialog_id JOIN units u ON u.unit_id = g.unit_id
+  LEFT JOIN lessons l ON l.lesson_id = g.lesson_id
+  JOIN dialog_speakers s ON s.dialog_id = d.dialog_id AND s.speaker_role = d.speaker_role;
 
 -- Quyền của từng người theo vai trò
 CREATE VIEW v_user_permissions AS
@@ -334,6 +365,7 @@ SELECT u.user_id, u.username, u.display_name, r.code AS role_code, u.job_code, u
        (SELECT COALESCE(SUM(x.attempts), 0) FROM listening_progress x WHERE x.user_id = u.user_id) AS listening_attempts,
        (SELECT CASE WHEN SUM(x.attempts) > 0 THEN ROUND(100.0 * SUM(x.correct_count) / SUM(x.attempts)) END FROM listening_progress x WHERE x.user_id = u.user_id) AS listening_pct,
        (SELECT COUNT(*) FROM speaking_progress x WHERE x.user_id = u.user_id AND x.best_stars >= 2) AS speaking_ok_items,
+       (SELECT COUNT(*) FROM dialog_progress x WHERE x.user_id = u.user_id AND x.roleplay_count > 0) AS dialogs_roleplayed,
        (SELECT COUNT(*) FROM daily_activity x WHERE x.user_id = u.user_id AND x.actions > 0) AS active_days,
        (SELECT ROUND(COALESCE(SUM(x.study_seconds), 0) / 60.0) FROM daily_activity x WHERE x.user_id = u.user_id) AS study_minutes,
        (SELECT MAX(x.activity_date) FROM daily_activity x WHERE x.user_id = u.user_id AND x.actions > 0) AS last_study_date,
@@ -361,8 +393,8 @@ SELECT s.user_id, u.username, s.session_date, s.session_kind, s.seq, l.lesson_co
 
 -- Mục cần ôn: nghe đúng dưới 67% hoặc nói chưa đạt 2 sao
 CREATE VIEW v_items_to_review AS
-SELECT x.user_id, x.item_key, x.lesson_id, 'listening' AS reason, x.attempts, x.correct_count AS score
+SELECT x.user_id, x.item_key, x.lesson_id, x.dialog_id, 'listening' AS reason, x.attempts, x.correct_count AS score
   FROM listening_progress x WHERE x.attempts > 0 AND x.correct_count * 3 < x.attempts * 2
 UNION ALL
-SELECT y.user_id, y.item_key, y.lesson_id, 'speaking', y.attempts, y.best_stars
+SELECT y.user_id, y.item_key, y.lesson_id, y.dialog_id, 'speaking', y.attempts, y.best_stars
   FROM speaking_progress y WHERE y.attempts > 0 AND y.best_stars < 2;

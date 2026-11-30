@@ -83,8 +83,17 @@ function vHome(){
     '<section class="panel"><div class="ph"><h2>Tuần này</h2><a href="#ke-hoach" class="muted">Xem kế hoạch</a></div>' + weekStrip(ps) + '</section>' +
     '<div class="kpis k3">' + kpi(dc + '/' + LESSONS.length, 'bài đã học') + kpi(sk, 'ngày học liền') + kpi(mins(L.sec), 'phút hôm nay', D.plan ? 'mục tiêu ' + D.plan.min + ' phút' : '') + '</div>' +
     '<section class="panel"><h2>Nhắc học</h2>' + (D.plan ? '<p class="muted">Nhắc lúc <b>' + esc(D.plan.time) + '</b> vào ' + D.plan.days.map(x => WDS[x]).join(', ') + (D.plan.review >= 0 ? ', ôn tập ' + WDS[D.plan.review] : '') + '.</p><div class="row"><a class="btn sm" href="#ke-hoach">' + I.cal + 'Thêm vào Lịch điện thoại</a></div>' : '<p class="muted">Chưa có kế hoạch. Lập kế hoạch để thêm lịch nhắc vào điện thoại.</p>') + '</section>' +
+    homeTopics() +
     '<section class="panel"><div class="ph"><h2>Cần ôn</h2><span class="muted">' + rv + ' mục</span></div>' + (rv ? '<p class="muted">Những câu bạn nghe sai hoặc nói chưa đạt.</p><div class="row"><button type="button" class="btn sm" data-act="go-listen" data-m="w" data-t="review">' + I.ear + 'Luyện nghe</button><button type="button" class="btn sm" data-act="go-speak" data-m="s" data-t="review">' + I.mic + 'Luyện nói</button></div>' : '<p class="muted">Chưa có mục nào. Mục bạn nghe sai, nói chưa đạt sẽ hiện ở đây.</p>') + '</section>' +
     '</aside></div>';
+}
+
+function homeTopics(){
+  const u = (LESSONS.find(l => !lesDone(D, l.id)) || LESSONS[LESSONS.length - 1]).u;
+  if(!u.C.length) return '';
+  const n = u.L.filter(l => lesDone(D, l.id)).length;
+  return '<section class="panel"><div class="ph"><h2>' + I.chat + 'Hội thoại Unit ' + u.n + '</h2><a href="#hoi-thoai" class="muted">Tất cả</a></div><p class="muted">' +
+    (n >= 3 ? 'Bạn đã học ' + n + ' bài của Unit này. Đóng vai một hội thoại chủ đề để ôn lại.' : 'Ba hội thoại tổng hợp theo nghề. Học vài bài của Unit rồi đóng vai để ôn.') + '</p>' + topicLinks(u) + '</section>';
 }
 
 /* ---------- Trang: Bài học (5 Unit × 10 bài) ---------- */
@@ -98,7 +107,8 @@ function vLessons(){
       return '<section class="unit" style="--tint:var(--t' + u.tint + ')"><div class="uh"><span class="ue" aria-hidden="true">' + esc(u.e) + '</span><div><h2>Unit ' + u.n + ' · <span lang="en">' + esc(u.en) + '</span></h2><p class="muted">' + esc(u.vi) + ' · ' + n + '/10 bài</p></div>' + meter(n * 10, 'um') + '</div>' +
         '<ol class="ll">' + ls.map(l => { const st = STEPS.filter(s => stepDone(D, l.id, s[0])).length, dn = lesDone(D, l.id);
           return '<li><a class="lr' + (dn ? ' dn' : '') + '" href="#bai-' + l.id + '"><span class="ln">' + (dn ? I.check : l.no) + '</span><span class="lt"><b lang="en">' + esc(l.en) + '</b><small>' + esc(l.vi) + '</small></span>' + jobB(l.r) +
-            (todayIds.includes(l.id) ? '<span class="today">Hôm nay</span>' : '') + '<span class="lp" aria-label="' + st + ' trên 4 phần">' + STEPS.map(s => '<i class="' + (stepDone(D, l.id, s[0]) ? 'ok' : '') + '"></i>').join('') + '</span></a></li>'; }).join('') + '</ol></section>';
+            (todayIds.includes(l.id) ? '<span class="today">Hôm nay</span>' : '') + '<span class="lp" aria-label="' + st + ' trên 4 phần">' + STEPS.map(s => '<i class="' + (stepDone(D, l.id, s[0]) ? 'ok' : '') + '"></i>').join('') + '</span></a></li>'; }).join('') + '</ol>' +
+        (u.C.length ? '<div class="utd"><b>' + I.chat + 'Hội thoại chủ đề</b>' + topicLinks({C:u.C.filter(c => !f || c.r === f)}, 'in') + '</div>' : '') + '</section>';
     }).join('');
 }
 
@@ -115,14 +125,28 @@ function vocabCard(it, showLes){
     '<div class="row vca">' + micBtn(it.en, it.k) + '<button type="button" class="btn sm' + (known ? ' on2' : '') + '" data-act="known" data-k="' + esc(it.k) + '" aria-pressed="' + known + '">' + I.check + (known ? 'Đã thuộc' : 'Đánh dấu đã thuộc') + '</button>' +
     (showLes && it.l ? '<a class="muted sm2" href="#bai-' + it.l.id + '-w">Bài ' + it.l.no + '</a>' : '') + (it.custom ? '<span class="muted sm2">Từ riêng của nhóm</span>' : '') + '</div>' + resBox(it.k) + '</article>';
 }
-function bubble(l, x, i, R){
-  const who = x[0], p = l.d[who], key = 'l:' + l.id + ':' + i, cur = R && !R.done && R.i === i, mine = cur && R.me === who;
+function bubble(g, x, i, R){
+  const who = x[0], p = g.d[who], key = 'l:' + g.id + ':' + i, cur = R && !R.done && R.i === i, mine = cur && R.me === who;
   return '<div class="msg' + (who === 'B' ? ' r' : '') + (cur ? ' cur' : '') + '" data-pl="' + key + '" id="m' + i + '"><span class="av" style="--tint:var(--t' + (who === 'A' ? 1 : 3) + ')" aria-hidden="true">' + esc(initials(p[0])) + '</span><div class="bub">' +
     '<span class="nm">' + esc(p[0]) + ' · ' + esc(p[2]) + '</span>' +
     '<p class="men"><span lang="en">' + esc(x[1]) + '</span>' + spk(x[1], key, 'Nghe câu này', who === 'A' ? 1 : 0, 1) + '</p>' +
     (D.ipa ? '<p class="mipa">' + ipaA(x[1]) + '</p>' : '') + (D.vi ? '<p class="mvi">' + esc(x[2]) + '</p>' : '') +
     (mine ? '<div class="turn"><b>Đến lượt bạn</b>' + (canSay() ? '<button type="button" class="btn sm" data-act="say" data-t="' + esc(x[1]) + '" data-pl="' + key + '">' + I.spk + 'Nghe mẫu</button>' : '') + micBtn(x[1], key, 'Nói câu này') + '<button type="button" class="btn sm pri" data-act="role-next">Tiếp' + I.next + '</button></div>' + resBox(key) : (!R ? resBox(key) : '')) +
     '</div></div>';
+}
+/* Một hội thoại: nghe cả bài, đóng vai A hoặc B (dùng cho hội thoại của bài và hội thoại chủ đề) */
+function dlgBlock(g, R){
+  const st = D.dl[g.id];
+  return '<p class="muted dctx">' + esc(g.d.A[0]) + ' (' + esc(g.d.A[2]) + ') và ' + esc(g.d.B[0]) + ' (' + esc(g.d.B[2]) + ') · ' + g.d.l.length + ' câu' + (st && st.r ? ' · bạn đã đóng vai ' + st.r + ' lần' : '') + '</p>' +
+    '<div class="row acts">' + (canSay() ? '<button type="button" class="btn pri" data-act="dlg-play" data-g="' + g.id + '">' + I.play + (S.playing === 'dlg' ? 'Dừng' : g.kind === 'topic' ? 'Nghe cả hội thoại' : 'Nghe cả bài') + '</button>' : '') +
+    ['A', 'B'].map(w => '<button type="button" class="btn" data-act="role" data-g="' + g.id + '" data-k="' + w + '" aria-pressed="' + !!(R && R.me === w) + '">' + I.user + 'Tôi đóng vai ' + esc(g.d[w][0]) + '</button>').join('') + '</div>' +
+    (R ? '<p class="rolebar"><span>Bạn là <b>' + esc(g.d[R.me][0]) + '</b>. ' + (R.done ? 'Xong hội thoại. Làm tốt lắm!' : 'Nghe người kia nói. Đến lượt bạn thì nói câu đang tô sáng.') + '</span>' + (R.done ? '' : '<button type="button" class="btn sm" data-act="role-next">Câu tiếp</button>') + '<button type="button" class="btn ghost sm" data-act="role-stop">Thôi đóng vai</button></p>' : '') +
+    '<div class="chat">' + g.d.l.map((x, i) => bubble(g, x, i, R)).join('') + '</div>';
+}
+const roleOn = id => S.role && S.role.g === id ? S.role : null;
+const dlgDone = id => !!(D.dl[id] && D.dl[id].r);
+function topicLinks(u, cls){
+  return '<ul class="tdl' + (cls ? ' ' + cls : '') + '">' + u.C.map(c => '<li><a href="#hoi-thoai-' + c.id + '">' + jobB(c.r) + '<span lang="en">' + esc(c.en) + '</span>' + (dlgDone(c.id) ? '<span class="okt">' + I.check + '</span>' : '') + '</a></li>').join('') + '</ul>';
 }
 function nextTabBtn(l, k){
   const i = STEPS.findIndex(s => s[0] === k), nx = STEPS[i + 1], done = stepDone(D, l.id, k);
@@ -131,7 +155,7 @@ function nextTabBtn(l, k){
 }
 function vLesson(){
   const l = LMAP[S.les]; if(!l) return vLessons();
-  const k = S.tab, R = S.role && S.role.l === l.id ? S.role : null, pv = LESSONS[l.i - 1], nx = LESSONS[l.i + 1];
+  const k = S.tab, R = roleOn(l.id), pv = LESSONS[l.i - 1], nx = LESSONS[l.i + 1];
   let body = '';
   if(k === 'p'){
     body = '<div class="row acts">' + (canSay() ? '<button type="button" class="btn" data-act="playall" data-l="' + l.id + '">' + I.spk + (S.playing === 'all' ? 'Dừng' : 'Nghe tất cả') + '</button>' : '') +
@@ -140,12 +164,7 @@ function vLesson(){
   } else if(k === 'w'){
     body = '<div class="vgrid">' + l.w.map((w, i) => vocabCard(ITEM['v:' + l.id + ':' + i])).join('') + '</div>';
   } else if(k === 'd'){
-    const st = D.dl[l.id];
-    body = '<p class="muted dctx">' + esc(l.d.A[0]) + ' (' + esc(l.d.A[2]) + ') và ' + esc(l.d.B[0]) + ' (' + esc(l.d.B[2]) + ')' + (st && st.r ? ' · bạn đã đóng vai ' + st.r + ' lần' : '') + '</p>' +
-      '<div class="row acts">' + (canSay() ? '<button type="button" class="btn pri" data-act="dlg-play">' + I.play + (S.playing === 'dlg' ? 'Dừng' : 'Nghe cả bài') + '</button>' : '') +
-      ['A', 'B'].map(w => '<button type="button" class="btn" data-act="role" data-k="' + w + '" aria-pressed="' + !!(R && R.me === w) + '">' + I.user + 'Tôi đóng vai ' + esc(l.d[w][0]) + '</button>').join('') + '</div>' +
-      (R ? '<p class="rolebar"><span>Bạn là <b>' + esc(l.d[R.me][0]) + '</b>. ' + (R.done ? 'Xong hội thoại. Làm tốt lắm!' : 'Nghe người kia nói. Đến lượt bạn thì nói câu đang tô sáng.') + '</span>' + (R.done ? '' : '<button type="button" class="btn sm" data-act="role-next">Câu tiếp</button>') + '<button type="button" class="btn ghost sm" data-act="role-stop">Thôi đóng vai</button></p>' : '') +
-      '<div class="chat">' + l.d.l.map((x, i) => bubble(l, x, i, R)).join('') + '</div>';
+    body = dlgBlock(l.g, R) + (l.u.C.length ? '<section class="panel dmore"><h3>' + I.chat + 'Hội thoại chủ đề của Unit ' + l.u.n + '</h3><p class="muted">Ba hội thoại dài hơn, ghép mẫu câu của nhiều bài trong Unit, mỗi nghề một hội thoại. Học xong vài bài thì đóng vai để ôn lại.</p>' + topicLinks(l.u) + '</section>' : '');
   } else {
     const kt = 't:' + l.id, best = D.sp[kt], show = S.show[l.id] || (best && best.n);
     body = '<section class="panel task"><h3>Đề bài</h3><p class="q">' + esc(l.s.q) + '</p>' +
@@ -165,20 +184,57 @@ function vLesson(){
 }
 async function roleStep(){
   const R = S.role; if(!R) return;
-  const l = LMAP[R.l];
-  if(R.i >= l.d.l.length){
-    R.done = true; const st = D.dl[l.id] || (D.dl[l.id] = {}); st.r = (st.r || 0) + 1; st.t = Date.now(); act(2);
-    markStep(l.id, 'd', true); toast('Xong hội thoại!'); render(); return;
+  const g = DMAP[R.g]; if(!g){ S.role = null; return; }
+  if(R.i >= g.d.l.length){
+    R.done = true; const st = D.dl[g.id] || (D.dl[g.id] = {}); st.r = (st.r || 0) + 1; st.t = Date.now(); act(2);
+    if(g.kind === 'lesson') markStep(g.id, 'd', true); else save();
+    toast('Xong hội thoại!'); render(); return;
   }
   S.res = null; render();
   const el = document.getElementById('m' + R.i); if(el) el.scrollIntoView({block:'center', behavior:'smooth'});
-  const x = l.d.l[R.i];
+  const x = g.d.l[R.i];
   if(x[0] === R.me) return;
-  const r = await say(x[1], 'l:' + l.id + ':' + R.i, x[0] === 'A' ? 1 : 0);
+  const r = await say(x[1], 'l:' + g.id + ':' + R.i, x[0] === 'A' ? 1 : 0);
   if(r === null || S.role !== R) return;
   if(r === false) await sleep(2200);
   if(S.role !== R) return;
   R.i++; roleStep();
+}
+
+/* ---------- Trang: Hội thoại (hội thoại chủ đề theo nghề và hội thoại của từng bài, gom theo Unit) ---------- */
+function topicCard(c){
+  const st = D.dl[c.id];
+  return '<article class="panel tcard" style="--tint:var(--t' + c.u.tint + ')"><div class="lch">' + jobB(c.r) + (st && st.r ? '<span class="okt">' + I.check + 'Đã đóng vai ' + st.r + ' lần</span>' : '<span class="muted sm2">' + c.d.l.length + ' câu</span>') + '</div>' +
+    '<h3><a href="#hoi-thoai-' + c.id + '" lang="en">' + esc(c.en) + '</a></h3><p class="muted">' + esc(c.vi) + '</p>' +
+    '<p class="sm2">' + esc(c.d.A[0]) + ' · ' + esc(c.d.A[2]) + '<br>' + esc(c.d.B[0]) + ' · ' + esc(c.d.B[2]) + '</p>' +
+    '<p class="muted sm2">Ôn mẫu câu bài ' + c.ls.map(id => LMAP[id].no).join(', ') + '</p>' +
+    '<div class="row vca"><a class="btn pri sm" href="#hoi-thoai-' + c.id + '">' + I.chat + (st && st.r ? 'Đóng vai lại' : 'Vào hội thoại') + '</a></div></article>';
+}
+function vDialogs(){
+  const f = S.djob, nT = TOPICS.filter(c => dlgDone(c.id)).length, nL = LESSONS.filter(l => dlgDone(l.id)).length;
+  return head('Hội thoại', TOPICS.length + ' hội thoại chủ đề theo nghề (mỗi Unit 3 hội thoại: tư vấn ERP, quản lý dự án, kế toán) và ' + LESSONS.length + ' hội thoại của từng bài. Bạn đã đóng vai ' + nT + '/' + TOPICS.length + ' hội thoại chủ đề, ' + nL + '/' + LESSONS.length + ' hội thoại bài.', false) +
+    '<div class="pbar"><div class="seg" role="group" aria-label="Lọc theo nghề">' + segBtn('djob', '', f, 'Tất cả') + JOBS.map(j => segBtn('djob', j, f, JOB[j].vi)).join('') + '</div>' +
+    '<button type="button" class="btn" data-act="go-listen" data-m="s" data-t="ht">' + I.ear + 'Luyện nghe hội thoại chủ đề</button><button type="button" class="btn" data-act="go-speak" data-m="s" data-t="ht">' + I.mic + 'Luyện nói</button></div>' +
+    UNITS.map(u => {
+      const cs = u.C.filter(c => !f || c.r === f), ls = u.L.filter(l => !f || l.r === f);
+      if(!cs.length && !ls.length) return '';
+      return '<section class="unit" style="--tint:var(--t' + u.tint + ')"><div class="uh"><span class="ue" aria-hidden="true">' + esc(u.e) + '</span><div><h2>Unit ' + u.n + ' · <span lang="en">' + esc(u.en) + '</span></h2><p class="muted">' + esc(u.vi) + '</p></div>' +
+        meter(u.C.filter(c => dlgDone(c.id)).length * 100 / Math.max(1, u.C.length), 'um') + '</div>' +
+        (cs.length ? '<div class="tgrid">' + cs.map(topicCard).join('') + '</div>' : '') +
+        (ls.length ? '<details class="dlist"><summary>Hội thoại trong ' + ls.length + ' bài' + (f ? ' của nghề ' + JOB[f].vi : '') + '</summary><ol class="ll">' + ls.map(l => '<li><a class="lr' + (dlgDone(l.id) ? ' dn' : '') + '" href="#bai-' + l.id + '-d"><span class="ln">' + (dlgDone(l.id) ? I.check : l.no) + '</span><span class="lt"><b lang="en">' + esc(l.en) + '</b><small>' +
+          esc(l.d.A[0]) + ' (' + esc(l.d.A[2]) + ') và ' + esc(l.d.B[0]) + ' (' + esc(l.d.B[2]) + ')</small></span>' + jobB(l.r) + '</a></li>').join('') + '</ol></details>' : '') + '</section>';
+    }).join('');
+}
+function vDialog(){
+  const c = DMAP[S.dlg]; if(!c || c.kind !== 'topic') return vDialogs();
+  const R = roleOn(c.id), i = TOPICS.indexOf(c), pv = TOPICS[i - 1], nx = TOPICS[i + 1];
+  return '<a class="back" href="#hoi-thoai">' + I.prev + 'Tất cả hội thoại</a>' +
+    head('<span lang="en">' + esc(c.en) + '</span>', esc(c.vi) + ' · Unit ' + c.u.n + ' ' + esc(c.u.en) + ' ' + jobB(c.r), true) +
+    '<section class="panel intro"><p><b>Tình huống.</b> ' + esc(c.sc) + '</p><p><b>Ôn lại mẫu câu của bài.</b> ' + c.ls.map(id => lesLink(LMAP[id], 'Bài ' + LMAP[id].no + ' <span lang="en">' + esc(LMAP[id].en) + '</span>')).join(' · ') + '</p>' +
+    '<p class="tip"><b>Cách luyện.</b> Nghe cả hội thoại một lượt, bật nghĩa tiếng Việt nếu cần. Sau đó đóng vai một người: máy đọc phần người kia, đến lượt bạn thì nói câu đang tô sáng. Đổi vai rồi làm lại.</p></section>' +
+    dlgBlock(c, R) +
+    '<div class="tabend"><button type="button" class="btn" data-act="go-listen" data-m="s" data-t="g:' + c.id + '">' + I.ear + 'Luyện nghe hội thoại này</button><button type="button" class="btn" data-act="go-listen" data-m="c" data-t="g:' + c.id + '">' + I.ear + 'Chép chính tả</button><button type="button" class="btn" data-act="go-speak" data-m="s" data-t="g:' + c.id + '">' + I.mic + 'Luyện nói từng câu</button></div>' +
+    '<div class="fnav">' + (pv ? '<a class="btn ghost" href="#hoi-thoai-' + pv.id + '">' + I.prev + 'Hội thoại ' + pv.no + '</a>' : '<span></span>') + (nx ? '<a class="btn ghost" href="#hoi-thoai-' + nx.id + '">Hội thoại ' + nx.no + I.next + '</a>' : '') + '</div>';
 }
 
 /* ---------- Trang: Từ vựng theo nghề ---------- */
@@ -244,8 +300,19 @@ function srcLessons(src){
   if(src.startsWith('l:') && LMAP[src.slice(2)]) return [LMAP[src.slice(2)]];
   if(src.startsWith('j:')) return LESSONS.filter(l => l.r === src.slice(2));
   if(src.startsWith('w:')){ const ps = planState(D), e = ps && ps.sch.find(x => x.kind === 'review' && x.date === src.slice(2)); if(e) return e.ids.map(id => LMAP[id]); }
+  if(src.startsWith('g:') && DMAP[src.slice(2)]) return DMAP[src.slice(2)].ls.map(id => LMAP[id]);
   return LESSONS;
 }
+/* Hội thoại chủ đề đi cùng nguồn luyện tập (tất cả, theo Unit, theo nghề, một hội thoại, mọi hội thoại chủ đề) */
+function srcTopics(src){
+  src = src || '';
+  if(!src || src === 'ht') return TOPICS;
+  if(src.startsWith('u:') && UMAP[src.slice(2)]) return UMAP[src.slice(2)].C;
+  if(src.startsWith('j:')) return TOPICS.filter(c => c.r === src.slice(2));
+  if(src.startsWith('g:') && DMAP[src.slice(2)]) return [DMAP[src.slice(2)]];
+  return [];
+}
+const dlgItems = g => g.d.l.map((x, i) => ITEM['l:' + g.id + ':' + i]);
 function pool(mode, src){
   src = src || '';
   if(src === 'review'){
@@ -260,7 +327,8 @@ function pool(mode, src){
   }
   const ls = srcLessons(src);
   if(mode === 't') return ls.map(l => ITEM['t:' + l.id]);
-  const its = [].concat(...ls.map(l => l.p.map((x, i) => ITEM['p:' + l.id + ':' + i]).concat(l.d.l.map((x, i) => ITEM['l:' + l.id + ':' + i]))));
+  const dOnly = src === 'ht' || src.startsWith('g:');
+  const its = (dOnly ? [] : [].concat(...ls.map(l => l.p.map((x, i) => ITEM['p:' + l.id + ':' + i]).concat(dlgItems(l.g))))).concat(...srcTopics(src).map(dlgItems));
   return mode === 'c' ? its.filter(it => it.en.split(' ').length <= 14) : its;
 }
 function srcLabel(s){
@@ -273,15 +341,17 @@ function srcLabel(s){
   if(s.startsWith('l:') && LMAP[s.slice(2)]) return 'Bài ' + LMAP[s.slice(2)].no + ' · ' + LMAP[s.slice(2)].en;
   if(s.startsWith('j:') && JOB[s.slice(2)]) return 'Nghề: ' + JOB[s.slice(2)].vi;
   if(s.startsWith('w:')) return 'Tuần ôn tập ' + vnDate(s.slice(2));
+  if(s === 'ht') return 'Mọi hội thoại chủ đề';
+  if(s.startsWith('g:') && DMAP[s.slice(2)]) return 'Hội thoại ' + DMAP[s.slice(2)].no + ' · ' + DMAP[s.slice(2)].en;
   return 'Tất cả bài';
 }
 function srcSelect(id, val){
   const o = (v, l) => '<option value="' + esc(v) + '"' + (val === v ? ' selected' : '') + '>' + esc(l) + '</option>';
   const rv = reviewItems().length;
-  return '<label class="fld" for="' + id + '">Nội dung<select id="' + id + '">' + o('today', 'Bài hôm nay') + (rv ? o('review', 'Mục cần ôn (' + rv + ')') : '') + o('done', 'Các bài đã học') + o('', 'Tất cả bài') +
+  return '<label class="fld" for="' + id + '">Nội dung<select id="' + id + '">' + o('today', 'Bài hôm nay') + (rv ? o('review', 'Mục cần ôn (' + rv + ')') : '') + o('done', 'Các bài đã học') + o('', 'Tất cả bài') + o('ht', 'Mọi hội thoại chủ đề') +
     (val && val.startsWith('w:') ? o(val, srcLabel(val)) : '') +
     '<optgroup label="Theo nghề">' + JOBS.map(j => o('j:' + j, JOB[j].vi)).join('') + '</optgroup>' +
-    UNITS.map(u => '<optgroup label="Unit ' + u.n + ' · ' + esc(u.en) + '">' + o('u:' + u.id, 'Cả Unit ' + u.n) + u.L.map(l => o('l:' + l.id, 'Bài ' + l.no + ' · ' + l.en)).join('') + '</optgroup>').join('') +
+    UNITS.map(u => '<optgroup label="Unit ' + u.n + ' · ' + esc(u.en) + '">' + o('u:' + u.id, 'Cả Unit ' + u.n) + u.C.map(c => o('g:' + c.id, 'Hội thoại ' + JOB[c.r].s + ' · ' + c.en)).join('') + u.L.map(l => o('l:' + l.id, 'Bài ' + l.no + ' · ' + l.en)).join('') + '</optgroup>').join('') +
     (S.words.length ? o('c', 'Từ riêng của nhóm') : '') + '</select></label>';
 }
 
@@ -332,7 +402,7 @@ function lqSay(slow){ const Q = S.LQ; if(!Q || Q.i >= Q.items.length) return; sa
 /* ---------- Trang: Luyện nói ---------- */
 function mkSpeak(mode, src){
   let p = pool(mode, src); if(!p.length) p = pool(mode, '');
-  const one = src && (src.startsWith('l:') || src.startsWith('w:'));
+  const one = src && (src.startsWith('l:') || src.startsWith('w:') || src.startsWith('g:'));
   return {mode, src, items:one ? p.slice(0, 20) : shuffle(p).slice(0, mode === 't' ? 5 : 10), i:0, ok:0, okSet:{}};
 }
 function vSpeak(){
@@ -347,7 +417,7 @@ function vSpeak(){
   }
   const it = P.items[P.i], key = it.k, best = D.sp[key];
   return top + '<div class="qhead wide"><b>' + (P.i + 1) + '/' + n + '</b>' + meter(P.i * 100 / n) + '<b>Đạt ' + P.ok + '</b></div>' +
-    '<section class="panel spc"><div class="spt"><span class="chip">' + (it.l ? 'Bài ' + it.l.no + ' · ' : '') + kindName(it.kind) + '</span>' +
+    '<section class="panel spc"><div class="spt"><span class="chip">' + (it.l ? 'Bài ' + it.l.no + ' · ' + kindName(it.kind) : it.g ? 'Hội thoại ' + esc(it.g.no) + ' · ' + esc(it.g.d[it.who][0]) : kindName(it.kind)) + '</span>' +
     '<p class="en spen' + (it.en.length > 60 ? ' long' : '') + '" lang="en" data-pl="spm">' + esc(it.en) + '</p>' + (D.ipa ? '<p>' + ipaA(it.en, it.ipa) + '</p>' : '') + (D.vi ? '<p class="pvi">' + esc(it.vi) + '</p>' : '') +
     (best ? '<p class="muted best">Lần tốt nhất: ' + starRow(best.b) + '</p>' : '') +
     '<div class="row">' + (canSay() ? '<button type="button" class="btn" data-act="say" data-t="' + esc(it.en) + '" data-pl="spm">' + I.spk + 'Nghe mẫu</button><button type="button" class="btn ghost" data-act="say" data-t="' + esc(it.en) + '" data-pl="spm2" data-slow="1">Nghe chậm</button>' : '') + '</div>' +
@@ -359,7 +429,7 @@ function vSpeak(){
 function onSpoken(key, st){
   if(S.view === 'luyen-noi' && S.SP && st >= 2){ const it = S.SP.items[S.SP.i]; if(it && it.k === key && !S.SP.okSet[key]){ S.SP.okSet[key] = 1; S.SP.ok++; render(); } }
   if(S.view === 'bai' && (key.startsWith('t:') || key.startsWith('sh:')) && markStep(key.slice(key.indexOf(':') + 1), 's', false)) render();
-  if(S.view === 'bai' && S.role && st >= 2){ const R = S.role, i = R.i; if('l:' + R.l + ':' + i !== key) return; setTimeout(() => { if(S.role === R && R.i === i && !REC){ R.i++; roleStep(); } }, 1400); }
+  if((S.view === 'bai' || S.view === 'ht') && S.role && st >= 2){ const R = S.role, i = R.i; if('l:' + R.g + ':' + i !== key) return; setTimeout(() => { if(S.role === R && R.i === i && !REC){ R.i++; roleStep(); } }, 1400); }
 }
 
 /* ---------- Trang: Kế hoạch học và nhắc học ---------- */
@@ -429,11 +499,12 @@ function vReport(){
     const lv = !a ? '' : m < 10 ? 'h1' : m < 20 ? 'h2' : m < 40 ? 'h3' : 'h4';
     cells += '<i class="' + lv + (day > today() ? ' fut' : '') + (day === today() ? ' now' : '') + '" title="' + vnDate(day) + ': ' + (a ? m + ' phút, ' + a + ' hoạt động' : 'không học') + '"></i>'; }
   const allRv = reviewItems(d), rv = allRv.slice(0, 8);
-  const known = VOCAB.filter(v => d.known[v.k]).length;
+  const known = VOCAB.filter(v => d.known[v.k]).length, rpT = TOPICS.filter(c => d.dl[c.id] && d.dl[c.id].r).length, rpAll = DLGS.filter(g => d.dl[g.id] && d.dl[g.id].r).length;
   return repPicker() + head(esc(who.name) + ': ' + dc + '/' + LESSONS.length + ' bài', (who.job && JOB[who.job] ? JOB[who.job].vi + ' · ' : '') + 'Bài xong là bài đã làm đủ 4 phần: cụm từ, từ vựng, hội thoại, luyện nói.', false) +
     '<div class="kpis">' + kpi(dc + '/' + LESSONS.length, 'bài đã học', known + ' từ đã thuộc') + kpi(sk, 'ngày học liền', days28 + ' ngày học trong 4 tuần') + kpi(mins(sec7), 'phút trong 7 ngày', d.plan ? 'mục tiêu ' + d.plan.min * d.plan.days.length + ' phút/tuần' : '') +
     kpi(heard ? Math.round(right * 100 / heard) + '%' : '–', 'nghe đúng', heard ? right + '/' + heard + ' câu' : 'chưa luyện nghe') +
     kpi(sps.length ? spOk + '/' + sps.length : '–', 'câu nói đạt 2 sao', sps.length ? 'tính theo lần tốt nhất' : 'chưa luyện nói') +
+    kpi(rpAll + '/' + DLGS.length, 'hội thoại đã đóng vai', 'chủ đề ' + rpT + '/' + TOPICS.length) +
     kpi(ps ? (ps.late ? 'Chậm ' + ps.late : 'Đúng hạn') : '–', 'so với kế hoạch', ps ? 'xong dự kiến ' + vnDate(ps.end) : 'chưa có kế hoạch') + '</div>' +
     '<div class="rgrid"><section class="panel"><h2>12 tuần gần đây</h2><p class="muted" style="margin:2px 0 12px">Mỗi ô là một ngày, màu càng đậm học càng lâu.</p><div class="heatwrap"><div class="heatdays"><span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span><span>CN</span></div><div class="heat" role="img" aria-label="Thời gian học mỗi ngày trong 12 tuần">' + cells + '</div></div>' +
     '<div class="hkey"><span>Ít</span><i></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>Nhiều</span></div></section>' +

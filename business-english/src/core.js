@@ -27,7 +27,8 @@ const I = {
   play:svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
   lock:svg('<rect x="5" y="10.5" width="14" height="10" rx="2.2"' + ST + '/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"' + ST + '/>'),
   plus:svg('<path d="M12 5v14M5 12h14"' + ST + ' stroke-width="2.4"/>'),
-  out:svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"' + ST + ' stroke-width="2.2"/>')
+  out:svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"' + ST + ' stroke-width="2.2"/>'),
+  chat:svg('<path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h8a2.5 2.5 0 0 1 2.5 2.5v5A2.5 2.5 0 0 1 14 14H9l-3.5 3v-3H6a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor"/><path d="M18.5 8.5h.5A2 2 0 0 1 21 10.5v5a2 2 0 0 1-2 2h-.5v2.5l-3-2.5H12a2 2 0 0 1-1.7-1"' + ST + '/>')
 };
 
 /* ---------- Nội dung: bài học, mục luyện tập ---------- */
@@ -39,15 +40,23 @@ UNITS.forEach((u, ui) => {
   u.n = ui + 1; u.tint = ui % 6; UMAP[u.id] = u;
   u.L.forEach((l, li) => { l.u = u; l.n = li + 1; l.no = u.n + '.' + l.n; l.i = LESSONS.length; LESSONS.push(l); LMAP[l.id] = l; });
 });
-/* Mỗi mục luyện tập có một khoá cố định: p:<bài>:<số> cụm từ, v:<bài>:<số> từ vựng, l:<bài>:<số> câu thoại, t:<bài> bài nói, c:<mã> từ riêng */
+/* Hội thoại: của từng bài (mã trùng mã bài, u1-l01) và hội thoại chủ đề (u1-c1): mỗi Unit 3 hội thoại tổng hợp theo nghề ERP, PM, Kế toán */
+const DLGS = [], DMAP = {}, TOPICS = [];
+UNITS.forEach(u => {
+  u.C = (typeof TOPIC_DIALOGS !== 'undefined' && TOPIC_DIALOGS[u.id]) || [];
+  u.C.forEach((c, ci) => { Object.assign(c, {u, kind:'topic', n:ci + 1, no:'Unit ' + u.n + ' · ' + JOB[c.r].s, les:null}); c.ls = (c.ls || []).filter(id => LMAP[id]); TOPICS.push(c); });
+  u.L.forEach(l => { const g = {id:l.id, kind:'lesson', u, les:l, en:l.en, vi:l.vi, r:l.r, sc:l.sc, d:l.d, no:l.no, ls:[l.id]}; l.g = g; DLGS.push(g); DMAP[g.id] = g; });
+  u.C.forEach(c => { DLGS.push(c); DMAP[c.id] = c; });
+});
+/* Mỗi mục luyện tập có một khoá cố định: p:<bài>:<số> cụm từ, v:<bài>:<số> từ vựng, l:<hội thoại>:<số> câu thoại, t:<bài> bài nói, c:<mã> từ riêng */
 const ITEM = {};
 let VOCAB = [];
 LESSONS.forEach(l => {
   l.p.forEach((p, i) => { ITEM['p:' + l.id + ':' + i] = {k:'p:' + l.id + ':' + i, kind:'p', en:p[0], vi:p[1], l}; });
   l.w.forEach((w, i) => { ITEM['v:' + l.id + ':' + i] = {k:'v:' + l.id + ':' + i, kind:'v', en:w[0], vi:w[1], job:w[2], ex:w[3], exv:w[4], l}; });
-  l.d.l.forEach((x, i) => { ITEM['l:' + l.id + ':' + i] = {k:'l:' + l.id + ':' + i, kind:'l', en:x[1], vi:x[2], who:x[0], l}; });
   ITEM['t:' + l.id] = {k:'t:' + l.id, kind:'t', en:l.s.a, vi:l.s.v, l};
 });
+DLGS.forEach(g => g.d.l.forEach((x, i) => { ITEM['l:' + g.id + ':' + i] = {k:'l:' + g.id + ':' + i, kind:'l', en:x[1], vi:x[2], who:x[0], l:g.les, g}; }));
 function rebuild(){
   Object.keys(ITEM).forEach(k => { if(k.startsWith('c:')) delete ITEM[k]; });
   S.words.forEach(c => { ITEM['c:' + c.id] = {k:'c:' + c.id, kind:'v', en:c.en, vi:c.vi, job:c.job || 'all', ex:c.ex || '', exv:c.exv || '', ipa:c.ipa || '', l:null, custom:1, by:c.by}; });
@@ -56,8 +65,8 @@ function rebuild(){
 const kindName = k => ({p:'cụm từ', v:'từ vựng', l:'câu thoại', t:'bài nói'})[k] || '';
 
 /* ---------- Trạng thái của phiên ---------- */
-const S = {booting:true, notice:'', acc:null, first:false, view:'hom-nay', les:null, tab:'p', role:null, res:null, playing:null, plKey:null,
-  LQ:null, SP:null, lmode:'w', lsrc:'today', smode:'s', ssrc:'today', vq:'', vjob:'', vunit:'', vnew:0, ljob:'', show:{}, ipaq:'',
+const S = {booting:true, notice:'', acc:null, first:false, view:'hom-nay', les:null, dlg:null, tab:'p', role:null, res:null, playing:null, plKey:null,
+  LQ:null, SP:null, lmode:'w', lsrc:'today', smode:'s', ssrc:'today', vq:'', vjob:'', vunit:'', vnew:0, ljob:'', djob:'', show:{}, ipaq:'',
   fail:0, lockUntil:0, lastU:'', adm:null, admBusy:false, rep:null, repD:null, words:[], defPw:false, edit:null, lastAct:0};
 const newDat = () => ({v:1, ipa:1, vi:1, slow:0, les:{}, known:{}, lw:{}, sp:{}, dl:{}, rv:{}, log:{}, hist:[], plan:null, notify:0, notiDay:''});
 function fixDat(d){

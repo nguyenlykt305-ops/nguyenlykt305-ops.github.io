@@ -48,13 +48,22 @@ TABLES = [
   ('sort_order', 'int', {'nn':1}), ('term_en', T(150), {'nn':1}), ('meaning_vi', T(300), {'nn':1}), ('job_code', T(10), {'nn':1, 'ref':('jobs', 'job_code', None)}),
   ('ipa', T(300), {}), ('example_en', T(500), {}), ('example_vi', T(500), {}), ('example_ipa', T(1000), {}),
   ('source', T(10), {'nn':1, 'default':"'builtin'", 'in':['builtin', 'custom']}), ('created_by', 'int', {'ref':('users', 'user_id', SETNULL)}), ('created_at', 'ts', {})]),
- ('dialog_speakers', 'Hai vai A, B của hội thoại mỗi bài', [
-  ('lesson_id', T(12), {'nn':1, 'ref':('lessons', 'lesson_id', CASCADE)}), ('speaker_role', T(1), {'nn':1, 'in':['A', 'B']}),
-  ('speaker_name', T(60), {'nn':1}), ('job_title_en', T(100), {'nn':1}), ('job_title_vi', T(100), {'nn':1}), ('PK', ['lesson_id', 'speaker_role'])]),
+ ('dialogs', 'Hội thoại: hội thoại của từng bài (lesson) và hội thoại chủ đề tổng hợp theo nghề, 3 hội thoại mỗi Unit (topic)', [
+  ('dialog_id', T(12), {'pk':1, 'c':'Hội thoại của bài: trùng mã bài (u1-l01); hội thoại chủ đề: u<unit>-c<số>, cũng là đường dẫn #hoi-thoai-u1-c1 trên web'}),
+  ('dialog_kind', T(10), {'nn':1, 'in':['lesson', 'topic'], 'c':'lesson: hội thoại trong bài; topic: hội thoại chủ đề của Unit'}),
+  ('unit_id', T(10), {'nn':1, 'ref':('units', 'unit_id', None)}),
+  ('lesson_id', T(12), {'unique':1, 'ref':('lessons', 'lesson_id', CASCADE), 'c':'Bài chứa hội thoại; trống với hội thoại chủ đề'}),
+  ('sort_order', 'int', {'nn':1}), ('title_en', T(150), {'nn':1}), ('title_vi', T(200), {'nn':1}),
+  ('job_code', T(10), {'nn':1, 'ref':('jobs', 'job_code', None), 'c':'Nghề của tình huống'}), ('scenario_vi', T(1000), {'nn':1})]),
+ ('dialog_lessons', 'Hội thoại chủ đề ôn lại mẫu câu của những bài nào trong Unit', [
+  ('dialog_id', T(12), {'nn':1, 'ref':('dialogs', 'dialog_id', CASCADE)}), ('lesson_id', T(12), {'nn':1, 'ref':('lessons', 'lesson_id', CASCADE)}), ('PK', ['dialog_id', 'lesson_id'])]),
+ ('dialog_speakers', 'Hai vai A, B của từng hội thoại', [
+  ('dialog_id', T(12), {'nn':1, 'ref':('dialogs', 'dialog_id', CASCADE)}), ('speaker_role', T(1), {'nn':1, 'in':['A', 'B']}),
+  ('speaker_name', T(60), {'nn':1}), ('job_title_en', T(100), {'nn':1}), ('job_title_vi', T(100), {'nn':1}), ('PK', ['dialog_id', 'speaker_role'])]),
  ('dialog_lines', 'Từng câu hội thoại', [
-  ('lesson_id', T(12), {'nn':1}), ('line_no', 'int', {'nn':1, 'c':'Từ 1'}), ('speaker_role', T(1), {'nn':1}),
-  ('item_key', T(40), {'nn':1, 'unique':1, 'c':'Khoá trên web: l:<bài>:<số từ 0>'}), ('text_en', T(500), {'nn':1}), ('text_vi', T(500), {'nn':1}), ('ipa', T(1000), {}),
-  ('PK', ['lesson_id', 'line_no']), ('FK', ['lesson_id', 'speaker_role'], 'dialog_speakers', ['lesson_id', 'speaker_role'], CASCADE)]),
+  ('dialog_id', T(12), {'nn':1}), ('line_no', 'int', {'nn':1, 'c':'Từ 1'}), ('speaker_role', T(1), {'nn':1}),
+  ('item_key', T(40), {'nn':1, 'unique':1, 'c':'Khoá trên web: l:<mã hội thoại>:<số từ 0>'}), ('text_en', T(500), {'nn':1}), ('text_vi', T(500), {'nn':1}), ('ipa', T(1000), {}),
+  ('PK', ['dialog_id', 'line_no']), ('FK', ['dialog_id', 'speaker_role'], 'dialog_speakers', ['dialog_id', 'speaker_role'], CASCADE)]),
  ('pronunciation_sounds', 'Bảng âm Anh-Mỹ (ký hiệu toPhonetics) ở trang Phát âm', [
   ('sound_id', 'int', {'pk':1}), ('sound_group', T(1), {'nn':1, 'in':['v', 'd', 'c'], 'c':'v nguyên âm đơn, d nguyên âm đôi, c phụ âm'}),
   ('symbol', T(20), {'nn':1}), ('tip_vi', T(500), {'nn':1})]),
@@ -84,22 +93,24 @@ TABLES = [
   ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('vocab_id', T(40), {'nn':1, 'ref':('vocabulary', 'vocab_id', CASCADE)}), ('known_at', 'ts', {}), ('PK', ['user_id', 'vocab_id'])]),
  ('listening_progress', 'Luyện nghe: số lần nghe, số lần đúng của từng mục', [
   ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('item_key', T(40), {'nn':1, 'c':'p:… cụm từ, v:… / c:… từ vựng, l:… câu thoại, t:… bài nói'}),
-  ('item_kind', T(10), {'nn':1, 'in':['phrase', 'vocab', 'line', 'task']}), ('lesson_id', T(12), {'ref':('lessons', 'lesson_id', CASCADE)}),
+  ('item_kind', T(10), {'nn':1, 'in':['phrase', 'vocab', 'line', 'task']}), ('lesson_id', T(12), {'ref':('lessons', 'lesson_id', CASCADE), 'c':'Bài của mục; trống với câu của hội thoại chủ đề, từ riêng'}),
+  ('dialog_id', T(12), {'ref':('dialogs', 'dialog_id', CASCADE), 'c':'Hội thoại của câu thoại (l:…)'}),
   ('attempts', 'int', {'nn':1}), ('correct_count', 'int', {'nn':1}), ('last_attempt_at', 'ts', {}), ('PK', ['user_id', 'item_key'])]),
  ('speaking_progress', 'Luyện nói: số sao 0–3 của từng mục (lần tốt nhất, lần gần nhất)', [
   ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('item_key', T(40), {'nn':1, 'c':'Như listening_progress, thêm sh:<bài> là nói theo câu mẫu'}),
-  ('item_kind', T(10), {'nn':1, 'in':['phrase', 'vocab', 'line', 'task']}), ('lesson_id', T(12), {'ref':('lessons', 'lesson_id', CASCADE)}),
+  ('item_kind', T(10), {'nn':1, 'in':['phrase', 'vocab', 'line', 'task']}), ('lesson_id', T(12), {'ref':('lessons', 'lesson_id', CASCADE), 'c':'Bài của mục; trống với câu của hội thoại chủ đề, từ riêng'}),
+  ('dialog_id', T(12), {'ref':('dialogs', 'dialog_id', CASCADE), 'c':'Hội thoại của câu thoại (l:…)'}),
   ('attempts', 'int', {'nn':1}), ('best_stars', 'int', {'nn':1}), ('last_stars', 'int', {}), ('last_attempt_at', 'ts', {}), ('PK', ['user_id', 'item_key'])]),
- ('dialog_progress', 'Hội thoại: số lần nghe cả bài, số lần đóng vai', [
-  ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('lesson_id', T(12), {'nn':1, 'ref':('lessons', 'lesson_id', CASCADE)}),
-  ('play_count', 'int', {'nn':1, 'default':'0'}), ('roleplay_count', 'int', {'nn':1, 'default':'0'}), ('last_at', 'ts', {}), ('PK', ['user_id', 'lesson_id'])]),
+ ('dialog_progress', 'Hội thoại (của bài và chủ đề): số lần nghe cả bài, số lần đóng vai', [
+  ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('dialog_id', T(12), {'nn':1, 'ref':('dialogs', 'dialog_id', CASCADE)}),
+  ('play_count', 'int', {'nn':1, 'default':'0'}), ('roleplay_count', 'int', {'nn':1, 'default':'0'}), ('last_at', 'ts', {}), ('PK', ['user_id', 'dialog_id'])]),
  ('daily_activity', 'Mỗi ngày học: số hoạt động và thời gian học (giây)', [
   ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('activity_date', 'date', {'nn':1}), ('actions', 'int', {'nn':1, 'default':'0'}), ('study_seconds', 'int', {'nn':1, 'default':'0'}),
   ('PK', ['user_id', 'activity_date'])]),
  ('practice_sessions', 'Mỗi lượt Luyện nghe, Luyện nói', [
   ('session_id', 'id', {}), ('user_id', 'int', {'nn':1, 'ref':('users', 'user_id', CASCADE)}), ('kind', T(10), {'nn':1, 'in':['listening', 'speaking']}),
   ('practice_mode', T(10), {'nn':1, 'in':['vocab', 'sentence', 'dictation', 'model'], 'c':'vocab từ vựng, sentence câu, dictation chép chính tả, model nói theo câu mẫu'}),
-  ('source', T(40), {'c':'Nội dung đã chọn: today, review, done, u:<unit>, l:<bài>, j:<nghề>, w:<ngày ôn tập>, trống là tất cả'}),
+  ('source', T(40), {'c':'Nội dung đã chọn: today, review, done, u:<unit>, l:<bài>, j:<nghề>, w:<ngày ôn tập>, g:<hội thoại>, ht (mọi hội thoại chủ đề), trống là tất cả'}),
   ('correct_count', 'int', {'nn':1}), ('question_count', 'int', {'nn':1}), ('score_pct', 'int', {}), ('finished_at', 'ts', {'nn':1})]),
  ('login_events', 'Lịch sử đăng nhập', [
   ('event_id', 'id', {}), ('user_id', 'int', {'ref':('users', 'user_id', SETNULL)}), ('username', T(40), {'nn':1}),
@@ -115,16 +126,23 @@ VIEWS = [
 SELECT l.lesson_id, l.lesson_code, u.unit_no, u.title_en AS unit_en, l.title_en, l.title_vi, j.name_vi AS job,
        (SELECT COUNT(*) FROM {phrases} p WHERE p.lesson_id = l.lesson_id) AS phrase_count,
        (SELECT COUNT(*) FROM {vocabulary} v WHERE v.lesson_id = l.lesson_id) AS vocab_count,
-       (SELECT COUNT(*) FROM {dialog_lines} d WHERE d.lesson_id = l.lesson_id) AS line_count, l.sort_order
+       (SELECT COUNT(*) FROM {dialog_lines} d JOIN {dialogs} g ON g.dialog_id = d.dialog_id WHERE g.lesson_id = l.lesson_id) AS line_count, l.sort_order
   FROM {lessons} l JOIN {units} u ON u.unit_id = l.unit_id JOIN {jobs} j ON j.job_code = l.job_code"""),
  ('vocabulary', 'Từ vựng kèm bài, Unit, nghề', """
 SELECT v.vocab_id, v.term_en, v.ipa, v.meaning_vi, j.name_vi AS job, v.job_code, l.lesson_code, u.unit_no, v.example_en, v.example_vi, v.source
   FROM {vocabulary} v JOIN {jobs} j ON j.job_code = v.job_code
   LEFT JOIN {lessons} l ON l.lesson_id = v.lesson_id LEFT JOIN {units} u ON u.unit_id = l.unit_id"""),
- ('dialog_script', 'Kịch bản hội thoại từng bài', """
-SELECT d.lesson_id, l.lesson_code, d.line_no, s.speaker_name, s.job_title_vi, d.text_en, d.ipa, d.text_vi
-  FROM {dialog_lines} d JOIN {lessons} l ON l.lesson_id = d.lesson_id
-  JOIN {dialog_speakers} s ON s.lesson_id = d.lesson_id AND s.speaker_role = d.speaker_role"""),
+ ('dialogs', 'Hội thoại của bài và hội thoại chủ đề, kèm Unit, nghề, số câu', """
+SELECT g.dialog_id, g.dialog_kind, u.unit_no, u.title_en AS unit_en, l.lesson_code, g.title_en, g.title_vi, j.name_vi AS job,
+       (SELECT COUNT(*) FROM {dialog_lines} d WHERE d.dialog_id = g.dialog_id) AS line_count,
+       (SELECT COUNT(*) FROM {dialog_lessons} x WHERE x.dialog_id = g.dialog_id) AS practiced_lessons, g.sort_order
+  FROM {dialogs} g JOIN {units} u ON u.unit_id = g.unit_id JOIN {jobs} j ON j.job_code = g.job_code
+  LEFT JOIN {lessons} l ON l.lesson_id = g.lesson_id"""),
+ ('dialog_script', 'Kịch bản từng hội thoại (của bài và chủ đề)', """
+SELECT g.dialog_id, g.dialog_kind, u.unit_no, l.lesson_code, g.title_en AS dialog_en, d.line_no, s.speaker_name, s.job_title_vi, d.text_en, d.ipa, d.text_vi
+  FROM {dialog_lines} d JOIN {dialogs} g ON g.dialog_id = d.dialog_id JOIN {units} u ON u.unit_id = g.unit_id
+  LEFT JOIN {lessons} l ON l.lesson_id = g.lesson_id
+  JOIN {dialog_speakers} s ON s.dialog_id = d.dialog_id AND s.speaker_role = d.speaker_role"""),
  ('user_permissions', 'Quyền của từng người theo vai trò', """
 SELECT u.user_id, u.username, r.code AS role_code, p.code AS permission_code, p.name AS permission_name
   FROM {users} u JOIN {user_roles} ur ON ur.user_id = u.user_id JOIN {roles} r ON r.role_id = ur.role_id
@@ -136,6 +154,7 @@ SELECT u.user_id, u.username, u.display_name, r.code AS role_code, u.job_code, u
        (SELECT COALESCE(SUM(x.attempts), 0) FROM {listening_progress} x WHERE x.user_id = u.user_id) AS listening_attempts,
        (SELECT CASE WHEN SUM(x.attempts) > 0 THEN ROUND(100.0 * SUM(x.correct_count) / SUM(x.attempts)) END FROM {listening_progress} x WHERE x.user_id = u.user_id) AS listening_pct,
        (SELECT COUNT(*) FROM {speaking_progress} x WHERE x.user_id = u.user_id AND x.best_stars >= 2) AS speaking_ok_items,
+       (SELECT COUNT(*) FROM {dialog_progress} x WHERE x.user_id = u.user_id AND x.roleplay_count > 0) AS dialogs_roleplayed,
        (SELECT COUNT(*) FROM {daily_activity} x WHERE x.user_id = u.user_id AND x.actions > 0) AS active_days,
        (SELECT ROUND(COALESCE(SUM(x.study_seconds), 0) / 60.0) FROM {daily_activity} x WHERE x.user_id = u.user_id) AS study_minutes,
        (SELECT MAX(x.activity_date) FROM {daily_activity} x WHERE x.user_id = u.user_id AND x.actions > 0) AS last_study_date,
@@ -157,10 +176,10 @@ SELECT s.user_id, u.username, s.session_date, s.session_kind, s.seq, l.lesson_co
   LEFT JOIN {lesson_progress} p ON p.user_id = s.user_id AND p.lesson_id = s.lesson_id
   LEFT JOIN {review_sessions} rv ON rv.user_id = s.user_id AND rv.review_date = s.session_date"""),
  ('items_to_review', 'Mục cần ôn: nghe đúng dưới 67% hoặc nói chưa đạt 2 sao', """
-SELECT x.user_id, x.item_key, x.lesson_id, 'listening' AS reason, x.attempts, x.correct_count AS score
+SELECT x.user_id, x.item_key, x.lesson_id, x.dialog_id, 'listening' AS reason, x.attempts, x.correct_count AS score
   FROM {listening_progress} x WHERE x.attempts > 0 AND x.correct_count * 3 < x.attempts * 2
 UNION ALL
-SELECT y.user_id, y.item_key, y.lesson_id, 'speaking', y.attempts, y.best_stars
+SELECT y.user_id, y.item_key, y.lesson_id, y.dialog_id, 'speaking', y.attempts, y.best_stars
   FROM {speaking_progress} y WHERE y.attempts > 0 AND y.best_stars < 2""")]
 
 def sqlite_ddl():

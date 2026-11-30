@@ -17,9 +17,19 @@ Web học tiếng Anh công việc cho tư vấn ERP, quản lý dự án (PM) v
 
 Mỗi bài có 4 phần, xong cả 4 là xong bài: **Cụm từ** (6 mẫu câu, nghe và nói từng câu), **Từ vựng** (6 từ gắn nghề ERP/PM/Kế toán, câu ví dụ), **Hội thoại** (nghe cả bài hoặc đóng vai một người, máy đọc phần người kia), **Luyện nói** (đề bài theo tình huống, tự nói trước rồi so với câu trả lời mẫu, nói theo câu mẫu). Kèm tình huống, mục tiêu và một mẹo phát âm hoặc cách dùng. Bài chia theo nghề: ERP 15, PM 19, Kế toán 15, chung 1.
 
+**Hội thoại chủ đề**: mỗi Unit thêm 3 hội thoại dài (12–13 câu), mỗi nghề một hội thoại, ghép mẫu câu của nhiều bài trong Unit: 15 hội thoại, 182 câu. Trang **Hội thoại** gom theo Unit cả 15 hội thoại chủ đề và 50 hội thoại của từng bài, lọc theo nghề; mỗi hội thoại nghe cả bài, đóng vai một người, luyện nghe, chép chính tả, luyện nói từng câu.
+
+| Unit | ERP | PM | Kế toán |
+|---|---|---|---|
+| 1 | First week on the Oracle project | Monday check-in with the project manager | A new accountant joins the finance team |
+| 2 | A support call after go-live | Calling the vendor about a delay | Chasing a customer payment |
+| 3 | Accounts payable design workshop | Go-live readiness meeting | Month-end close review |
+| 4 | Presenting the new AP process to key users | Steering committee update | Explaining the budget variance |
+| 5 | A wrong report before the audit | Getting a late project back on track | A payment sent twice |
+
 - **Phiên âm** Anh-Mỹ theo ký hiệu toPhonetics (từ điển CMU), giống PMP Tự học và Bé học tiếng Anh. Bấm vào phiên âm để mở https://tophonetics.com/ với chữ đã chép sẵn. Từ viết tắt (ERP, UAT, VAT) đọc từng chữ cái; từ đọc khác khi là động từ (update) đổi theo câu.
 - **Phát âm**: bảng 31 âm với ví dụ là từ công việc và mẹo cho người Việt, đuôi -s/-ed, trọng âm, đánh vần, tra phiên âm một câu bất kỳ.
-- **Luyện nghe**: nghe từ chọn nghĩa, nghe câu chọn nghĩa, nghe và chép lại. **Luyện nói**: từ vựng, cụm từ và câu thoại, nói theo câu mẫu; chấm 0–3 sao và tô xám các từ máy chưa nghe rõ.
+- **Luyện nghe**: nghe từ chọn nghĩa, nghe câu chọn nghĩa, nghe và chép lại. **Luyện nói**: từ vựng, cụm từ và câu thoại (chọn theo bài, Unit, nghề hoặc một hội thoại chủ đề), nói theo câu mẫu; chấm 0–3 sao và tô xám các từ máy chưa nghe rõ.
 - **Kế hoạch học**: chọn ngày bắt đầu, ngày học trong tuần, số bài mỗi ngày, ngày ôn tập, giờ nhắc, số phút. Gợi ý mặc định: thứ Hai đến thứ Sáu 1 bài/ngày, 30 phút, thứ Bảy ôn tập, nhắc 20:00: xong 50 bài trong khoảng 10 tuần. Trang Hôm nay hiện bài của ngày, dải 7 ngày của tuần, báo khi chậm bài và cho **dời lịch từ hôm nay**.
 - **Nhắc học**: tải file lịch `.ics` (mỗi buổi là một sự kiện ghi rõ bài, báo trước 5 phút; mở bằng Lịch iPhone, Mac, Outlook, Google Calendar), nút thêm nhắc lặp lại vào Google Calendar, và thông báo trên máy (chỉ khi trang hoặc ứng dụng đã cài đang mở).
 
@@ -42,10 +52,10 @@ Admin bật, tắt từng quyền cho Quản lý và Học viên ở Quản lý 
 | Thư mục / file | Nội dung |
 |---|---|
 | `index.html`, `manifest.webmanifest`, `sw.js`, `icon-*.png` | Bản GitHub Pages đã dựng (đừng sửa tay `index.html`: dựng lại từ `src/`) |
-| `src/content/` | Nội dung: `u1.js` … `u5.js` (5 Unit × 10 bài), `sounds.js` (bảng âm, đuôi -s/-ed, trọng âm, tên chữ cái) |
+| `src/content/` | Nội dung: `u1.js` … `u5.js` (5 Unit × 10 bài), `hoi_thoai.js` (15 hội thoại chủ đề), `sounds.js` (bảng âm, đuôi -s/-ed, trọng âm, tên chữ cái) |
 | `src/` | `shell.html` (khung trang, CSS), `ipa.js` (từ điển phiên âm, sinh tự động), `phat_am.js` (hàm phiên âm), `core.js` (lưu trữ, đăng nhập, phân quyền, giọng đọc, micro, chấm điểm), `plan.js` (kế hoạch, lịch .ics, thông báo), `views.js` (các trang học), `admin.js` (hồ sơ, quản lý, sao lưu, điều hướng) |
 | `tools/` | `chay_tat_ca.sh` (chạy tự động tất cả), `build.js`, `ipa/` (CMU sang toPhonetics, kiểm tra phiên âm), `db_schema.py` (cấu trúc bảng chung SQLite/Oracle), `build_db.py`, `build_oracle.py`, `dump_content.js`, `lich.js`, `icons.py` |
-| `db/` | SQLite `business-english.db`, `schema.sql`, bộ script Oracle `oracle/`: 28 bảng, 8 view. Xem [db/README.md](db/README.md) |
+| `db/` | SQLite `business-english.db`, `schema.sql`, bộ script Oracle `oracle/`: 30 bảng, 9 view. Xem [db/README.md](db/README.md) |
 | `test/` | Kiểm thử bằng Chrome: tài khoản và phân quyền, học và kế hoạch, giao diện điện thoại/iPad/máy tính, cơ sở dữ liệu, script Oracle |
 | `data/` | Chỗ đặt file sao lưu `sao-luu.json` để đưa dữ liệu vào bảng. Không đưa lên GitHub |
 

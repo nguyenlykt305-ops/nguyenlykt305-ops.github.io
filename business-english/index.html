@@ -3,35 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#dcf2e1">
 <title>Business English · ERP, PM, Kế toán</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Business EN">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230f766e%27/%3E%3Cpath d=%27M7 9h18v11H15l-5 4v-4H7z%27 fill=%27%23fff%27/%3E%3Cpath d=%27M11 13h10M11 16.5h6%27 stroke=%27%230f766e%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2316a34a%27/%3E%3Cpath d=%27M7 9h18v11H15l-5 4v-4H7z%27 fill=%27%23fff%27/%3E%3Cpath d=%27M11 13h10M11 16.5h6%27 stroke=%27%2316a34a%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE a calm, competent study desk for working professionals: clear, businesslike, encouraging without being childish
    IDEA a project workbook: units as chapters, each lesson a short work scenario with four steps
-   COLOUR navy header (corporate), teal for actions, amber for streaks and highlights, coral only for the microphone; soft tints per unit; job badges ERP blue, PM violet, Accounting green
+   COLOUR light green throughout: pale green header and page, green headings and actions, dark green-black body text for reading; amber for streaks and highlights, coral only for the microphone; soft tints per unit; job badges ERP blue, PM violet, Accounting green
    TYPE Be Vietnam Pro (full Vietnamese support) for everything; IPA in a phonetic-safe sans
-   LAYOUT navy header with tabs; Today = lesson card left, week strip and stats right; one column on phones */
-:root{color-scheme:light;--bg:#f3f5f8;--panel:#fff;--ink:#14213d;--mute:#5b6b80;--line:#dfe5ec;--band:#14213d;--band2:#0b1428;--acc:#0f766e;--acc-ink:#fff;--soft:#e8f3f1;--sun:#f59e0b;--sunbg:#fff4dc;--sunink:#5a3a00;--coral:#e4572e;--ok:#15803d;--okbg:#e2f6e8;--bad:#c0392b;--badbg:#fdebe7;--shadow:rgba(20,33,61,.08);
---t0:#e3edff;--t1:#e2f4f0;--t2:#fdf0da;--t3:#ece7fb;--t4:#fde6ea;--t5:#e6f4e9;
---jerp:#dbe8ff;--jerpi:#1d4ed8;--jpm:#ece6ff;--jpmi:#5b21b6;--jacc:#dcf5e4;--jacci:#166534;--jall:#edf0f4;--jalli:#475569}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0c1220;--panel:#141c2e;--ink:#e6ebf4;--mute:#9aa8bd;--line:#26314a;--band:#0a1020;--band2:#060a14;--acc:#2dd4bf;--acc-ink:#062b27;--soft:#13302c;--sun:#fbbf24;--sunbg:#33280e;--sunink:#ffe8a8;--coral:#ff7a59;--ok:#4ade80;--okbg:#12301d;--bad:#ff7b6b;--badbg:#3a1b17;--shadow:rgba(0,0,0,.3);
---t0:#18264a;--t1:#123230;--t2:#352a14;--t3:#251f42;--t4:#3a1d26;--t5:#14301d;--jerp:#1b2b52;--jerpi:#9cc0ff;--jpm:#2a2052;--jpmi:#c8b6ff;--jacc:#143322;--jacci:#86efac;--jall:#222b3d;--jalli:#b6c2d4}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1220;--panel:#141c2e;--ink:#e6ebf4;--mute:#9aa8bd;--line:#26314a;--band:#0a1020;--band2:#060a14;--acc:#2dd4bf;--acc-ink:#062b27;--soft:#13302c;--sun:#fbbf24;--sunbg:#33280e;--sunink:#ffe8a8;--coral:#ff7a59;--ok:#4ade80;--okbg:#12301d;--bad:#ff7b6b;--badbg:#3a1b17;--shadow:rgba(0,0,0,.3);
---t0:#18264a;--t1:#123230;--t2:#352a14;--t3:#251f42;--t4:#3a1d26;--t5:#14301d;--jerp:#1b2b52;--jerpi:#9cc0ff;--jpm:#2a2052;--jpmi:#c8b6ff;--jacc:#143322;--jacci:#86efac;--jall:#222b3d;--jalli:#b6c2d4}}
+   LAYOUT pale green header with tabs; Today = lesson card left, week strip and stats right; one column on phones */
+:root{color-scheme:light;--bg:#f1f8f2;--panel:#fff;--ink:#173a26;--mute:#4d6b57;--line:#d3e8d8;--band:#dcf2e1;--band2:#c2e4ca;--bandink:#14532d;--navink:#2d5a3c;--head:#15803d;--acc:#15803d;--acc-ink:#fff;--soft:#e3f5e7;--sun:#f59e0b;--sunbg:#fff4dc;--sunink:#5a3a00;--coral:#e4572e;--ok:#16a34a;--okbg:#e0f5e5;--bad:#c0392b;--badbg:#fdebe7;--shadow:rgba(22,74,40,.08);
+--t0:#e0f3e5;--t1:#ddf2ec;--t2:#eff5d6;--t3:#e2eff6;--t4:#fbefd9;--t5:#eaf5dc;
+--jerp:#dbe8ff;--jerpi:#1d4ed8;--jpm:#ece6ff;--jpmi:#5b21b6;--jacc:#d6f2de;--jacci:#166534;--jall:#e9f0eb;--jalli:#465a4d}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1912;--panel:#13241a;--ink:#e2f2e6;--mute:#9dbca7;--line:#244030;--band:#163222;--band2:#0a1810;--bandink:#c8f2d4;--navink:#a7d8b5;--head:#86efac;--acc:#4ade80;--acc-ink:#052e14;--soft:#143524;--sun:#fbbf24;--sunbg:#33280e;--sunink:#ffe8a8;--coral:#ff7a59;--ok:#4ade80;--okbg:#12301d;--bad:#ff7b6b;--badbg:#3a1b17;--shadow:rgba(0,0,0,.3);
+--t0:#15301f;--t1:#11302b;--t2:#2b3015;--t3:#142a36;--t4:#35291a;--t5:#1d3218;--jerp:#1b2b52;--jerpi:#9cc0ff;--jpm:#2a2052;--jpmi:#c8b6ff;--jacc:#143322;--jacci:#86efac;--jall:#1f3227;--jalli:#b5cdbd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1912;--panel:#13241a;--ink:#e2f2e6;--mute:#9dbca7;--line:#244030;--band:#163222;--band2:#0a1810;--bandink:#c8f2d4;--navink:#a7d8b5;--head:#86efac;--acc:#4ade80;--acc-ink:#052e14;--soft:#143524;--sun:#fbbf24;--sunbg:#33280e;--sunink:#ffe8a8;--coral:#ff7a59;--ok:#4ade80;--okbg:#12301d;--bad:#ff7b6b;--badbg:#3a1b17;--shadow:rgba(0,0,0,.3);
+--t0:#15301f;--t1:#11302b;--t2:#2b3015;--t3:#142a36;--t4:#35291a;--t5:#1d3218;--jerp:#1b2b52;--jerpi:#9cc0ff;--jpm:#2a2052;--jpmi:#c8b6ff;--jacc:#143322;--jacci:#86efac;--jall:#1f3227;--jalli:#b5cdbd}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.015em;color:var(--head)}
 h2{font-size:19px;font-weight:700}
 h3{font-size:16px;font-weight:700}
 p{margin:0}
@@ -44,33 +44,33 @@ a,button,label,select,input,summary{touch-action:manipulation;-webkit-tap-highli
 button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 [hidden]{display:none !important}
 
-.top{background:var(--band);color:#fff;padding:12px max(4vw,16px) 0}
+.top{background:var(--band);color:var(--bandink);padding:12px max(4vw,16px) 0}
 .top-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;margin-right:auto;min-width:0}
+.brand{display:flex;align-items:center;gap:11px;color:var(--bandink);text-decoration:none;margin-right:auto;min-width:0}
 .brand svg{width:40px;height:40px;flex:none}
 .brand b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 .brand small{display:block;font-size:13px;opacity:.78;font-weight:500}
-.streak{display:flex;align-items:center;gap:5px;background:rgba(245,158,11,.18);color:#ffd27a;border-radius:999px;padding:6px 12px 6px 9px;font-weight:800;font-size:16px;white-space:nowrap}
+.streak{display:flex;align-items:center;gap:5px;background:var(--sunbg);color:var(--sunink);border-radius:999px;padding:6px 12px 6px 9px;font-weight:800;font-size:16px;white-space:nowrap}
 .streak .ic{width:18px;height:18px;color:var(--sun)}
-.me{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border-radius:999px;padding:4px 14px 4px 4px;font-weight:600;min-height:42px;max-width:38vw}
-.me[aria-current=page]{background:#fff;color:var(--band)}
+.me{display:flex;align-items:center;gap:8px;color:var(--bandink);text-decoration:none;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:999px;padding:4px 14px 4px 4px;font-weight:600;min-height:42px;max-width:38vw}
+.me[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
 .knm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.out{display:flex;align-items:center;gap:6px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:999px;padding:6px 14px 6px 10px;min-height:42px;font-weight:600;font-size:14px;cursor:pointer}
+.out{display:flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--bandink) 35%,transparent);background:transparent;color:var(--bandink);border-radius:999px;padding:6px 14px 6px 10px;min-height:42px;font-weight:600;font-size:14px;cursor:pointer}
 .out .ic{width:18px;height:18px}
-@media (hover:hover){.out:hover{background:rgba(255,255,255,.1)}}
+@media (hover:hover){.out:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}}
 .nav{position:sticky;top:0;z-index:30;background:var(--band);padding:10px max(4vw,16px) 10px;box-shadow:0 1px 0 var(--band2)}
 .nav-in{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 .nav-in::-webkit-scrollbar{display:none}
-.nav a{flex:none;display:flex;align-items:center;gap:7px;color:#d7deea;text-decoration:none;font-weight:600;font-size:15px;padding:8px 13px;border-radius:10px;min-height:42px;white-space:nowrap}
+.nav a{flex:none;display:flex;align-items:center;gap:7px;color:var(--navink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 13px;border-radius:10px;min-height:42px;white-space:nowrap}
 .nav a .ic{width:18px;height:18px}
-@media (hover:hover){.nav a:hover{background:rgba(255,255,255,.08);color:#fff}}
-.nav a[aria-current=page]{background:#fff;color:var(--band)}
+@media (hover:hover){.nav a:hover{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--bandink)}}
+.nav a[aria-current=page]{background:var(--acc);color:var(--acc-ink)}
 main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,16px) 64px}
 @media (min-width:600px) and (max-width:1099px){
 .nav{padding:8px max(2vw,10px)}
 .nav-in{gap:2px}
-.nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:7px 2px 6px;border-radius:12px;font-size:12.5px;line-height:1.1;min-height:56px}
-.nav a span{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.nav a{flex:1 1 0;min-width:0;flex-direction:column;justify-content:flex-start;gap:3px;padding:7px 2px 6px;border-radius:12px;font-size:12.5px;line-height:1.1;min-height:60px;white-space:normal;text-align:center}
+.nav a span{overflow-wrap:anywhere;max-width:100%}
 .nav a .ic{width:21px;height:21px}
 }
 
@@ -111,6 +111,7 @@ main{max-width:1180px;box-sizing:content-box;margin:0 auto;padding:24px max(4vw,
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px var(--shadow)}
 .ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .panel h2 .ic{display:inline-block;vertical-align:-3px;margin-right:6px;color:var(--acc)}
+.panel h2,.unit h2,.lc h2{color:var(--head)}
 .meter{height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--acc);border-radius:999px;transition:width .3s}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--tint,var(--soft));border-radius:999px;padding:2px 11px;font-weight:600;font-size:13px;color:var(--ink)}
@@ -186,7 +187,7 @@ input[type=file]{font-size:14.5px;color:var(--ink);margin-top:4px;max-width:100%
 .unit{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:18px;overflow:hidden;box-shadow:0 1px 2px var(--shadow)}
 .uh{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(90px,160px);gap:14px;align-items:center;padding:14px 18px;background:var(--tint)}
 .ue{font-size:30px;line-height:1}
-.um{background:rgba(255,255,255,.6)}
+.um{background:color-mix(in srgb,var(--panel) 65%,transparent)}
 .ll{list-style:none;margin:0;padding:6px}
 .lr{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink)}
 @media (hover:hover){.lr:hover{background:var(--bg)}}
@@ -265,6 +266,28 @@ input[type=file]{font-size:14.5px;color:var(--ink);margin-top:4px;max-width:100%
 .live{font-weight:600;color:var(--coral);min-height:1.5em}
 .best{display:flex;align-items:center;gap:6px;font-size:14px}
 .best .st .ic{width:16px;height:16px}
+
+.panel h3 .ic{display:inline-block;vertical-align:-3px;margin-right:6px;color:var(--acc)}
+.dmore{margin-top:18px;max-width:860px;display:grid;gap:6px}
+
+/* Hội thoại */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:14px 16px}
+.tcard{display:flex;flex-direction:column;gap:6px;padding:14px 16px;box-shadow:none;border-top:4px solid var(--acc)}
+.tcard h3{font-size:17px}
+.tcard h3 a{color:var(--ink);text-decoration:none}
+@media (hover:hover){.tcard h3 a:hover{color:var(--acc);text-decoration:underline}}
+.dlist{border-top:1px solid var(--line)}
+.dlist summary{cursor:pointer;padding:12px 18px;font-weight:600;color:var(--acc);min-height:44px}
+.dlist .ll{padding-top:0}
+.utd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+.utd>b{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:var(--head)}
+.utd>b .ic{width:18px;height:18px;color:var(--acc)}
+.tdl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.tdl a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:600;padding:7px 10px;border-radius:10px;background:var(--bg);min-height:42px;line-height:1.3}
+@media (hover:hover){.tdl a:hover{background:var(--soft)}}
+.tdl .okt{margin-left:auto}
+.tdl.in{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.tdl.in a{padding:5px 10px;font-size:14.5px;min-height:38px}
 
 /* Phát âm */
 .iq{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:8px}
@@ -349,7 +372,7 @@ textarea{resize:vertical;min-height:70px;font-size:17px}
 .heatdays span{display:flex;align-items:center}
 .heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
 .heat i,.hkey i{aspect-ratio:1;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
-.heat i.h1,.hkey i.h1{background:#b9e6dd;border-color:#b9e6dd}.heat i.h2,.hkey i.h2{background:#6cc6b4;border-color:#6cc6b4}.heat i.h3,.hkey i.h3{background:#239e8c;border-color:#239e8c}.heat i.h4,.hkey i.h4{background:#0f766e;border-color:#0f766e}
+.heat i.h1,.hkey i.h1{background:#c6ebce;border-color:#c6ebce}.heat i.h2,.hkey i.h2{background:#86d49b;border-color:#86d49b}.heat i.h3,.hkey i.h3{background:#3aa95f;border-color:#3aa95f}.heat i.h4,.hkey i.h4{background:#15803d;border-color:#15803d}
 .heat i.fut{opacity:.3}
 .heat i.now{outline:2px solid var(--ink);outline-offset:1px}
 .hkey{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin-top:10px}
@@ -384,7 +407,7 @@ textarea{resize:vertical;min-height:70px;font-size:17px}
 .who .av{width:36px;height:36px;font-size:13px}
 .who small{display:block;color:var(--mute);font-size:12.5px}
 .rl{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;font-size:12.5px;background:var(--jall);color:var(--jalli)}
-.rl.r-admin{background:var(--band);color:#fff}.rl.r-manager{background:var(--sunbg);color:var(--sunink)}
+.rl.r-admin{background:var(--acc);color:var(--acc-ink)}.rl.r-manager{background:var(--sunbg);color:var(--sunink)}
 .rsel{min-height:36px;padding:4px 8px;font-size:14px}
 .ev{font-weight:600}.ev.fail,.ev.locked{color:var(--bad)}.ev.in{color:var(--ok)}
 .perm{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
@@ -408,7 +431,7 @@ textarea{resize:vertical;min-height:70px;font-size:17px}
 .wform .fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:12px}
 .wform label{display:grid;gap:4px;font-weight:600;font-size:14.5px}
 .wform .w2{grid-column:span 2}
-.modal{position:fixed;inset:0;z-index:90;background:rgba(10,16,32,.55);display:grid;place-items:center;padding:16px}
+.modal{position:fixed;inset:0;z-index:90;background:rgba(8,30,16,.55);display:grid;place-items:center;padding:16px}
 .mbox{width:min(480px,100%);display:grid;gap:12px;max-height:90vh;max-height:90dvh;overflow:auto}
 .mbox textarea{min-height:160px;font-size:13px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;z-index:80;opacity:0;transition:opacity .2s;pointer-events:none;width:max-content;max-width:min(92vw,540px);text-align:center;font-size:14.5px}
@@ -455,6 +478,7 @@ main{padding:16px 14px 56px}
 .vgrid,.sgrid{grid-template-columns:minmax(0,1fr)}
 .uh{grid-template-columns:auto minmax(0,1fr)}.uh .meter{grid-column:1/-1}
 .lr{gap:9px;padding:8px 6px}.lp{display:none}
+.tgrid{padding:12px}.utd{padding:10px 12px 12px}.tdl.in{display:grid;width:100%}
 .msg{max-width:100%}
 .av{width:34px;height:34px;font-size:12.5px}
 .play{width:70px;height:70px}.play .ic{width:34px;height:34px}
@@ -474,7 +498,7 @@ main{padding:16px 14px 56px}
 <body>
 <header class="top">
 <div class="top-in">
-<a class="brand" href="#hom-nay"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M9 11h22v14H19l-6 5v-5H9z" fill="#fff"/><path d="M13.5 16h13M13.5 20h8" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="11" r="4" fill="#f59e0b"/></svg><span><b>Business English</b><small>ERP · Quản lý dự án · Kế toán</small></span></a>
+<a class="brand" href="#hom-nay"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#16a34a"/><path d="M9 11h22v14H19l-6 5v-5H9z" fill="#fff"/><path d="M13.5 16h13M13.5 20h8" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="11" r="4" fill="#f59e0b"/></svg><span><b>Business English</b><small>ERP · Quản lý dự án · Kế toán</small></span></a>
 <span class="streak" id="streak" hidden title="Số ngày học liền"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.6-5.6.2 1.9 1 3 2.2 3.4C11 8.6 10.6 5.6 12 2.5z" fill="currentColor"/></svg><b>0</b></span>
 <a class="me" id="me" href="#ho-so" hidden title="Hồ sơ"></a>
 <button type="button" class="out" id="out" data-act="logout" hidden aria-label="Đăng xuất"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Đăng xuất</span></button>
@@ -2121,6 +2145,244 @@ UNITS.push({id:'u5', en:'Work Hiccups', vi:'Sự cố và tình huống khó tro
  tip:'Phát âm: "duplicate" (tính từ, danh từ) ˈdupləkət, khác động từ ˈdupləˌkeɪt. "twice" /twaɪs/ có cụm /tw/ đầu từ, tròn môi khi đọc /w/.'}
 ]});
 
+/* Hội thoại chủ đề: mỗi Unit 3 hội thoại tổng hợp, một cho mỗi nghề (ERP, PM, Kế toán), dùng lại mẫu câu của nhiều bài trong Unit.
+   Mỗi hội thoại: id u<unit>-c<số>, r nghề, sc tình huống, ls các bài được ôn lại, d {A, B: [tên, vai tiếng Anh, vai tiếng Việt], l: [[A|B, câu, nghĩa]]}.
+   Chỉ thêm câu vào CUỐI mảng l để mã câu cũ (và tiến độ đã lưu) không đổi. */
+const TOPIC_DIALOGS = {
+u1:[
+{id:'u1-c1', en:'First week on the Oracle project', vi:'Tuần đầu ở dự án Oracle', r:'erp', ls:['u1-l01', 'u1-l02', 'u1-l03', 'u1-l04', 'u1-l09'],
+ sc:'Linh gặp Minh, chuyên viên phân tích nghiệp vụ, trong tuần đầu: làm quen, nói về trách nhiệm, quy định dữ liệu và hỏi tiến độ.',
+ d:{A:['Linh', 'ERP Consultant', 'Tư vấn ERP'], B:['Minh', 'Business Analyst', 'Chuyên viên phân tích nghiệp vụ'], l:[
+  ['B', "Hi, you must be Linh. I'm Minh, the business analyst on the finance team.", 'Chào chị, chắc chị là Linh. Em là Minh, chuyên viên phân tích nghiệp vụ của nhóm tài chính.'],
+  ['A', 'Nice to meet you, Minh. Yes, I joined the project on Monday.', 'Rất vui được gặp em. Đúng rồi, chị vào dự án từ thứ Hai.'],
+  ['B', 'Welcome! What will you be working on?', 'Chào mừng chị! Chị sẽ phụ trách phần nào?'],
+  ['A', "I'm responsible for the general ledger and accounts payable setup.", 'Chị chịu trách nhiệm thiết lập sổ cái và công nợ phải trả.'],
+  ['B', "Great. I write the requirements for those modules, so we'll work closely together.", 'Tuyệt. Em viết yêu cầu nghiệp vụ cho các phân hệ đó, nên mình sẽ làm việc sát nhau.'],
+  ['A', 'Perfect. Could you send me the latest requirements document?', 'Tốt quá. Em gửi chị tài liệu yêu cầu mới nhất được không?'],
+  ['B', "Sure, I'll send it this afternoon. By the way, do you have access to the test system?", 'Vâng, chiều nay em gửi. À, chị đã có quyền vào hệ thống kiểm thử chưa?'],
+  ['A', 'Not yet. Tom said he would set it up today.', 'Chưa. Anh Tom nói hôm nay sẽ tạo.'],
+  ['B', "OK. Remember, we can't use real customer data for testing.", 'Vâng. Chị nhớ là mình không được dùng dữ liệu khách hàng thật để kiểm thử nhé.'],
+  ['A', 'Thanks for the reminder. Can you give me a quick update on the chart of accounts?', 'Cảm ơn em đã nhắc. Em cập nhật nhanh cho chị tình hình hệ thống tài khoản được không?'],
+  ['B', "It's almost finished. We're waiting for the final approval from Mai.", 'Gần xong rồi ạ. Mình đang chờ chị Mai duyệt lần cuối.'],
+  ['A', "Great work. Let's review it together on Thursday.", 'Làm tốt lắm. Thứ Năm mình cùng xem lại nhé.']]}},
+{id:'u1-c2', en:'Monday check-in with the project manager', vi:'Họp nhanh đầu tuần với quản lý dự án', r:'pm', ls:['u1-l06', 'u1-l07', 'u1-l09', 'u1-l10'],
+ sc:'David họp nhanh với Minh: khen kế hoạch đào tạo, giao việc chuẩn bị kịch bản kiểm thử, hẹn cập nhật và mời đi ăn trưa với nhóm.',
+ d:{A:['David', 'Project Manager', 'Quản lý dự án'], B:['Minh', 'Business Analyst', 'Chuyên viên phân tích nghiệp vụ'], l:[
+  ['A', 'Morning, Minh. Do you have ten minutes for a quick check-in?', 'Chào Minh. Em có mười phút họp nhanh không?'],
+  ['B', 'Of course. Shall we use the small meeting room?', 'Có ạ. Mình dùng phòng họp nhỏ nhé?'],
+  ['A', 'Sure. First, thank you for the training plan. It was very clear.', 'Được. Trước hết, cảm ơn em về kế hoạch đào tạo. Rất rõ ràng.'],
+  ['B', "Thank you. I'm glad it was useful.", 'Em cảm ơn. Em mừng là nó có ích.'],
+  ['A', 'I have a new task for you. Could you prepare the test scripts for accounts payable?', 'Tôi có việc mới cho em. Em chuẩn bị kịch bản kiểm thử cho công nợ phải trả được không?'],
+  ['B', 'No problem. When do you need them by?', 'Không vấn đề ạ. Anh cần khi nào?'],
+  ['A', 'By Wednesday, please. The key users start testing on Thursday.', 'Trước thứ Tư nhé. Thứ Năm người dùng chính bắt đầu kiểm thử.'],
+  ['B', 'Just to confirm, does that include the payment process?', 'Cho em xác nhận, có gồm cả quy trình thanh toán không ạ?'],
+  ['A', 'Yes, it does. Ask Linh if you need help with the system steps.', 'Có. Cần giúp về các bước trên hệ thống thì hỏi Linh nhé.'],
+  ['B', "I will. I'll send you an update on Tuesday afternoon.", 'Vâng. Chiều thứ Ba em sẽ gửi anh cập nhật.'],
+  ['A', "Perfect. Also, we're having a team lunch on Friday. Would you like to join us?", 'Tốt. À, thứ Sáu cả nhóm ăn trưa. Em có muốn đi cùng không?'],
+  ['B', "I'd love to. Thanks for the invitation.", 'Em rất muốn. Cảm ơn anh đã mời.']]}},
+{id:'u1-c3', en:'A new accountant joins the finance team', vi:'Kế toán mới vào phòng tài chính', r:'acc', ls:['u1-l02', 'u1-l05', 'u1-l08', 'u1-l10'],
+ sc:'Chị Mai đón Hoa, kế toán công nợ phải thu mới: giao trách nhiệm, chỉ người hỗ trợ, nhắc quy định cuối tháng và hướng dẫn chạy báo cáo.',
+ d:{A:['Mai', 'Chief Accountant', 'Kế toán trưởng'], B:['Hoa', 'AR Accountant', 'Kế toán công nợ phải thu'], l:[
+  ['A', 'Hoa, welcome to the accounting department. How was your first morning?', 'Hoa, chào mừng em đến phòng kế toán. Buổi sáng đầu tiên thế nào?'],
+  ['B', 'It was great, thank you. Everyone is very friendly.', 'Rất tốt ạ, em cảm ơn chị. Mọi người rất thân thiện.'],
+  ['A', "Good. You'll be in charge of accounts receivable.", 'Tốt. Em sẽ phụ trách công nợ phải thu.'],
+  ['B', 'Who should I ask if I have questions about the new system?', 'Nếu có câu hỏi về hệ thống mới thì em hỏi ai ạ?'],
+  ['A', 'Ask Linh, our ERP consultant. She sits next to Kevin.', 'Em hỏi Linh, tư vấn ERP của mình. Linh ngồi cạnh Kevin.'],
+  ['B', 'Thank you. Are there any rules I should know about month-end?', 'Em cảm ơn. Có quy định nào về cuối tháng em cần biết không ạ?'],
+  ['A', 'Yes. All customer invoices must be entered by the twenty-fifth.', 'Có. Mọi hoá đơn bán hàng phải nhập trước ngày hai mươi lăm.'],
+  ['B', 'Do I need approval for credit notes?', 'Hoá đơn điều chỉnh giảm có cần duyệt không ạ?'],
+  ['A', 'Yes. Credit notes over ten million need my approval, with supporting documents.', 'Có. Hoá đơn điều chỉnh giảm trên mười triệu cần chị duyệt, kèm chứng từ.'],
+  ['B', 'Understood. Could you show me how to run the customer statement?', 'Em hiểu rồi. Chị chỉ em cách chạy bảng đối chiếu công nợ được không?'],
+  ['A', 'Sure, let me show you now. First, open the receivables menu.', 'Được, để chị chỉ em ngay. Trước tiên, mở menu công nợ phải thu.'],
+  ['B', 'Thank you so much. I really appreciate your help.', 'Em cảm ơn chị nhiều. Em thật sự cảm kích chị đã giúp.']]}}],
+u2:[
+{id:'u2-c1', en:'A support call after go-live', vi:'Cuộc gọi hỗ trợ sau vận hành chính thức', r:'erp', ls:['u2-l03', 'u2-l06', 'u2-l09', 'u2-l10'],
+ sc:'Kevin gọi đường dây hỗ trợ vì không kiểm tra hợp lệ được hoá đơn. Linh hỏi thông báo lỗi, xử lý khi tiếng bị ngắt quãng, sửa lỗi và tóm tắt trước khi kết thúc.',
+ d:{A:['Linh', 'ERP Consultant', 'Tư vấn ERP'], B:['Kevin', 'AP Accountant', 'Kế toán công nợ phải trả'], l:[
+  ['A', 'ERP support, Linh speaking. How can I help you?', 'Hỗ trợ ERP, Linh xin nghe. Em giúp gì được anh?'],
+  ['B', "Hi Linh, it's Kevin. I can't validate an invoice. The system shows an error.", 'Chào Linh, anh Kevin đây. Anh không kiểm tra hợp lệ được một hoá đơn. Hệ thống báo lỗi.'],
+  ['A', "I'm sorry to hear that. Can you tell me the error message?", 'Em xin lỗi về việc này. Anh đọc giúp em thông báo lỗi được không?'],
+  ['B', 'It says the tax code is not valid for this supplier.', 'Nó báo mã thuế không hợp lệ với nhà cung cấp này.'],
+  ['A', "Sorry, you're breaking up. Could you say that again?", 'Xin lỗi, tiếng anh bị ngắt quãng. Anh nói lại được không?'],
+  ['B', 'The tax code is not valid for this supplier.', 'Mã thuế không hợp lệ với nhà cung cấp này.'],
+  ['A', 'Thanks. What is the invoice number?', 'Cảm ơn anh. Số hoá đơn là gì ạ?'],
+  ['B', "It's 4518, from Sunrise Trading.", 'Số 4518, của Sunrise Trading.'],
+  ['A', "Let me check. Yes, the supplier site has the wrong tax code. I'll fix it now.", 'Để em kiểm tra. Đúng rồi, địa điểm nhà cung cấp đang có mã thuế sai. Em sửa ngay.'],
+  ['B', 'Great. How long will it take?', 'Tốt quá. Mất bao lâu vậy em?'],
+  ['A', "About ten minutes. So, to sum up, I'll fix the tax code, and then you can validate the invoice again.", 'Khoảng mười phút. Vậy tóm lại, em sửa mã thuế, rồi anh kiểm tra hợp lệ hoá đơn lại.'],
+  ['B', 'Perfect. Thanks for your help, Linh.', 'Tuyệt. Cảm ơn em đã giúp, Linh.'],
+  ['A', "You're welcome. I'll email you when it's done. Bye.", 'Không có gì ạ. Xong em email cho anh. Chào anh.']]}},
+{id:'u2-c2', en:'Calling the vendor about a delay', vi:'Gọi đối tác về việc chậm tiến độ', r:'pm', ls:['u2-l01', 'u2-l02', 'u2-l05', 'u2-l09'],
+ sc:'David gọi cho James về việc kết nối ngân hàng vẫn chưa chạy: hỏi nguyên nhân, đề nghị làm gấp, đường truyền kém nên hẹn gọi lại và để lại lời nhắn.',
+ d:{A:['David', 'Project Manager', 'Quản lý dự án'], B:['James', 'Technical Consultant', 'Tư vấn kỹ thuật'], l:[
+  ['A', 'Hello, may I speak to James Smith, please?', 'Xin chào, cho tôi gặp anh James Smith được không?'],
+  ['B', 'Speaking. Hi David, how are you?', 'Tôi đây. Chào David, anh khoẻ không?'],
+  ['A', "Fine, thanks. I'm calling about the bank interface. Is this a good time to talk?", 'Khoẻ, cảm ơn anh. Tôi gọi về giao diện kết nối ngân hàng. Giờ anh nói chuyện tiện không?'],
+  ['B', 'Yes, go ahead.', 'Được, anh cứ nói.'],
+  ['A', 'The test with the bank failed again yesterday. Do you know why?', 'Hôm qua kiểm thử với ngân hàng lại không đạt. Anh biết vì sao không?'],
+  ['B', "Yes. The bank needs a new security certificate. We're waiting for it.", 'Có. Ngân hàng cần chứng thư bảo mật mới. Chúng tôi đang chờ.'],
+  ['A', 'I see. Would you mind asking the bank to send it by Friday?', 'Tôi hiểu. Anh có thể đề nghị ngân hàng gửi trước thứ Sáu được không?'],
+  ['B', "Not at all. I'll call them this afternoon.", 'Được chứ. Chiều nay tôi sẽ gọi cho họ.'],
+  ['A', "Thanks. Sorry, I can't hear you very well. Are you on the train?", 'Cảm ơn anh. Xin lỗi, tôi nghe không rõ lắm. Anh đang trên tàu à?'],
+  ['B', 'Yes, sorry. Can I call you back in twenty minutes?', 'Vâng, xin lỗi anh. Hai mươi phút nữa tôi gọi lại được không?'],
+  ['A', "Sure. If I'm in a meeting, please leave a message with Minh.", 'Được. Nếu tôi đang họp, anh để lại lời nhắn với Minh nhé.'],
+  ['B', 'Will do. Talk to you soon.', 'Được. Nói chuyện sau nhé.']]}},
+{id:'u2-c3', en:'Chasing a customer payment', vi:'Đôn đốc khách hàng thanh toán', r:'acc', ls:['u2-l01', 'u2-l06', 'u2-l10'],
+ sc:'Hoa gọi cho khách hàng về hai hoá đơn quá hạn: xác nhận số tiền, hỏi lại khi nghe nhầm số, hỏi ngày thanh toán và hứa gửi email tóm tắt.',
+ d:{A:['Hoa', 'AR Accountant', 'Kế toán công nợ phải thu'], B:['Peter', 'Customer Accounts Manager', 'Trưởng kế toán bên khách hàng'], l:[
+  ['A', 'Good afternoon. This is Hoa from Delta Manufacturing. Could I speak to Peter, please?', 'Chào buổi chiều. Tôi là Hoa ở Delta Manufacturing. Cho tôi gặp anh Peter được không?'],
+  ['B', 'This is Peter. Hello, Hoa.', 'Peter đây. Chào chị Hoa.'],
+  ['A', "I'm calling about two overdue invoices, numbers 1102 and 1107.", 'Tôi gọi về hai hoá đơn quá hạn, số 1102 và 1107.'],
+  ['B', 'Let me check. Yes, I can see them. The total is eighty million dong, right?', 'Để tôi kiểm tra. Có, tôi thấy rồi. Tổng là tám mươi triệu đồng phải không?'],
+  ['A', 'Sorry, did you say eighty or eighteen?', 'Xin lỗi, anh nói tám mươi hay mười tám?'],
+  ['B', 'Eighty. Eight, zero.', 'Tám mươi. Tám, không.'],
+  ['A', "That's right, including VAT. When can we expect the payment?", 'Đúng rồi, đã gồm VAT. Khi nào chúng tôi nhận được tiền?'],
+  ['B', "We'll pay on Thursday. Our director approved it this morning.", 'Thứ Năm chúng tôi sẽ trả. Sáng nay giám đốc đã duyệt.'],
+  ['A', 'Great. Just to make sure, will you pay both invoices on Thursday?', 'Tốt quá. Cho chắc chắn, thứ Năm anh trả cả hai hoá đơn chứ?'],
+  ['B', "Yes, both of them. I'll send you the remittance advice.", 'Vâng, cả hai. Tôi sẽ gửi chị giấy báo chuyển tiền.'],
+  ['A', "Thank you. I'll email you a summary of our call.", 'Cảm ơn anh. Tôi sẽ email tóm tắt cuộc gọi cho anh.'],
+  ['B', 'Thanks, Hoa. Have a nice day.', 'Cảm ơn chị Hoa. Chúc chị một ngày tốt lành.']]}}],
+u3:[
+{id:'u3-c1', en:'Accounts payable design workshop', vi:'Hội thảo thiết kế quy trình công nợ phải trả', r:'erp', ls:['u3-l01', 'u3-l03', 'u3-l06', 'u3-l08', 'u3-l09'],
+ sc:'Linh điều phối hội thảo thiết kế luồng duyệt hoá đơn với chị Mai: mở đầu, phân vai, làm rõ khái niệm, cùng nghĩ phương án và tóm tắt quyết định.',
+ d:{A:['Linh', 'ERP Consultant', 'Tư vấn ERP'], B:['Mai', 'Chief Accountant', 'Kế toán trưởng'], l:[
+  ['A', "Good morning, everyone. Let's get started. The purpose of this workshop is to agree on the invoice approval design.", 'Chào buổi sáng mọi người. Mình bắt đầu nhé. Mục đích buổi hội thảo là thống nhất thiết kế phê duyệt hoá đơn.'],
+  ['B', 'Good morning. How long will it take?', 'Chào em. Họp bao lâu?'],
+  ['A', 'About one hour. Kevin will take the minutes.', 'Khoảng một tiếng. Anh Kevin sẽ ghi biên bản.'],
+  ['A', 'In the new design, invoices under fifty million are approved by the department manager.', 'Theo thiết kế mới, hoá đơn dưới năm mươi triệu do trưởng phòng duyệt.'],
+  ['B', 'Sorry, could you clarify what you mean by department manager?', 'Xin lỗi, em nói rõ hơn trưởng phòng là ai được không?'],
+  ['A', "Sure. It's the manager of the department that ordered the goods.", 'Vâng. Là trưởng của phòng ban đã đặt mua hàng.'],
+  ['B', 'I see. What if the manager is on leave?', 'Chị hiểu. Nếu trưởng phòng đang nghỉ phép thì sao?'],
+  ['A', "Good question. Let's brainstorm some ideas.", 'Câu hỏi hay ạ. Mình cùng nghĩ vài phương án nhé.'],
+  ['B', 'How about sending it to the deputy manager after two days?', 'Hay là sau hai ngày thì chuyển cho phó phòng?'],
+  ['A', 'That could work. The system can do that automatically.', 'Có thể được ạ. Hệ thống làm việc đó tự động được.'],
+  ['B', "Great. Let's do that.", 'Tốt. Làm vậy đi.'],
+  ['A', 'Let me sum up. Invoices go to the manager, and after two days, to the deputy. Does everyone agree?', 'Để em tóm tắt: hoá đơn gửi trưởng phòng, sau hai ngày thì chuyển phó phòng. Mọi người đồng ý chứ?'],
+  ['B', 'Yes, agreed.', 'Đồng ý.']]}},
+{id:'u3-c2', en:'Go-live readiness meeting', vi:'Họp quyết định vận hành chính thức', r:'pm', ls:['u3-l02', 'u3-l04', 'u3-l05', 'u3-l10'],
+ sc:'David chủ trì cuộc họp với Sarah để quyết định có vận hành chính thức đúng ngày không: chương trình họp, tin vui, tin xấu, đề xuất và chốt quyết định.',
+ d:{A:['David', 'Project Manager', 'Quản lý dự án'], B:['Sarah', 'Finance Director', 'Giám đốc tài chính'], l:[
+  ['A', "Thank you all for coming. Today we'll decide if we are ready for go-live.", 'Cảm ơn mọi người đã đến. Hôm nay chúng ta quyết định đã sẵn sàng vận hành chính thức chưa.'],
+  ['A', 'There are three items on the agenda: testing, data migration and training.', 'Chương trình có ba mục: kiểm thử, chuyển đổi dữ liệu và đào tạo.'],
+  ['B', "Let's start with the good news, if there is any.", 'Bắt đầu với tin vui trước, nếu có.'],
+  ['A', "There is. I'm happy to report that UAT is complete. We passed ninety-seven percent of the test cases.", 'Có ạ. Tôi vui mừng báo cáo UAT đã xong. Chúng ta đạt chín mươi bảy phần trăm kịch bản kiểm thử.'],
+  ['B', 'Excellent. And the bad news?', 'Tuyệt vời. Còn tin không vui?'],
+  ['A', "Unfortunately, the training is behind schedule. Thirty users haven't finished it yet.", 'Không may là đào tạo đang chậm. Ba mươi người dùng chưa học xong.'],
+  ['B', 'What do you suggest?', 'Anh đề xuất gì?'],
+  ['A', 'We could add two extra sessions next week.', 'Chúng ta có thể thêm hai buổi vào tuần sau.'],
+  ['B', 'OK. Is there any risk for the go-live date?', 'Được. Có rủi ro gì cho ngày vận hành chính thức không?'],
+  ['A', 'No. If we add the sessions, we can still go live on March 1.', 'Không. Nếu thêm các buổi đó, chúng ta vẫn vận hành chính thức ngày 1 tháng Ba được.'],
+  ['B', "Then let's go ahead with March 1.", 'Vậy chúng ta tiến hành vào ngày 1 tháng Ba.'],
+  ['A', "Thank you. I'll send the minutes and the action items this afternoon.", 'Cảm ơn chị. Chiều nay tôi sẽ gửi biên bản và danh sách việc cần làm.']]}},
+{id:'u3-c3', en:'Month-end close review', vi:'Họp rà soát khoá sổ cuối tháng', r:'acc', ls:['u3-l06', 'u3-l07', 'u3-l08', 'u3-l09'],
+ sc:'Chị Mai và Kevin rà soát kỳ khoá sổ tháng trước bị chậm: tìm nguyên nhân, cùng nghĩ cách, làm rõ số liệu cần lấy và chốt người phụ trách, hạn chót.',
+ d:{A:['Mai', 'Chief Accountant', 'Kế toán trưởng'], B:['Kevin', 'AP Accountant', 'Kế toán công nợ phải trả'], l:[
+  ['A', "Let's review last month's close. It took seven days. Our target is five.", 'Cùng rà lại kỳ khoá sổ tháng trước nhé. Mất bảy ngày. Mục tiêu của mình là năm.'],
+  ['B', 'The main delay was the supplier invoices. Many arrived after the cut-off.', 'Chậm chủ yếu do hoá đơn nhà cung cấp. Nhiều hoá đơn đến sau hạn chốt.'],
+  ['A', "I see. Let's brainstorm. What can we do?", 'Chị hiểu. Mình cùng nghĩ xem. Mình làm được gì?'],
+  ['B', 'What if we send the suppliers a reminder on the twentieth?', 'Nếu mình gửi nhắc nhà cung cấp vào ngày hai mươi thì sao?'],
+  ['A', 'Good idea. How about accruing the late invoices instead of waiting?', 'Ý hay. Hay là trích trước các hoá đơn đến muộn thay vì chờ?'],
+  ['B', "That's possible, but we need the amounts from purchasing.", 'Được ạ, nhưng mình cần số tiền từ phòng mua hàng.'],
+  ['A', 'Sorry, could you clarify? Which amounts do you mean?', 'Xin lỗi, em nói rõ hơn được không? Em nói số tiền nào?'],
+  ['B', 'The value of goods that arrived but have no invoice yet.', 'Giá trị hàng đã về nhưng chưa có hoá đơn.'],
+  ['A', 'Right. The system can show that from the purchase orders.', 'Đúng rồi. Hệ thống có thể lấy số đó từ đơn mua hàng.'],
+  ['B', "Then I'll ask Linh to create a report for it.", 'Vậy em sẽ nhờ Linh tạo báo cáo cho việc đó.'],
+  ['A', 'Great. So, to sum up: reminders on the twentieth, and accruals from the new report.', 'Tốt. Vậy tóm lại: nhắc nhà cung cấp ngày hai mươi, và trích trước dựa trên báo cáo mới.'],
+  ['B', "I'll own both actions. The deadline is next Friday.", 'Em sẽ phụ trách cả hai việc. Hạn là thứ Sáu tuần sau.']]}}],
+u4:[
+{id:'u4-c1', en:'Presenting the new AP process to key users', vi:'Trình bày quy trình AP mới cho người dùng chính', r:'erp', ls:['u4-l01', 'u4-l03', 'u4-l04', 'u4-l07', 'u4-l09'],
+ sc:'Linh trình bày quy trình công nợ phải trả mới: bố cục ba phần, đối chiếu đơn mua hàng, luồng duyệt trên điện thoại, trả lời câu hỏi của Kevin và tóm tắt.',
+ d:{A:['Linh', 'ERP Consultant', 'Tư vấn ERP'], B:['Kevin', 'AP Key User', 'Người dùng chính phân hệ AP'], l:[
+  ['A', "Good afternoon, everyone. Today I'm going to show you the new accounts payable process.", 'Chào buổi chiều mọi người. Hôm nay em sẽ trình bày quy trình công nợ phải trả mới.'],
+  ['A', 'My talk is divided into three parts: invoice entry, approval and payment.', 'Bài nói chia làm ba phần: nhập hoá đơn, phê duyệt và thanh toán.'],
+  ['A', "Let's start with invoice entry. As you can see on this slide, the system matches every invoice to the purchase order.", 'Bắt đầu với nhập hoá đơn. Như mọi người thấy trên trang này, hệ thống đối chiếu mỗi hoá đơn với đơn mua hàng.'],
+  ['B', 'Sorry to interrupt. What happens if there is no purchase order?', 'Xin lỗi chen ngang. Nếu không có đơn mua hàng thì sao?'],
+  ['A', "That's a good question. Those invoices need a manual approval.", 'Câu hỏi hay ạ. Những hoá đơn đó cần duyệt thủ công.'],
+  ['A', 'That brings me to my next point: the approval workflow.', 'Điều đó dẫn em tới ý tiếp theo: luồng phê duyệt.'],
+  ['A', 'Managers approve invoices on their phones, so approval will take one day instead of five.', 'Quản lý duyệt hoá đơn trên điện thoại, nên việc duyệt chỉ mất một ngày thay vì năm.'],
+  ['B', "That's a big improvement. How will we pay the suppliers?", 'Cải thiện lớn đấy. Mình sẽ trả tiền nhà cung cấp thế nào?'],
+  ['A', 'The system creates one payment file and sends it to the bank.', 'Hệ thống tạo một file lệnh thanh toán và gửi cho ngân hàng.'],
+  ['A', 'To sum up, the new process is faster, and it has fewer manual steps.', 'Tóm lại, quy trình mới nhanh hơn và ít bước làm tay hơn.'],
+  ['B', 'Thank you, Linh. Can we practice in the test system?', 'Cảm ơn Linh. Mình thực hành trên hệ thống kiểm thử được không?'],
+  ['A', 'Yes. Training starts next Monday. Thank you for listening.', 'Được ạ. Thứ Hai tuần sau bắt đầu đào tạo. Cảm ơn mọi người đã lắng nghe.']]}},
+{id:'u4-c2', en:'Steering committee update', vi:'Báo cáo ban chỉ đạo', r:'pm', ls:['u4-l01', 'u4-l05', 'u4-l06', 'u4-l08'],
+ sc:'David cập nhật dự án cho ban chỉ đạo: trình bày biểu đồ tiến độ, ngân sách, khoản dự phòng, kết luận với đề xuất và rủi ro chính.',
+ d:{A:['David', 'Project Manager', 'Quản lý dự án'], B:['Sarah', 'Finance Director', 'Giám đốc tài chính'], l:[
+  ['A', "Good morning. Thank you for having me. I'd like to give you a quick update on the project.", 'Chào buổi sáng. Cảm ơn đã mời tôi. Tôi xin cập nhật nhanh về dự án.'],
+  ['A', "Let's take a look at this chart. It shows our progress against the plan.", 'Mời xem biểu đồ này. Nó thể hiện tiến độ so với kế hoạch.'],
+  ['A', 'As you can see, we are on track for design, build and testing.', 'Như mọi người thấy, thiết kế, xây dựng và kiểm thử đều đúng tiến độ.'],
+  ['B', 'What about the budget?', 'Còn ngân sách thì sao?'],
+  ['A', 'We are three percent over budget. The main reason is the extra licenses.', 'Chúng ta vượt ngân sách ba phần trăm. Nguyên nhân chính là giấy phép mua thêm.'],
+  ['B', 'Is that within the contingency?', 'Khoản đó có nằm trong dự phòng không?'],
+  ['A', 'Yes. We have a ten percent contingency, so we are still fine.', 'Có. Chúng ta có mười phần trăm dự phòng, nên vẫn ổn.'],
+  ['A', 'In conclusion, I recommend that we keep the go-live date of March 1.', 'Để kết luận, tôi đề xuất giữ ngày vận hành chính thức là 1 tháng Ba.'],
+  ['B', 'I agree. Are there any risks we should know about?', 'Tôi đồng ý. Có rủi ro nào chúng tôi cần biết không?'],
+  ['A', "The main risk is training. I'll share a recovery plan next week.", 'Rủi ro chính là đào tạo. Tuần sau tôi sẽ chia sẻ kế hoạch khắc phục.'],
+  ['B', 'Thank you, David. That was very clear.', 'Cảm ơn David. Rất rõ ràng.'],
+  ['A', "Thank you. I'm happy to take any other questions.", 'Cảm ơn chị. Tôi sẵn sàng trả lời thêm câu hỏi.']]}},
+{id:'u4-c3', en:'Explaining the budget variance', vi:'Giải thích chênh lệch ngân sách', r:'acc', ls:['u4-l02', 'u4-l05', 'u4-l06', 'u4-l09', 'u4-l10'],
+ sc:'Chị Mai trình bày chênh lệch chi phí quý ba cho Sarah: nêu mục đích, đọc bảng so sánh, giải thích nguyên nhân, trả lời câu hỏi chưa có số liệu và kết thúc.',
+ d:{A:['Mai', 'Chief Accountant', 'Kế toán trưởng'], B:['Sarah', 'Finance Director', 'Giám đốc tài chính'], l:[
+  ['A', 'The purpose of this presentation is to explain the cost variance for the third quarter.', 'Mục đích bài trình bày là giải thích chênh lệch chi phí quý ba.'],
+  ['A', 'This table compares the budget and the actual costs by department.', 'Bảng này so sánh ngân sách và chi phí thực tế theo phòng ban.'],
+  ['B', 'Which department has the biggest variance?', 'Phòng nào chênh lệch lớn nhất?'],
+  ['A', 'Production. It is twelve percent over budget.', 'Sản xuất. Vượt ngân sách mười hai phần trăm.'],
+  ['B', 'Twelve percent? Why is it so high?', 'Mười hai phần trăm? Sao cao vậy?'],
+  ['A', 'The main reason is the price of steel. It increased sharply in August.', 'Nguyên nhân chính là giá thép. Tháng Tám giá tăng mạnh.'],
+  ['A', "I'd like to draw your attention to this line. It shows the steel price trend.", 'Tôi muốn chị chú ý đường này. Nó thể hiện xu hướng giá thép.'],
+  ['B', 'I see. Will it go down in the fourth quarter?', 'Tôi hiểu. Quý bốn giá có giảm không?'],
+  ['A', "I don't have the exact forecast, but I'll check with purchasing and get back to you.", 'Tôi chưa có dự báo chính xác, nhưng tôi sẽ kiểm tra với phòng mua hàng và trả lời chị sau.'],
+  ['B', 'Please do. What about the other departments?', 'Nhờ chị nhé. Còn các phòng khác thì sao?'],
+  ['A', 'They are slightly under budget. Overall, we are two percent over.', 'Các phòng đó thấp hơn ngân sách một chút. Nhìn chung, chúng ta vượt hai phần trăm.'],
+  ['A', "That's all from me. You can find the slides on the shared drive.", 'Phần của tôi đến đây là hết. Các trang trình chiếu có trên ổ chung.']]}}],
+u5:[
+{id:'u5-c1', en:'A wrong report before the audit', vi:'Báo cáo sai ngay trước đợt kiểm toán', r:'erp', ls:['u5-l05', 'u5-l06', 'u5-l10'],
+ sc:'Sarah phát hiện báo cáo cân đối số phát sinh sai ngay trước khi kiểm toán đến. Linh tiếp nhận phê bình, kiểm tra, nhận lỗi và nói cách sửa, cách phòng tránh.',
+ d:{A:['Sarah', 'Finance Director', 'Giám đốc tài chính'], B:['Linh', 'ERP Consultant', 'Tư vấn ERP'], l:[
+  ['A', 'Linh, the trial balance report shows the wrong totals. The auditors arrive tomorrow.', 'Linh, báo cáo cân đối số phát sinh ra tổng sai. Ngày mai kiểm toán đến rồi.'],
+  ['B', "I'm sorry about that. I understand your concern. Could you tell me more about the problem?", 'Em xin lỗi chị. Em hiểu chị đang lo. Chị nói rõ hơn vấn đề được không?'],
+  ['A', 'The total for the bank accounts is different from the bank statement.', 'Tổng của các tài khoản ngân hàng khác với sao kê ngân hàng.'],
+  ['B', 'Let me look into it. Which period are you checking?', 'Để em kiểm tra kỹ. Chị đang xem kỳ nào ạ?'],
+  ['A', 'October.', 'Tháng Mười.'],
+  ['B', "I've checked, and you're right. Some journals were posted to the wrong period.", 'Em đã kiểm tra, chị nói đúng. Một số bút toán bị hạch toán vào sai kỳ.'],
+  ['A', 'Was it a system error?', 'Có phải lỗi hệ thống không?'],
+  ['B', 'No, it was my mistake. I opened the November period too early.', 'Không ạ, đó là lỗi của em. Em đã mở kỳ tháng Mười Một quá sớm.'],
+  ['A', 'I see. What are you going to do?', 'Tôi hiểu. Em định xử lý thế nào?'],
+  ['B', "I'll move the journals back to October today, and I'll check the report again.", 'Hôm nay em sẽ chuyển các bút toán về tháng Mười và kiểm tra lại báo cáo.'],
+  ['A', "OK. Please confirm when it's done.", 'Được. Xong thì báo tôi nhé.'],
+  ['B', "I will. It won't happen again. I'll add a period check to our close checklist.", 'Vâng ạ. Chuyện này sẽ không lặp lại. Em sẽ thêm bước kiểm tra kỳ vào danh sách kiểm tra khoá sổ.']]}},
+{id:'u5-c2', en:'Getting a late project back on track', vi:'Đưa dự án chậm tiến độ trở lại đúng hạn', r:'pm', ls:['u5-l01', 'u5-l03', 'u5-l04', 'u5-l08'],
+ sc:'David đến muộn cuộc họp với Tom vì kẹt xe. Dự án đang chậm một tuần, Tom phản ứng gay gắt; David giữ bình tĩnh, tìm hướng giải quyết và dời lịch kiểm thử.',
+ d:{A:['David', 'Project Manager', 'Quản lý dự án'], B:['Tom', 'IT Manager', 'Trưởng phòng IT'], l:[
+  ['A', 'Tom, thanks for coming. Sorry I was late. The traffic was terrible.', 'Tom, cảm ơn anh đã đến. Xin lỗi tôi đến muộn, kẹt xe kinh khủng.'],
+  ['B', 'No problem. What did you want to discuss?', 'Không sao. Anh muốn bàn chuyện gì?'],
+  ['A', "We're one week behind schedule. The new servers are not ready.", 'Chúng ta đang chậm một tuần. Máy chủ mới chưa sẵn sàng.'],
+  ['B', "That's not our fault. Finance changed the requirements last month!", 'Đó đâu phải lỗi của chúng tôi. Tháng trước bên tài chính đổi yêu cầu mà!'],
+  ['A', "Let's calm down and look at the facts. I'm not blaming anyone.", 'Mình bình tĩnh xem xét sự việc nhé. Tôi không đổ lỗi cho ai cả.'],
+  ['B', "Sorry. I'm under a lot of pressure.", 'Xin lỗi. Tôi đang chịu nhiều áp lực.'],
+  ['A', 'I understand your point of view. When can the servers be ready?', 'Tôi hiểu quan điểm của anh. Khi nào máy chủ sẵn sàng được?'],
+  ['B', 'By next Wednesday, if we get the extra memory.', 'Thứ Tư tuần sau, nếu chúng tôi có thêm bộ nhớ.'],
+  ['A', 'OK. Then I need to reschedule the data migration test.', 'Được. Vậy tôi cần dời lịch kiểm thử chuyển đổi dữ liệu.'],
+  ['B', 'Could we move it to next Thursday?', 'Mình dời sang thứ Năm tuần sau được không?'],
+  ['A', "Thursday works. I'll update the plan and tell the steering committee.", 'Thứ Năm được. Tôi sẽ cập nhật kế hoạch và báo ban chỉ đạo.'],
+  ['B', "Thanks, David. I'll send you a daily update until then.", 'Cảm ơn David. Từ giờ tới đó tôi sẽ gửi anh cập nhật hằng ngày.']]}},
+{id:'u5-c3', en:'A payment sent twice', vi:'Khoản thanh toán bị chuyển hai lần', r:'acc', ls:['u5-l05', 'u5-l07', 'u5-l10'],
+ sc:'Kevin phát hiện một nhà cung cấp được trả tiền hai lần. Anh báo chị Mai, nhận lỗi, xác nhận với nhà cung cấp, kiểm tra hàng đã nhận và đề xuất cách phòng tránh.',
+ d:{A:['Kevin', 'AP Accountant', 'Kế toán công nợ phải trả'], B:['Mai', 'Chief Accountant', 'Kế toán trưởng'], l:[
+  ['A', "Mai, I'm afraid I have some bad news. We paid one supplier twice.", 'Chị Mai, em e là có tin không vui. Mình đã trả tiền một nhà cung cấp hai lần.'],
+  ['B', 'Oh no. Which supplier?', 'Ôi. Nhà cung cấp nào?'],
+  ['A', 'Green Logistics. The same invoice was paid on Monday and on Wednesday.', 'Green Logistics. Cùng một hoá đơn bị trả vào thứ Hai và thứ Tư.'],
+  ['B', 'How much was it?', 'Bao nhiêu tiền?'],
+  ['A', "Forty-five million dong. I'm really sorry. It was my mistake.", 'Bốn mươi lăm triệu đồng. Em thật sự xin lỗi. Đó là lỗi của em.'],
+  ['B', 'Thank you for telling me quickly. Have you contacted the supplier?', 'Cảm ơn em đã báo sớm. Em đã liên hệ nhà cung cấp chưa?'],
+  ['A', 'Yes. They confirmed the second payment, and they will send a refund this week.', 'Rồi ạ. Họ đã xác nhận khoản thứ hai và sẽ hoàn tiền trong tuần này.'],
+  ['B', 'Good. Did we receive all the goods on that invoice?', 'Tốt. Mình đã nhận đủ hàng của hoá đơn đó chưa?'],
+  ['A', 'I checked with the warehouse. All the goods arrived, and nothing is missing.', 'Em đã kiểm tra với kho. Hàng về đủ, không thiếu gì.'],
+  ['B', 'OK. How can we stop this from happening again?', 'Được. Làm sao để chuyện này không lặp lại?'],
+  ['A', "Linh will add a duplicate check for the amount and date. I'll also double-check every payment run.", 'Linh sẽ thêm kiểm tra trùng theo số tiền và ngày. Em cũng sẽ kiểm tra kỹ mỗi đợt chạy thanh toán.'],
+  ['B', 'Good. Everyone makes mistakes. The important thing is how we fix them.', 'Tốt. Ai cũng có lúc sai. Quan trọng là mình sửa thế nào.']]}}]
+};
+
 /* Phát âm: bảng âm Anh-Mỹ theo ký hiệu toPhonetics, mỗi âm có ví dụ là từ công việc (phiên âm lấy tự động từ ipa.js),
    mẹo cho người Việt; quy tắc đọc đuôi -s, -ed; tên chữ cái để đánh vần và đọc từ viết tắt (ERP, UAT, VAT…). */
 const SOUNDS = [
@@ -2177,7 +2439,7 @@ const LETTER_IPA = {a:'eɪ', b:'bi', c:'si', d:'di', e:'i', f:'ɛf', g:'ʤi', h:
 
 /* Phiên âm Anh-Mỹ theo ký hiệu toPhonetics (từ điển CMU): ʤ ʧ ɛ ɑ ər ɜr, dấu nhấn ˈ ˌ, không dùng ː. Giống PMP Tự học.
    Sinh bằng: python3 tools/ipa/tao_ipa.py cmudict/cmudict.dict  (sửa tay trong tools/ipa/them.json, đừng sửa file này). */
-const IPA = {"a":"ə","about":"əˈbaʊt","above":"əˈbʌv","accept":"ækˈsɛpt","accepting":"ækˈsɛptɪŋ","access":"ˈækˌsɛs","account":"əˈkaʊnt","accountant":"əˈkaʊntənt","accounting":"əˈkaʊntɪŋ","accounts":"əˈkaʊnts","accrual":"əˈkruəl","accruals":"əˈkruəlz","accrue":"əˈkru","act":"ækt","action":"ˈækʃən","actions":"ˈækʃənz","actual":"ˈækʧuəl","add":"æd","additional":"əˈdɪʃənəl","administrator":"ədˈmɪnəˌstreɪtər","advantage":"ædˈvæntɪʤ","advice":"ædˈvaɪs","affect":"əˈfɛkt","affects":"əˈfɛkts","afraid":"əˈfreɪd","after":"ˈæftər","afternoon":"ˌæftərˈnun","afterwards":"ˈæftərwərdz","again":"əˈɡɛn","agenda":"əˈʤɛndə","ago":"əˈɡoʊ","agree":"əˈɡri","agreed":"əˈɡrid","ahead":"əˈhɛd","all":"ɔl","allocating":"ˈæləˌkeɪtɪŋ","allowed":"əˈlaʊd","almost":"ˈɔlˌmoʊst","already":"ɔlˈrɛdi","also":"ˈɔlsoʊ","always":"ˈɔlˌweɪz","am":"æm","ambitious":"æmˈbɪʃəs","amount":"əˈmaʊnt","amounts":"əˈmaʊnts","an":"æn","analyst":"ˈænəlɪst","and":"ənd","anna":"ˈænə","annual":"ˈænjuəl","another":"əˈnʌðər","answer":"ˈænsər","answers":"ˈænsərz","any":"ˈɛni","anyone":"ˈɛniˌwʌn","anything":"ˈɛniˌθɪŋ","apologizing":"əˈpɑləˌʤaɪzɪŋ","apply":"əˈplaɪ","appointment":"əˈpɔɪntmənt","appreciate":"əˈpriʃiˌeɪt","appreciation":"əˌpriʃiˈeɪʃən","approval":"əˈpruvəl","approve":"əˈpruv","approved":"əˈpruvd","approves":"əˈpruvz","archive":"ˈɑrˌkaɪv","are":"ɑr","arguments":"ˈɑrɡjəmənts","around":"ərˈaʊnd","arrive":"ərˈaɪv","arrived":"ərˈaɪvd","as":"æz","ask":"æsk","asking":"ˈæskɪŋ","assets":"ˈæˌsɛts","assign":"əˈsaɪn","assigned":"əˈsaɪnd","at":"æt","attach":"əˈtæʧ","attend":"əˈtɛnd","attendee":"əˌtɛnˈdi","attendees":"əˌtɛnˈdiz","attention":"əˈtɛnʃən","audience":"ˈɑdiəns","audit":"ˈɔdɪt","auditor":"ˈɔdɪtər","automate":"ˈɔtəˌmeɪt","automatically":"ˌɔtəˈmætɪkli","automating":"ˈɔtəˌmeɪtɪŋ","automation":"ɔtəˈmeɪʃən","availability":"əˌveɪləˈbɪləti","available":"əˈveɪləbəl","away":"əˈweɪ","back":"bæk","backup":"ˈbæˌkʌp","bad":"bæd","badge":"bæʤ","balance":"ˈbæləns","balances":"ˈbælənsəz","bank":"bæŋk","banking":"ˈbæŋkɪŋ","bar":"bɑr","bars":"bɑrz","based":"beɪst","basic":"ˈbeɪsɪk","batch":"bæʧ","be":"bi","because":"bɪˈkɔz","becomes":"bɪˈkʌmz","been":"bɪn","before":"bɪˈfɔr","begin":"bɪˈɡɪn","behind":"bɪˈhaɪnd","being":"ˈbiɪŋ","benefit":"ˈbɛnəfɪt","best":"bɛst","better":"ˈbɛtər","between":"bɪˈtwin","big":"bɪɡ","bin":"bɪn","bit":"bɪt","board":"bɔrd","book":"bʊk","books":"bʊks","both":"boʊθ","bottleneck":"ˈbɑtəlˌnɛk","box":"bɑks","boxes":"ˈbɑksəz","brainstorm":"ˈbreɪnˌstɔrm","brainstorming":"ˈbreɪnˌstɔrmɪŋ","break":"breɪk","breaking":"ˈbreɪkɪŋ","bridge":"brɪʤ","brings":"brɪŋz","budget":"ˈbʌʤɪt","build":"bɪld","business":"ˈbɪznəs","busy":"ˈbɪzi","but":"bʌt","buyer":"ˈbaɪər","buys":"baɪz","by":"baɪ","bye":"baɪ","calendar":"ˈkæləndər","call":"kɔl","calling":"ˈkɔlɪŋ","calm":"kɑm","can":"kæn","can't":"kænt","cannot":"ˈkænɑt","care":"kɛr","careful":"ˈkɛrfəl","case":"keɪs","cases":"ˈkeɪsəz","cash":"kæʃ","catch":"kæʧ","cause":"kɑz","change":"ʧeɪnʤ","changed":"ʧeɪnʤd","changes":"ˈʧeɪnʤəz","characters":"ˈkærəktərz","charge":"ʧɑrʤ","chart":"ʧɑrt","charter":"ˈʧɑrtər","chase":"ʧeɪs","cheap":"ʧip","check":"ʧɛk","checked":"ʧɛkt","checking":"ˈʧɛkɪŋ","checklist":"ˈʧɛˌklɪst","checks":"ʧɛks","chief":"ʧif","choice":"ʧɔɪs","clarify":"ˈklɛrəˌfaɪ","clarifying":"ˈklɛrəˌfaɪɪŋ","clear":"klɪr","click":"klɪk","close":"kloʊz","closed":"kloʊzd","closely":"ˈkloʊsli","closing":"ˈkloʊzɪŋ","code":"koʊd","codes":"koʊdz","colleague":"ˈkɑliɡ","colleagues":"ˈkɑliɡz","column":"ˈkɑləm","come":"kʌm","coming":"ˈkʌmɪŋ","committee":"kəˈmɪti","companies":"ˈkʌmpəˌniz","compares":"kəmˈpɛrz","complaint":"kəmˈpleɪnt","complaints":"kəmˈpleɪnts","complete":"kəmˈplit","compromise":"ˈkɑmprəˌmaɪz","concern":"kənˈsɜrn","concluding":"kənˈkludɪŋ","conclusion":"kənˈkluʒən","concurrent":"kənˈkɜrənt","conference":"ˈkɑnfərəns","configuration":"kənˌfɪɡjərˈeɪʃən","confirm":"kənˈfɜrm","confirming":"kənˈfɜrmɪŋ","congratulations":"kənˌɡræʧəˈleɪʃənz","connecting":"kəˈnɛktɪŋ","connection":"kəˈnɛkʃən","cons":"kɑnz","constraint":"kənˈstreɪnt","consultant":"kənˈsʌltənt","consultants":"kənˈsʌltənts","contact":"ˈkɑnˌtækt","contingency":"kənˈtɪnʤənsi","contract":"ˈkɑnˌtrækt","control":"kənˈtroʊl","copy":"ˈkɑpi","correct":"kərˈɛkt","corrected":"kərˈɛktəd","correctly":"kərˈɛktli","cost":"kɑst","costs":"kɑsts","could":"kʊd","couldn't":"ˈkʊdənt","course":"kɔrs","cover":"ˈkʌvər","covers":"ˈkʌvərz","creates":"kriˈeɪts","creating":"kriˈeɪtɪŋ","credit":"ˈkrɛdət","critical":"ˈkrɪtɪkəl","criticism":"ˈkrɪtɪˌsɪzəm","currencies":"ˈkɜrənsiz","currency":"ˈkɜrənsi","current":"ˈkɜrənt","customer":"ˈkʌstəmər","cut":"kʌt","damaged":"ˈdæməʤd","dashboards":"ˈdæʃˌbɔrdz","data":"ˈdeɪtə","date":"deɪt","david":"ˈdeɪvɪd","day":"deɪ","days":"deɪz","deadline":"ˈdɛdˌlaɪn","dealing":"ˈdilɪŋ","december":"dɪˈsɛmbər","decide":"dɪˈsaɪd","decided":"dɪˈsaɪdɪd","decision":"dɪˈsɪʒən","defect":"ˈdifɛkt","defects":"ˈdifɛkts","delay":"dɪˈleɪ","delete":"dɪˈlit","deleted":"dɪˈlitɪd","deleting":"dɪˈlitɪŋ","deliver":"dɪˈlɪvər","delivered":"dɪˈlɪvərd","deliveries":"dɪˈlɪvəriz","delivering":"dɪˈlɪvərɪŋ","delivery":"dɪˈlɪvəri","delta":"ˈdɛltə","department":"dɪˈpɑrtmənt","deployment":"dɪˈplɔɪmənt","describe":"dɪˈskraɪb","describing":"dɪˈskraɪbɪŋ","design":"dɪˈzaɪn","desk":"dɛsk","details":"dɪˈteɪlz","dial":"ˈdaɪəl","dialed":"ˈdaɪəld","did":"dɪd","didn't":"ˈdɪdənt","difference":"ˈdɪfərəns","different":"ˈdɪfərənt","differently":"ˈdɪfrəntli","difficult":"ˈdɪfəkəlt","directly":"dərˈɛktli","director":"dərˈɛktər","director's":"daɪˈrɛktərz","directory":"dərˈɛktəri","disagreement":"dɪsəˈɡrimənt","disappointing":"ˌdɪsəˈpɔɪntɪŋ","discrepancy":"dɪˈskrɛpənsi","discuss":"dɪˈskʌs","discussion":"dɪˈskʌʃən","divided":"dɪˈvaɪdɪd","do":"du","document":"ˈdɑkjəmɛnt","documents":"ˈdɑkjəmənts","does":"dʌz","doing":"ˈduɪŋ","don't":"doʊnt","done":"dʌn","dong":"dɔŋ","double":"ˈdʌbəl","down":"daʊn","downside":"ˈdaʊnˌsaɪd","draw":"drɔ","drive":"draɪv","driver":"ˈdraɪvər","due":"du","duplicate":"ˈdupləkət","during":"ˈdʊrɪŋ","each":"iʧ","earlier":"ˈɜrliər","easy":"ˈizi","echo":"ˈɛkoʊ","effort":"ˈɛfərt","eight":"eɪt","eighty":"ˈeɪti","electricity":"ɪˌlɛkˈtrɪsəti","else":"ɛls","email":"iˈmeɪl","emma":"ˈɛmə","end":"ɛnd","ended":"ˈɛndəd","ending":"ˈɛndɪŋ","ends":"ɛndz","enter":"ˈɛntər","entered":"ˈɛntərd","enters":"ˈɛntərz","entries":"ˈɛntriz","entry":"ˈɛntri","environment":"ɪnˈvaɪrənmənt","error":"ˈɛrər","errors":"ˈɛrərz","escalate":"ˈɛskəˌleɪt","evening":"ˈivnɪŋ","every":"ˈɛvəri","everyone":"ˈɛvriˌwʌn","everyone's":"ˈɛvriˌwʌnz","everything":"ˈɛvriˌθɪŋ","exact":"ɪɡˈzækt","exactly":"ɪɡˈzæktli","example":"ɪɡˈzæmpəl","excellent":"ˈɛksələnt","except":"ɪkˈsɛpt","exception":"ɪkˈsɛpʃən","exceptions":"ɪkˈsɛpʃənz","exchange":"ɪksˈʧeɪnʤ","executive":"ɪɡˈzɛkjətɪv","expect":"ɪkˈspɛkt","expected":"ɪkˈspɛktəd","experience":"ɪkˈspɪriəns","explain":"ɪkˈspleɪn","expressing":"ɪkˈsprɛsɪŋ","extension":"ɪkˈstɛnʃən","extensions":"ɪkˈstɛnʃənz","external":"ɪkˈstɜrnəl","extra":"ˈɛkstrə","facilitator":"fəˈsɪləˌteɪtər","facts":"fækts","fair":"fɛr","faster":"ˈfæstər","fault":"fɔlt","favor":"ˈfeɪvər","feasible":"ˈfizəbəl","fee":"fi","feedback":"ˈfidˌbæk","feel":"fil","few":"fju","fewer":"ˈfjuər","fifteen":"fɪfˈtin","fifth":"fɪfθ","fifty":"ˈfɪfti","file":"faɪl","files":"faɪlz","final":"ˈfaɪnəl","finally":"ˈfaɪnəli","finance":"fəˈnæns","find":"faɪnd","fine":"faɪn","finish":"ˈfɪnɪʃ","finished":"ˈfɪnɪʃt","firm":"fɜrm","first":"fɜrst","five":"faɪv","fix":"fɪks","fixed":"fɪkst","fixing":"ˈfɪksɪŋ","flooded":"ˈflʌdəd","floor":"flɔr","flow":"floʊ","focus":"ˈfoʊkəs","folder":"ˈfoʊldər","follow":"ˈfɑloʊ","for":"fɔr","format":"ˈfɔrˌmæt","forward":"ˈfɔrwərd","found":"faʊnd","four":"fɔr","fourteen":"ˌfɔrˈtin","free":"fri","friday":"ˈfraɪdi","from":"frʌm","front":"frʌnt","general":"ˈʤɛnərəl","get":"ɡɛt","gets":"ɡɛts","getting":"ˈɡɛtɪŋ","give":"ɡɪv","gives":"ɡɪvz","giving":"ˈɡɪvɪŋ","glad":"ɡlæd","go":"ɡoʊ","goal":"ɡoʊl","going":"ˈɡoʊɪŋ","good":"ɡʊd","goods":"ɡʊdz","got":"ɡɑt","great":"ɡreɪt","grew":"ɡru","ground":"ɡraʊnd","guide":"ɡaɪd","half":"hæf","hand":"hænd","handle":"ˈhændəl","handled":"ˈhændəld","handles":"ˈhændəlz","handling":"ˈhændlɪŋ","handout":"ˈhænˌdaʊt","handover":"ˈhændoʊvər","happen":"ˈhæpən","happened":"ˈhæpənd","happens":"ˈhæpənz","happy":"ˈhæpi","hard":"hɑrd","has":"hæz","have":"hæv","having":"ˈhævɪŋ","he":"hi","he's":"hiz","head":"hɛd","hear":"hɪr","heavy":"ˈhɛvi","hello":"həˈloʊ","help":"hɛlp","helped":"hɛlpt","helps":"hɛlps","her":"hɜr","here":"hɪr","here's":"hɪrz","hi":"haɪ","hiccups":"ˈhɪkəps","higher":"ˈhaɪər","him":"hɪm","his":"hɪz","historical":"hɪˈstɔrɪkəl","history":"ˈhɪstəri","hoa":"hwɑ","hold":"hoʊld","hope":"hoʊp","hour":"ˈaʊər","hours":"ˈaʊərz","how":"haʊ","how's":"haʊz","hundred":"ˈhʌndrəd","hypercare":"ˈhaɪpərˌkɛr","i":"aɪ","i'd":"aɪd","i'll":"aɪl","i'm":"aɪm","i've":"aɪv","idea":"aɪˈdiə","ideas":"aɪˈdiəz","if":"ɪf","impact":"ˌɪmˈpækt","important":"ˌɪmˈpɔrtənt","improve":"ˌɪmˈpruv","improvement":"ˌɪmˈpruvmənt","in":"ɪn","include":"ˌɪnˈklud","includes":"ˌɪnˈkludz","including":"ˌɪnˈkludɪŋ","inconvenience":"ˌɪnkənˈvinjəns","increase":"ɪnˈkris","increased":"ɪnˈkrist","information":"ˌɪnfərˈmeɪʃən","instead":"ˌɪnˈstɛd","interesting":"ˈɪntrəstɪŋ","interface":"ˈɪntərˌfeɪs","internet":"ˈɪntərˌnɛt","into":"ˈɪntu","introduce":"ˌɪntrəˈdus","introducing":"ˌɪntrəˈdusɪŋ","invitation":"ˌɪnvɪˈteɪʃən","invite":"ˈɪnˌvaɪt","inviting":"ˌɪnˈvaɪtɪŋ","invoice":"ˈɪnvɔɪs","invoices":"ˈɪnvɔɪsɪz","is":"ɪz","issue":"ˈɪʃu","issues":"ˈɪʃuz","it":"ɪt","it's":"ɪts","item":"ˈaɪtəm","items":"ˈaɪtəmz","its":"ɪts","jam":"ʤæm","james":"ʤeɪmz","january":"ˈʤænjuˌɛri","job":"ʤɑb","join":"ʤɔɪn","journal":"ˈʤɜrnəl","journals":"ˈʤɜrnəlz","july":"ˌʤuˈlaɪ","june":"ʤun","just":"ʤʌst","keep":"kip","keeps":"kips","kevin":"ˈkɛvɪn","kevin's":"ˈkɛvɪnz","key":"ki","kick":"kɪk","know":"noʊ","lan":"læn","laptop":"ˈlæpˌtɑp","large":"lɑrʤ","last":"læst","lasts":"læsts","late":"leɪt","later":"ˈleɪtər","lead":"lid","leave":"liv","leaves":"livz","leaving":"ˈlivɪŋ","ledger":"ˈlɛʤər","left":"lɛft","less":"lɛs","let":"lɛt","let's":"lɛts","levels":"ˈlɛvəlz","license":"ˈlaɪsəns","licenses":"ˈlaɪsənsɪz","like":"laɪk","limit":"ˈlɪmət","limited":"ˈlɪmətəd","line":"laɪn","lines":"laɪnz","linh":"lɪn","list":"lɪst","listening":"ˈlɪsənɪŋ","little":"ˈlɪtəl","live":"laɪv","loaded":"ˈloʊdɪd","local":"ˈloʊkəl","lock":"lɑk","locked":"lɑkt","log":"lɔɡ","long":"lɔŋ","longer":"ˈlɔŋɡər","look":"lʊk","looking":"ˈlʊkɪŋ","looks":"lʊks","lose":"luz","lot":"lɑt","love":"lʌv","low":"loʊ","lunch":"lʌnʧ","made":"meɪd","mai":"maɪ","main":"meɪn","make":"meɪk","makes":"meɪks","making":"ˈmeɪkɪŋ","manage":"ˈmænəʤ","manager":"ˈmænəʤər","managers":"ˈmænəʤərz","managing":"ˈmænəʤɪŋ","manual":"ˈmænjuəl","manually":"ˈmænjuəli","manufacturing":"ˌmænjəˈfækʧərɪŋ","many":"ˈmɛni","mapped":"mæpt","march":"mɑrʧ","marketing":"ˈmɑrkətɪŋ","married":"ˈmɛrid","match":"mæʧ","matched":"mæʧt","matching":"ˈmæʧɪŋ","may":"meɪ","me":"mi","mean":"min","means":"minz","meet":"mit","meeting":"ˈmitɪŋ","meets":"mits","mention":"ˈmɛnʃən","mentioned":"ˈmɛnʃənd","message":"ˈmɛsəʤ","migration":"maɪˈɡreɪʃən","milestone":"ˈmaɪlˌstoʊn","million":"ˈmɪljən","mind":"maɪnd","minh":"mɪn","minor":"ˈmaɪnər","minute":"ˈmɪnət","minutes":"ˈmɪnəts","miss":"mɪs","missing":"ˈmɪsɪŋ","mistake":"mɪˈsteɪk","mistakes":"mɪˈsteɪks","mobile":"ˈmoʊbəl","module":"ˈmɑʤul","modules":"ˈmɑʤulz","moment":"ˈmoʊmənt","monday":"ˈmʌndi","month":"mʌnθ","month's":"mʌnθs","monthly":"ˈmʌnθli","months":"mʌnθs","more":"mɔr","morning":"ˈmɔrnɪŋ","most":"moʊst","move":"muv","moved":"muvd","moving":"ˈmuvɪŋ","ms":"mɪz","much":"mʌʧ","must":"mʌst","mute":"mjut","my":"maɪ","myself":"ˌmaɪˈsɛlf","nam":"næm","name":"neɪm","need":"nid","needed":"ˈnidəd","needs":"nidz","never":"ˈnɛvər","new":"nu","news":"nuz","next":"nɛkst","nice":"naɪs","night":"naɪt","night's":"naɪts","nine":"naɪn","ninety":"ˈnaɪnti","no":"noʊ","noon":"nun","not":"nɑt","note":"noʊt","notice":"ˈnoʊtəs","notification":"ˌnoʊtəfəˈkeɪʃən","now":"naʊ","number":"ˈnʌmbər","numbers":"ˈnʌmbərz","objective":"əbˈʤɛktɪv","october":"ɑkˈtoʊbər","of":"ʌv","off":"ɔf","offering":"ˈɔfərɪŋ","office":"ˈɔfɪs","often":"ˈɔfən","oh":"oʊ","old":"oʊld","older":"ˈoʊldər","on":"ɑn","onboarding":"ˈɑnˌbɔrdɪŋ","one":"wʌn","online":"ˈɔnˌlaɪn","only":"ˈoʊnli","open":"ˈoʊpən","opening":"ˈoʊpənɪŋ","operator":"ˈɑpərˌeɪtər","option":"ˈɑpʃən","options":"ˈɑpʃənz","or":"ɔr","oracle":"ˈɔrəkəl","order":"ˈɔrdər","orders":"ˈɔrdərz","other":"ˈʌðər","our":"ˈaʊər","out":"aʊt","output":"ˈaʊtˌpʊt","over":"ˈoʊvər","overall":"ˈoʊvərˌɔl","overdue":"ˌoʊvərˈdu","overtime":"ˈoʊvərˌtaɪm","overview":"ˈoʊvərˌvju","owner":"ˈoʊnər","page":"peɪʤ","paid":"peɪd","panic":"ˈpænɪk","paper":"ˈpeɪpər","paperwork":"ˈpeɪpərˌwɜrk","parking":"ˈpɑrkɪŋ","part":"pɑrt","parts":"pɑrts","pass":"pæs","passed":"pæst","password":"ˈpæˌswɜrd","patch":"pæʧ","path":"pæθ","pay":"peɪ","payable":"ˈpeɪəbəl","payables":"ˈpeɪəbəlz","payment":"ˈpeɪmənt","payments":"ˈpeɪmənts","people":"ˈpipəl","per":"pɜr","percent":"pərˈsɛnt","perfect":"ˈpɜrfɪkt","perfectly":"ˈpɜrfəktli","performance":"pərˈfɔrməns","period":"ˈpɪriəd","periods":"ˈpɪriədz","person":"ˈpɜrsən","peter":"ˈpitər","phase":"feɪz","phone":"foʊn","phones":"foʊnz","pick":"pɪk","plan":"plæn","planned":"plænd","plants":"plænts","please":"pliz","point":"pɔɪnt","points":"pɔɪnts","policy":"ˈpɑləsi","positive":"ˈpɑzətɪv","possible":"ˈpɑsəbəl","post":"poʊst","posted":"ˈpoʊstɪd","postpone":"poʊstˈpoʊn","praising":"ˈpreɪzɪŋ","prepare":"priˈpɛr","prepared":"priˈpɛrd","prepayment":"priˈpeɪmənt","present":"prɪˈzɛnt","presentation":"ˌprɛzənˈteɪʃən","presenting":"prɪˈzɛntɪŋ","price":"praɪs","print":"prɪnt","printing":"ˈprɪntɪŋ","priority":"praɪˈɔrəti","problem":"ˈprɑbləm","problems":"ˈprɑbləmz","process":"ˈprɑˌsɛs","production":"prəˈdʌkʃən","progress":"ˈprɑˌɡrɛs","project":"ˈprɑʤɛkt","pros":"proʊz","purchase":"ˈpɜrʧəs","purchases":"ˈpɜrʧəsəz","purpose":"ˈpɜrpəs","put":"pʊt","quality":"ˈkwɑləti","quang":"kwɔŋ","quarter":"ˈkwɔrtər","question":"ˈkwɛsʧən","questions":"ˈkwɛsʧənz","quick":"kwɪk","quickly":"ˈkwɪkli","rain":"reɪn","raise":"reɪz","raised":"reɪzd","range":"reɪnʤ","rate":"reɪt","rates":"reɪts","reach":"riʧ","reached":"riʧt","read":"rid","reads":"ridz","ready":"ˈrɛdi","real":"ril","really":"ˈrɪli","reason":"ˈrizən","recap":"ˈriˌkæp","receipt":"rɪˈsit","receivable":"rɪˈsivəbəl","receive":"rəˈsiv","received":"rəˈsivd","receptionist":"rɪˈsɛpʃənɪst","recommend":"ˌrɛkəˈmɛnd","reconcile":"ˈrɛkənˌsaɪl","reconciled":"ˈrɛkənˌsaɪld","reconciliation":"ˌrɛkənˌsɪliˈeɪʃən","record":"rəˈkɔrd","records":"ˈrɛkərdz","recover":"rɪˈkʌvər","recovery":"rɪˈkʌvri","recurring":"rɪˈkɜrɪŋ","recycle":"riˈsaɪkəl","red":"rɛd","reduce":"rəˈdus","refund":"ˈriˌfʌnd","regional":"ˈriʤənəl","register":"ˈrɛʤɪstər","reject":"rɪˈʤɛkt","rejected":"rɪˈʤɛktɪd","rejects":"rɪˈʤɛkts","released":"riˈlist","remind":"riˈmaɪnd","reminder":"riˈmaɪndər","remittance":"riˈmɪtəns","rephrase":"riˈfreɪz","reply":"rɪˈplaɪ","report":"riˈpɔrt","reporting":"riˈpɔrtɪŋ","reports":"rɪˈpɔrts","request":"rɪˈkwɛst","requests":"rɪˈkwɛsts","requirement":"rɪˈkwaɪrmənt","requirements":"rɪˈkwaɪrmənts","reschedule":"riˈskɛʤʊl","rescheduling":"riˈskɛʤulɪŋ","reset":"riˈsɛt","resource":"ˈrisɔrs","resources":"ˈrisɔrsɪz","respect":"rɪˈspɛkt","responding":"rɪˈspɑndɪŋ","responsibilities":"riˌspɑnsəˈbɪlətiz","responsibility":"riˌspɑnsəˈbɪləti","responsible":"riˈspɑnsəbəl","rest":"rɛst","restore":"rɪˈstɔr","result":"rɪˈzʌlt","results":"rɪˈzʌlts","revaluation":"riˌvæljuˈeɪʃən","revenue":"ˈrɛvəˌnu","reversal":"rɪˈvɜrsəl","reverse":"rɪˈvɜrs","reverses":"rɪˈvɜrsɪz","review":"ˌriˈvju","right":"raɪt","risk":"rɪsk","risks":"rɪsks","roles":"roʊlz","room":"rum","root":"rut","round":"raʊnd","rules":"rulz","run":"rʌn","running":"ˈrʌnɪŋ","runs":"rʌnz","sales":"seɪlz","same":"seɪm","sarah":"ˈsɛrə","saturday":"ˈsætərdi","saturdays":"ˈsætərdiz","save":"seɪv","saves":"seɪvz","say":"seɪ","saying":"ˈseɪɪŋ","says":"sɛz","schedule":"ˈskɛʤʊl","scope":"skoʊp","screen":"skrin","screenshot":"ˈskrinˌʃɑt","second":"ˈsɛkənd","security":"sɪˈkjʊrəti","see":"si","seems":"simz","segments":"ˈsɛɡmənts","send":"sɛnd","sends":"sɛndz","sense":"sɛns","sent":"sɛnt","serious":"ˈsɪriəs","seriously":"ˈsɪriəsli","server":"ˈsɜrvər","servers":"ˈsɜrvərz","services":"ˈsɜrvəsəz","session":"ˈsɛʃən","set":"sɛt","setup":"ˈsɛˌtʌp","share":"ʃɛr","shared":"ʃɛrd","short":"ʃɔrt","should":"ʃʊd","show":"ʃoʊ","shows":"ʃoʊz","side":"saɪd","sign":"saɪn","silent":"ˈsaɪlənt","singapore":"ˈsɪŋəˌpɔr","sister":"ˈsɪstər","six":"sɪks","size":"saɪz","slide":"slaɪd","slides":"slaɪdz","slightly":"ˈslaɪtli","slow":"sloʊ","small":"smɔl","smaller":"ˈsmɔlər","smith":"smɪθ","so":"soʊ","solution":"səˈluʃən","some":"sʌm","someone":"ˈsʌmˌwʌn","something":"ˈsʌmθɪŋ","sorry":"ˈsɑri","sounds":"saʊndz","speak":"spik","speaker":"ˈspikər","speaking":"ˈspikɪŋ","speed":"spid","spell":"spɛl","spends":"spɛndz","spreadsheet":"ˈsprɛdˌʃit","stage":"steɪʤ","stakeholder":"ˈsteɪkˌhoʊldər","start":"stɑrt","started":"ˈstɑrtɪd","starting":"ˈstɑrtɪŋ","starts":"stɑrts","statement":"ˈsteɪtmənt","status":"ˈstætəs","stay":"steɪ","steering":"ˈstɪrɪŋ","step":"stɛp","steps":"stɛps","still":"stɪl","stop":"stɑp","stopped":"stɑpt","streets":"strits","stressed":"strɛst","submit":"səbˈmɪt","success":"səkˈsɛs","suggest":"səˈʤɛst","sum":"sʌm","summarize":"ˈsʌməˌraɪz","summarizing":"ˈsʌmərˌaɪzɪŋ","summary":"ˈsʌməri","summing":"ˈsʌmɪŋ","sunday":"ˈsʌnˌdeɪ","sunrise":"ˈsʌnˌraɪz","supervisor":"ˈsupərˌvaɪzər","supplier":"səˈplaɪər","suppliers":"səˈplaɪərz","support":"səˈpɔrt","supporting":"səˈpɔrtɪŋ","sure":"ʃʊr","system":"ˈsɪstəm","table":"ˈteɪbəl","take":"teɪk","takeaway":"ˈteɪkəˌweɪ","taker":"ˈteɪkər","takes":"teɪks","taking":"ˈteɪkɪŋ","talk":"tɔk","target":"ˈtɑrɡət","task":"tæsk","tasks":"tæsks","tax":"tæks","taxes":"ˈtæksəz","team":"tim","teams":"timz","technical":"ˈtɛknɪkəl","telephone":"ˈtɛləˌfoʊn","telephoning":"ˈtɛləˌfoʊnɪŋ","tell":"tɛl","telling":"ˈtɛlɪŋ","ten":"tɛn","terms":"tɜrmz","test":"tɛst","testers":"ˈtɛstərz","testing":"ˈtɛstɪŋ","than":"ðæn","thank":"θæŋk","thanks":"θæŋks","that":"ðæt","that's":"ðæts","the":"ðə","their":"ðɛr","them":"ðɛm","then":"ðɛn","there":"ðɛr","there's":"ðɛrz","these":"ðiz","they":"ðeɪ","thing":"θɪŋ","things":"θɪŋz","think":"θɪŋk","third":"θɜrd","thirty":"ˈθɜrti","this":"ðɪs","thousand":"ˈθaʊzənd","three":"θri","through":"θru","thursday":"ˈθɜrzˌdeɪ","ticket":"ˈtɪkət","tight":"taɪt","time":"taɪm","timekeeper":"ˈtaɪmˌkipər","to":"tu","today":"təˈdeɪ","today's":"təˈdeɪz","together":"təˈɡɛðər","tolerance":"ˈtɑlərəns","tom":"tɑm","tomorrow":"təˈmɑˌroʊ","tonight":"təˈnaɪt","too":"tu","took":"tʊk","top":"tɑp","total":"ˈtoʊtəl","track":"træk","tracker":"ˈtrækər","trading":"ˈtreɪdɪŋ","traffic":"ˈtræfɪk","train":"treɪn","training":"ˈtreɪnɪŋ","transfer":"trænˈsfɜr","transferring":"trænˈsfɜrɪŋ","transfers":"trænˈsfɜrz","travel":"ˈtrævəl","trend":"trɛnd","trends":"trɛndz","trial":"ˈtraɪəl","true":"tru","try":"traɪ","tuesday":"ˈtuzdi","tune":"tun","turn":"tɜrn","twelve":"twɛlv","twenty":"ˈtwɛnti","twice":"twaɪs","two":"tu","typo":"ˈtaɪpoʊ","under":"ˈʌndər","understand":"ˌʌndərˈstænd","understood":"ˌʌndərˈstʊd","unfortunately":"ənˈfɔrʧənətli","unit":"ˈjunət","units":"ˈjunəts","unmute":"ənˈmjut","unpaid":"ənˈpeɪd","until":"ənˈtɪl","up":"ʌp","update":"ˈʌpˌdeɪt","updated":"əpˈdeɪtɪd","updates":"əpˈdeɪts","upload":"ˈʌˌploʊd","urgent":"ˈɜrʤənt","us":"ʌs","use":"juz","used":"juzd","useful":"ˈjusfəl","user":"ˈjuzər","users":"ˈjuzərz","uses":"ˈjusəz","usual":"ˈjuʒəwəl","validate":"ˈvæləˌdeɪt","value":"ˈvælju","variance":"ˈvɛriəns","vendor":"ˈvɛndər","venue":"ˈvɛnju","version":"ˈvɜrʒən","very":"ˈvɛri","view":"vju","visit":"ˈvɪzɪt","visual":"ˈvɪʒəwəl","voice":"vɔɪs","wait":"weɪt","waiting":"ˈweɪtɪŋ","want":"wɑnt","wanted":"ˈwɑntɪd","warehouse":"ˈwɛrˌhaʊs","was":"wɑz","wasn't":"ˈwɑzənt","way":"weɪ","we":"wi","we'll":"wil","we're":"wɪr","we've":"wiv","wednesday":"ˈwɛnzdi","week":"wik","week's":"wiks","weekend":"ˈwiˌkɛnd","weekends":"ˈwiˌkɛndz","weekly":"ˈwikli","weeks":"wiks","welcome":"ˈwɛlkəm","well":"wɛl","went":"wɛnt","were":"wɜr","what":"wʌt","what's":"wʌts","when":"wɛn","where":"wɛr","which":"wɪʧ","while":"waɪl","who":"hu","who's":"huz","whole":"hoʊl","why":"waɪ","will":"wɪl","win":"wɪn","with":"wɪð","within":"wɪˈðɪn","without":"wɪˈθaʊt","won't":"woʊnt","wonderful":"ˈwʌndərfəl","work":"wɜrk","workaround":"ˈwɜrkəˌraʊnd","worked":"wɜrkt","workflow":"ˈwɜrkˌfloʊ","working":"ˈwɜrkɪŋ","workplace":"ˈwɜrkˌpleɪs","works":"wɜrks","workshop":"ˈwɜrkˌʃɑp","workstation":"ˈwɜrkˌsteɪʃən","worry":"ˈwɜri","would":"wʊd","wrap":"ræp","write":"raɪt","writes":"raɪts","writing":"ˈraɪtɪŋ","wrong":"rɔŋ","year":"jɪr","years":"jɪrz","yes":"jɛs","yesterday":"ˈjɛstərˌdeɪ","yet":"jɛt","you":"ju","you're":"jʊr","your":"jɔr","yours":"jʊrz","zero":"ˈzɪroʊ"};
+const IPA = {"a":"ə","about":"əˈbaʊt","above":"əˈbʌv","accept":"ækˈsɛpt","accepting":"ækˈsɛptɪŋ","access":"ˈækˌsɛs","account":"əˈkaʊnt","accountant":"əˈkaʊntənt","accounting":"əˈkaʊntɪŋ","accounts":"əˈkaʊnts","accrual":"əˈkruəl","accruals":"əˈkruəlz","accrue":"əˈkru","accruing":"əˈkruɪŋ","act":"ækt","action":"ˈækʃən","actions":"ˈækʃənz","actual":"ˈækʧuəl","add":"æd","additional":"əˈdɪʃənəl","administrator":"ədˈmɪnəˌstreɪtər","advantage":"ædˈvæntɪʤ","advice":"ædˈvaɪs","affect":"əˈfɛkt","affects":"əˈfɛkts","afraid":"əˈfreɪd","after":"ˈæftər","afternoon":"ˌæftərˈnun","afterwards":"ˈæftərwərdz","again":"əˈɡɛn","against":"əˈɡɛnst","agenda":"əˈʤɛndə","ago":"əˈɡoʊ","agree":"əˈɡri","agreed":"əˈɡrid","ahead":"əˈhɛd","all":"ɔl","allocating":"ˈæləˌkeɪtɪŋ","allowed":"əˈlaʊd","almost":"ˈɔlˌmoʊst","already":"ɔlˈrɛdi","also":"ˈɔlsoʊ","always":"ˈɔlˌweɪz","am":"æm","ambitious":"æmˈbɪʃəs","amount":"əˈmaʊnt","amounts":"əˈmaʊnts","an":"æn","analyst":"ˈænəlɪst","and":"ənd","anna":"ˈænə","annual":"ˈænjuəl","another":"əˈnʌðər","answer":"ˈænsər","answers":"ˈænsərz","any":"ˈɛni","anyone":"ˈɛniˌwʌn","anything":"ˈɛniˌθɪŋ","apologizing":"əˈpɑləˌʤaɪzɪŋ","apply":"əˈplaɪ","appointment":"əˈpɔɪntmənt","appreciate":"əˈpriʃiˌeɪt","appreciation":"əˌpriʃiˈeɪʃən","approval":"əˈpruvəl","approve":"əˈpruv","approved":"əˈpruvd","approves":"əˈpruvz","archive":"ˈɑrˌkaɪv","are":"ɑr","arguments":"ˈɑrɡjəmənts","around":"ərˈaʊnd","arrive":"ərˈaɪv","arrived":"ərˈaɪvd","as":"æz","ask":"æsk","asking":"ˈæskɪŋ","assets":"ˈæˌsɛts","assign":"əˈsaɪn","assigned":"əˈsaɪnd","at":"æt","attach":"əˈtæʧ","attend":"əˈtɛnd","attendee":"əˌtɛnˈdi","attendees":"əˌtɛnˈdiz","attention":"əˈtɛnʃən","audience":"ˈɑdiəns","audit":"ˈɔdɪt","auditor":"ˈɔdɪtər","auditors":"ˈɑdətərz","august":"ˈɑɡəst","automate":"ˈɔtəˌmeɪt","automatically":"ˌɔtəˈmætɪkli","automating":"ˈɔtəˌmeɪtɪŋ","automation":"ɔtəˈmeɪʃən","availability":"əˌveɪləˈbɪləti","available":"əˈveɪləbəl","away":"əˈweɪ","back":"bæk","backup":"ˈbæˌkʌp","bad":"bæd","badge":"bæʤ","balance":"ˈbæləns","balances":"ˈbælənsəz","bank":"bæŋk","banking":"ˈbæŋkɪŋ","bar":"bɑr","bars":"bɑrz","based":"beɪst","basic":"ˈbeɪsɪk","batch":"bæʧ","be":"bi","because":"bɪˈkɔz","becomes":"bɪˈkʌmz","been":"bɪn","before":"bɪˈfɔr","begin":"bɪˈɡɪn","behind":"bɪˈhaɪnd","being":"ˈbiɪŋ","benefit":"ˈbɛnəfɪt","best":"bɛst","better":"ˈbɛtər","between":"bɪˈtwin","big":"bɪɡ","biggest":"ˈbɪɡəst","bin":"bɪn","bit":"bɪt","blaming":"ˈbleɪmɪŋ","board":"bɔrd","book":"bʊk","books":"bʊks","both":"boʊθ","bottleneck":"ˈbɑtəlˌnɛk","box":"bɑks","boxes":"ˈbɑksəz","brainstorm":"ˈbreɪnˌstɔrm","brainstorming":"ˈbreɪnˌstɔrmɪŋ","break":"breɪk","breaking":"ˈbreɪkɪŋ","bridge":"brɪʤ","brings":"brɪŋz","budget":"ˈbʌʤɪt","build":"bɪld","business":"ˈbɪznəs","busy":"ˈbɪzi","but":"bʌt","buyer":"ˈbaɪər","buys":"baɪz","by":"baɪ","bye":"baɪ","calendar":"ˈkæləndər","call":"kɔl","calling":"ˈkɔlɪŋ","calm":"kɑm","can":"kæn","can't":"kænt","cannot":"ˈkænɑt","care":"kɛr","careful":"ˈkɛrfəl","case":"keɪs","cases":"ˈkeɪsəz","cash":"kæʃ","catch":"kæʧ","cause":"kɑz","certificate":"sərˈtɪfɪkət","change":"ʧeɪnʤ","changed":"ʧeɪnʤd","changes":"ˈʧeɪnʤəz","characters":"ˈkærəktərz","charge":"ʧɑrʤ","chart":"ʧɑrt","charter":"ˈʧɑrtər","chase":"ʧeɪs","chasing":"ˈʧeɪsɪŋ","cheap":"ʧip","check":"ʧɛk","checked":"ʧɛkt","checking":"ˈʧɛkɪŋ","checklist":"ˈʧɛˌklɪst","checks":"ʧɛks","chief":"ʧif","choice":"ʧɔɪs","clarify":"ˈklɛrəˌfaɪ","clarifying":"ˈklɛrəˌfaɪɪŋ","clear":"klɪr","click":"klɪk","close":"kloʊz","closed":"kloʊzd","closely":"ˈkloʊsli","closing":"ˈkloʊzɪŋ","code":"koʊd","codes":"koʊdz","colleague":"ˈkɑliɡ","colleagues":"ˈkɑliɡz","column":"ˈkɑləm","come":"kʌm","coming":"ˈkʌmɪŋ","committee":"kəˈmɪti","companies":"ˈkʌmpəˌniz","compares":"kəmˈpɛrz","complaint":"kəmˈpleɪnt","complaints":"kəmˈpleɪnts","complete":"kəmˈplit","compromise":"ˈkɑmprəˌmaɪz","concern":"kənˈsɜrn","concluding":"kənˈkludɪŋ","conclusion":"kənˈkluʒən","concurrent":"kənˈkɜrənt","conference":"ˈkɑnfərəns","configuration":"kənˌfɪɡjərˈeɪʃən","confirm":"kənˈfɜrm","confirmed":"kənˈfɜrmd","confirming":"kənˈfɜrmɪŋ","congratulations":"kənˌɡræʧəˈleɪʃənz","connecting":"kəˈnɛktɪŋ","connection":"kəˈnɛkʃən","cons":"kɑnz","constraint":"kənˈstreɪnt","consultant":"kənˈsʌltənt","consultants":"kənˈsʌltənts","contact":"ˈkɑnˌtækt","contacted":"ˈkɑnˌtæktɪd","contingency":"kənˈtɪnʤənsi","contract":"ˈkɑnˌtrækt","control":"kənˈtroʊl","copy":"ˈkɑpi","correct":"kərˈɛkt","corrected":"kərˈɛktəd","correctly":"kərˈɛktli","cost":"kɑst","costs":"kɑsts","could":"kʊd","couldn't":"ˈkʊdənt","course":"kɔrs","cover":"ˈkʌvər","covers":"ˈkʌvərz","create":"kriˈeɪt","creates":"kriˈeɪts","creating":"kriˈeɪtɪŋ","credit":"ˈkrɛdət","critical":"ˈkrɪtɪkəl","criticism":"ˈkrɪtɪˌsɪzəm","currencies":"ˈkɜrənsiz","currency":"ˈkɜrənsi","current":"ˈkɜrənt","customer":"ˈkʌstəmər","cut":"kʌt","daily":"ˈdeɪli","damaged":"ˈdæməʤd","dashboards":"ˈdæʃˌbɔrdz","data":"ˈdeɪtə","date":"deɪt","david":"ˈdeɪvɪd","day":"deɪ","days":"deɪz","deadline":"ˈdɛdˌlaɪn","dealing":"ˈdilɪŋ","december":"dɪˈsɛmbər","decide":"dɪˈsaɪd","decided":"dɪˈsaɪdɪd","decision":"dɪˈsɪʒən","defect":"ˈdifɛkt","defects":"ˈdifɛkts","delay":"dɪˈleɪ","delete":"dɪˈlit","deleted":"dɪˈlitɪd","deleting":"dɪˈlitɪŋ","deliver":"dɪˈlɪvər","delivered":"dɪˈlɪvərd","deliveries":"dɪˈlɪvəriz","delivering":"dɪˈlɪvərɪŋ","delivery":"dɪˈlɪvəri","delta":"ˈdɛltə","department":"dɪˈpɑrtmənt","departments":"dɪˈpɑrtmənts","deployment":"dɪˈplɔɪmənt","deputy":"ˈdɛpjəti","describe":"dɪˈskraɪb","describing":"dɪˈskraɪbɪŋ","design":"dɪˈzaɪn","desk":"dɛsk","details":"dɪˈteɪlz","dial":"ˈdaɪəl","dialed":"ˈdaɪəld","did":"dɪd","didn't":"ˈdɪdənt","difference":"ˈdɪfərəns","different":"ˈdɪfərənt","differently":"ˈdɪfrəntli","difficult":"ˈdɪfəkəlt","directly":"dərˈɛktli","director":"dərˈɛktər","director's":"daɪˈrɛktərz","directory":"dərˈɛktəri","disagreement":"dɪsəˈɡrimənt","disappointing":"ˌdɪsəˈpɔɪntɪŋ","discrepancy":"dɪˈskrɛpənsi","discuss":"dɪˈskʌs","discussion":"dɪˈskʌʃən","divided":"dɪˈvaɪdɪd","do":"du","document":"ˈdɑkjəmɛnt","documents":"ˈdɑkjəmənts","does":"dʌz","doing":"ˈduɪŋ","don't":"doʊnt","done":"dʌn","dong":"dɔŋ","double":"ˈdʌbəl","down":"daʊn","downside":"ˈdaʊnˌsaɪd","draw":"drɔ","drive":"draɪv","driver":"ˈdraɪvər","due":"du","duplicate":"ˈdupləkət","during":"ˈdʊrɪŋ","each":"iʧ","earlier":"ˈɜrliər","early":"ˈɜrli","easy":"ˈizi","echo":"ˈɛkoʊ","effort":"ˈɛfərt","eight":"eɪt","eighteen":"eɪˈtin","eighty":"ˈeɪti","electricity":"ɪˌlɛkˈtrɪsəti","else":"ɛls","email":"iˈmeɪl","emma":"ˈɛmə","end":"ɛnd","ended":"ˈɛndəd","ending":"ˈɛndɪŋ","ends":"ɛndz","enter":"ˈɛntər","entered":"ˈɛntərd","enters":"ˈɛntərz","entries":"ˈɛntriz","entry":"ˈɛntri","environment":"ɪnˈvaɪrənmənt","error":"ˈɛrər","errors":"ˈɛrərz","escalate":"ˈɛskəˌleɪt","evening":"ˈivnɪŋ","every":"ˈɛvəri","everyone":"ˈɛvriˌwʌn","everyone's":"ˈɛvriˌwʌnz","everything":"ˈɛvriˌθɪŋ","exact":"ɪɡˈzækt","exactly":"ɪɡˈzæktli","example":"ɪɡˈzæmpəl","excellent":"ˈɛksələnt","except":"ɪkˈsɛpt","exception":"ɪkˈsɛpʃən","exceptions":"ɪkˈsɛpʃənz","exchange":"ɪksˈʧeɪnʤ","executive":"ɪɡˈzɛkjətɪv","expect":"ɪkˈspɛkt","expected":"ɪkˈspɛktəd","experience":"ɪkˈspɪriəns","explain":"ɪkˈspleɪn","explaining":"ɪkˈspleɪnɪŋ","expressing":"ɪkˈsprɛsɪŋ","extension":"ɪkˈstɛnʃən","extensions":"ɪkˈstɛnʃənz","external":"ɪkˈstɜrnəl","extra":"ˈɛkstrə","facilitator":"fəˈsɪləˌteɪtər","facts":"fækts","failed":"feɪld","fair":"fɛr","faster":"ˈfæstər","fault":"fɔlt","favor":"ˈfeɪvər","feasible":"ˈfizəbəl","fee":"fi","feedback":"ˈfidˌbæk","feel":"fil","few":"fju","fewer":"ˈfjuər","fifteen":"fɪfˈtin","fifth":"fɪfθ","fifty":"ˈfɪfti","file":"faɪl","files":"faɪlz","final":"ˈfaɪnəl","finally":"ˈfaɪnəli","finance":"fəˈnæns","find":"faɪnd","fine":"faɪn","finish":"ˈfɪnɪʃ","finished":"ˈfɪnɪʃt","firm":"fɜrm","first":"fɜrst","five":"faɪv","fix":"fɪks","fixed":"fɪkst","fixing":"ˈfɪksɪŋ","flooded":"ˈflʌdəd","floor":"flɔr","flow":"floʊ","focus":"ˈfoʊkəs","folder":"ˈfoʊldər","follow":"ˈfɑloʊ","for":"fɔr","forecast":"ˈfɔrˌkæst","format":"ˈfɔrˌmæt","forty":"ˈfɔrti","forward":"ˈfɔrwərd","found":"faʊnd","four":"fɔr","fourteen":"ˌfɔrˈtin","fourth":"fɔrθ","free":"fri","friday":"ˈfraɪdi","friendly":"ˈfrɛndli","from":"frʌm","front":"frʌnt","general":"ˈʤɛnərəl","get":"ɡɛt","gets":"ɡɛts","getting":"ˈɡɛtɪŋ","give":"ɡɪv","gives":"ɡɪvz","giving":"ˈɡɪvɪŋ","glad":"ɡlæd","go":"ɡoʊ","goal":"ɡoʊl","going":"ˈɡoʊɪŋ","good":"ɡʊd","goods":"ɡʊdz","got":"ɡɑt","great":"ɡreɪt","green":"ɡrin","grew":"ɡru","ground":"ɡraʊnd","guide":"ɡaɪd","half":"hæf","hand":"hænd","handle":"ˈhændəl","handled":"ˈhændəld","handles":"ˈhændəlz","handling":"ˈhændlɪŋ","handout":"ˈhænˌdaʊt","handover":"ˈhændoʊvər","happen":"ˈhæpən","happened":"ˈhæpənd","happening":"ˈhæpənɪŋ","happens":"ˈhæpənz","happy":"ˈhæpi","hard":"hɑrd","has":"hæz","have":"hæv","haven't":"ˈhævənt","having":"ˈhævɪŋ","he":"hi","he's":"hiz","head":"hɛd","hear":"hɪr","heavy":"ˈhɛvi","hello":"həˈloʊ","help":"hɛlp","helped":"hɛlpt","helps":"hɛlps","her":"hɜr","here":"hɪr","here's":"hɪrz","hi":"haɪ","hiccups":"ˈhɪkəps","high":"haɪ","higher":"ˈhaɪər","him":"hɪm","his":"hɪz","historical":"hɪˈstɔrɪkəl","history":"ˈhɪstəri","hoa":"hwɑ","hold":"hoʊld","hope":"hoʊp","hour":"ˈaʊər","hours":"ˈaʊərz","how":"haʊ","how's":"haʊz","hundred":"ˈhʌndrəd","hypercare":"ˈhaɪpərˌkɛr","i":"aɪ","i'd":"aɪd","i'll":"aɪl","i'm":"aɪm","i've":"aɪv","idea":"aɪˈdiə","ideas":"aɪˈdiəz","if":"ɪf","impact":"ˌɪmˈpækt","important":"ˌɪmˈpɔrtənt","improve":"ˌɪmˈpruv","improvement":"ˌɪmˈpruvmənt","in":"ɪn","include":"ˌɪnˈklud","includes":"ˌɪnˈkludz","including":"ˌɪnˈkludɪŋ","inconvenience":"ˌɪnkənˈvinjəns","increase":"ɪnˈkris","increased":"ɪnˈkrist","information":"ˌɪnfərˈmeɪʃən","instead":"ˌɪnˈstɛd","interesting":"ˈɪntrəstɪŋ","interface":"ˈɪntərˌfeɪs","internet":"ˈɪntərˌnɛt","interrupt":"ˌɪntərˈʌpt","into":"ˈɪntu","introduce":"ˌɪntrəˈdus","introducing":"ˌɪntrəˈdusɪŋ","invitation":"ˌɪnvɪˈteɪʃən","invite":"ˈɪnˌvaɪt","inviting":"ˌɪnˈvaɪtɪŋ","invoice":"ˈɪnvɔɪs","invoices":"ˈɪnvɔɪsɪz","is":"ɪz","issue":"ˈɪʃu","issues":"ˈɪʃuz","it":"ɪt","it's":"ɪts","item":"ˈaɪtəm","items":"ˈaɪtəmz","its":"ɪts","jam":"ʤæm","james":"ʤeɪmz","january":"ˈʤænjuˌɛri","job":"ʤɑb","join":"ʤɔɪn","joined":"ʤɔɪnd","joins":"ʤɔɪnz","journal":"ˈʤɜrnəl","journals":"ˈʤɜrnəlz","july":"ˌʤuˈlaɪ","june":"ʤun","just":"ʤʌst","keep":"kip","keeps":"kips","kevin":"ˈkɛvɪn","kevin's":"ˈkɛvɪnz","key":"ki","kick":"kɪk","know":"noʊ","lan":"læn","laptop":"ˈlæpˌtɑp","large":"lɑrʤ","last":"læst","lasts":"læsts","late":"leɪt","later":"ˈleɪtər","latest":"ˈleɪtəst","lead":"lid","leave":"liv","leaves":"livz","leaving":"ˈlivɪŋ","ledger":"ˈlɛʤər","left":"lɛft","less":"lɛs","let":"lɛt","let's":"lɛts","levels":"ˈlɛvəlz","license":"ˈlaɪsəns","licenses":"ˈlaɪsənsɪz","like":"laɪk","limit":"ˈlɪmət","limited":"ˈlɪmətəd","line":"laɪn","lines":"laɪnz","linh":"lɪn","list":"lɪst","listening":"ˈlɪsənɪŋ","little":"ˈlɪtəl","live":"laɪv","loaded":"ˈloʊdɪd","local":"ˈloʊkəl","lock":"lɑk","locked":"lɑkt","log":"lɔɡ","logistics":"ləˈʤɪstɪks","long":"lɔŋ","longer":"ˈlɔŋɡər","look":"lʊk","looking":"ˈlʊkɪŋ","looks":"lʊks","lose":"luz","lot":"lɑt","love":"lʌv","low":"loʊ","lunch":"lʌnʧ","made":"meɪd","mai":"maɪ","main":"meɪn","make":"meɪk","makes":"meɪks","making":"ˈmeɪkɪŋ","manage":"ˈmænəʤ","manager":"ˈmænəʤər","managers":"ˈmænəʤərz","managing":"ˈmænəʤɪŋ","manual":"ˈmænjuəl","manually":"ˈmænjuəli","manufacturing":"ˌmænjəˈfækʧərɪŋ","many":"ˈmɛni","mapped":"mæpt","march":"mɑrʧ","marketing":"ˈmɑrkətɪŋ","married":"ˈmɛrid","match":"mæʧ","matched":"mæʧt","matches":"ˈmæʧəz","matching":"ˈmæʧɪŋ","may":"meɪ","me":"mi","mean":"min","means":"minz","meet":"mit","meeting":"ˈmitɪŋ","meets":"mits","memory":"ˈmɛməri","mention":"ˈmɛnʃən","mentioned":"ˈmɛnʃənd","menu":"ˈmɛnju","message":"ˈmɛsəʤ","migration":"maɪˈɡreɪʃən","milestone":"ˈmaɪlˌstoʊn","million":"ˈmɪljən","mind":"maɪnd","minh":"mɪn","minor":"ˈmaɪnər","minute":"ˈmɪnət","minutes":"ˈmɪnəts","miss":"mɪs","missing":"ˈmɪsɪŋ","mistake":"mɪˈsteɪk","mistakes":"mɪˈsteɪks","mobile":"ˈmoʊbəl","module":"ˈmɑʤul","modules":"ˈmɑʤulz","moment":"ˈmoʊmənt","monday":"ˈmʌndi","month":"mʌnθ","month's":"mʌnθs","monthly":"ˈmʌnθli","months":"mʌnθs","more":"mɔr","morning":"ˈmɔrnɪŋ","most":"moʊst","move":"muv","moved":"muvd","moving":"ˈmuvɪŋ","ms":"mɪz","much":"mʌʧ","must":"mʌst","mute":"mjut","my":"maɪ","myself":"ˌmaɪˈsɛlf","nam":"næm","name":"neɪm","need":"nid","needed":"ˈnidəd","needs":"nidz","never":"ˈnɛvər","new":"nu","news":"nuz","next":"nɛkst","nice":"naɪs","night":"naɪt","night's":"naɪts","nine":"naɪn","ninety":"ˈnaɪnti","no":"noʊ","noon":"nun","not":"nɑt","note":"noʊt","notes":"noʊts","nothing":"ˈnʌθɪŋ","notice":"ˈnoʊtəs","notification":"ˌnoʊtəfəˈkeɪʃən","november":"noʊˈvɛmbər","now":"naʊ","number":"ˈnʌmbər","numbers":"ˈnʌmbərz","objective":"əbˈʤɛktɪv","october":"ɑkˈtoʊbər","of":"ʌv","off":"ɔf","offering":"ˈɔfərɪŋ","office":"ˈɔfɪs","often":"ˈɔfən","oh":"oʊ","old":"oʊld","older":"ˈoʊldər","on":"ɑn","onboarding":"ˈɑnˌbɔrdɪŋ","one":"wʌn","online":"ˈɔnˌlaɪn","only":"ˈoʊnli","open":"ˈoʊpən","opened":"ˈoʊpənd","opening":"ˈoʊpənɪŋ","operator":"ˈɑpərˌeɪtər","option":"ˈɑpʃən","options":"ˈɑpʃənz","or":"ɔr","oracle":"ˈɔrəkəl","order":"ˈɔrdər","ordered":"ˈɔrdərd","orders":"ˈɔrdərz","other":"ˈʌðər","our":"ˈaʊər","out":"aʊt","output":"ˈaʊtˌpʊt","over":"ˈoʊvər","overall":"ˈoʊvərˌɔl","overdue":"ˌoʊvərˈdu","overtime":"ˈoʊvərˌtaɪm","overview":"ˈoʊvərˌvju","own":"oʊn","owner":"ˈoʊnər","page":"peɪʤ","paid":"peɪd","panic":"ˈpænɪk","paper":"ˈpeɪpər","paperwork":"ˈpeɪpərˌwɜrk","parking":"ˈpɑrkɪŋ","part":"pɑrt","parts":"pɑrts","pass":"pæs","passed":"pæst","password":"ˈpæˌswɜrd","patch":"pæʧ","path":"pæθ","pay":"peɪ","payable":"ˈpeɪəbəl","payables":"ˈpeɪəbəlz","payment":"ˈpeɪmənt","payments":"ˈpeɪmənts","people":"ˈpipəl","per":"pɜr","percent":"pərˈsɛnt","perfect":"ˈpɜrfɪkt","perfectly":"ˈpɜrfəktli","performance":"pərˈfɔrməns","period":"ˈpɪriəd","periods":"ˈpɪriədz","person":"ˈpɜrsən","peter":"ˈpitər","phase":"feɪz","phone":"foʊn","phones":"foʊnz","pick":"pɪk","plan":"plæn","planned":"plænd","plants":"plænts","please":"pliz","point":"pɔɪnt","points":"pɔɪnts","policy":"ˈpɑləsi","positive":"ˈpɑzətɪv","possible":"ˈpɑsəbəl","post":"poʊst","posted":"ˈpoʊstɪd","postpone":"poʊstˈpoʊn","practice":"ˈpræktəs","praising":"ˈpreɪzɪŋ","prepare":"priˈpɛr","prepared":"priˈpɛrd","prepayment":"priˈpeɪmənt","present":"prɪˈzɛnt","presentation":"ˌprɛzənˈteɪʃən","presenting":"prɪˈzɛntɪŋ","pressure":"ˈprɛʃər","price":"praɪs","print":"prɪnt","printing":"ˈprɪntɪŋ","priority":"praɪˈɔrəti","problem":"ˈprɑbləm","problems":"ˈprɑbləmz","process":"ˈprɑˌsɛs","production":"prəˈdʌkʃən","progress":"ˈprɑˌɡrɛs","project":"ˈprɑʤɛkt","pros":"proʊz","purchase":"ˈpɜrʧəs","purchases":"ˈpɜrʧəsəz","purchasing":"ˈpɜrʧəsɪŋ","purpose":"ˈpɜrpəs","put":"pʊt","quality":"ˈkwɑləti","quang":"kwɔŋ","quarter":"ˈkwɔrtər","question":"ˈkwɛsʧən","questions":"ˈkwɛsʧənz","quick":"kwɪk","quickly":"ˈkwɪkli","rain":"reɪn","raise":"reɪz","raised":"reɪzd","range":"reɪnʤ","rate":"reɪt","rates":"reɪts","reach":"riʧ","reached":"riʧt","read":"rid","readiness":"ˈrɛdinəs","reads":"ridz","ready":"ˈrɛdi","real":"ril","really":"ˈrɪli","reason":"ˈrizən","recap":"ˈriˌkæp","receipt":"rɪˈsit","receivable":"rɪˈsivəbəl","receivables":"rɪˈsivəbəlz","receive":"rəˈsiv","received":"rəˈsivd","receptionist":"rɪˈsɛpʃənɪst","recommend":"ˌrɛkəˈmɛnd","reconcile":"ˈrɛkənˌsaɪl","reconciled":"ˈrɛkənˌsaɪld","reconciliation":"ˌrɛkənˌsɪliˈeɪʃən","record":"rəˈkɔrd","records":"ˈrɛkərdz","recover":"rɪˈkʌvər","recovery":"rɪˈkʌvri","recurring":"rɪˈkɜrɪŋ","recycle":"riˈsaɪkəl","red":"rɛd","reduce":"rəˈdus","refund":"ˈriˌfʌnd","regional":"ˈriʤənəl","register":"ˈrɛʤɪstər","reject":"rɪˈʤɛkt","rejected":"rɪˈʤɛktɪd","rejects":"rɪˈʤɛkts","released":"riˈlist","remember":"rɪˈmɛmbər","remind":"riˈmaɪnd","reminder":"riˈmaɪndər","reminders":"riˈmaɪndərz","remittance":"riˈmɪtəns","rephrase":"riˈfreɪz","reply":"rɪˈplaɪ","report":"riˈpɔrt","reporting":"riˈpɔrtɪŋ","reports":"rɪˈpɔrts","request":"rɪˈkwɛst","requests":"rɪˈkwɛsts","requirement":"rɪˈkwaɪrmənt","requirements":"rɪˈkwaɪrmənts","reschedule":"riˈskɛʤʊl","rescheduling":"riˈskɛʤulɪŋ","reset":"riˈsɛt","resource":"ˈrisɔrs","resources":"ˈrisɔrsɪz","respect":"rɪˈspɛkt","responding":"rɪˈspɑndɪŋ","responsibilities":"riˌspɑnsəˈbɪlətiz","responsibility":"riˌspɑnsəˈbɪləti","responsible":"riˈspɑnsəbəl","rest":"rɛst","restore":"rɪˈstɔr","result":"rɪˈzʌlt","results":"rɪˈzʌlts","revaluation":"riˌvæljuˈeɪʃən","revenue":"ˈrɛvəˌnu","reversal":"rɪˈvɜrsəl","reverse":"rɪˈvɜrs","reverses":"rɪˈvɜrsɪz","review":"ˌriˈvju","right":"raɪt","risk":"rɪsk","risks":"rɪsks","roles":"roʊlz","room":"rum","root":"rut","round":"raʊnd","rules":"rulz","run":"rʌn","running":"ˈrʌnɪŋ","runs":"rʌnz","said":"sɛd","sales":"seɪlz","same":"seɪm","sarah":"ˈsɛrə","saturday":"ˈsætərdi","saturdays":"ˈsætərdiz","save":"seɪv","saves":"seɪvz","say":"seɪ","saying":"ˈseɪɪŋ","says":"sɛz","schedule":"ˈskɛʤʊl","scope":"skoʊp","screen":"skrin","screenshot":"ˈskrinˌʃɑt","scripts":"skrɪpts","second":"ˈsɛkənd","security":"sɪˈkjʊrəti","see":"si","seems":"simz","segments":"ˈsɛɡmənts","send":"sɛnd","sending":"ˈsɛndɪŋ","sends":"sɛndz","sense":"sɛns","sent":"sɛnt","serious":"ˈsɪriəs","seriously":"ˈsɪriəsli","server":"ˈsɜrvər","servers":"ˈsɜrvərz","services":"ˈsɜrvəsəz","session":"ˈsɛʃən","sessions":"ˈsɛʃənz","set":"sɛt","setup":"ˈsɛˌtʌp","seven":"ˈsɛvən","shall":"ʃæl","share":"ʃɛr","shared":"ʃɛrd","sharply":"ˈʃɑrpli","she":"ʃi","short":"ʃɔrt","should":"ʃʊd","show":"ʃoʊ","shows":"ʃoʊz","side":"saɪd","sign":"saɪn","silent":"ˈsaɪlənt","singapore":"ˈsɪŋəˌpɔr","sister":"ˈsɪstər","site":"saɪt","sits":"sɪts","six":"sɪks","size":"saɪz","slide":"slaɪd","slides":"slaɪdz","slightly":"ˈslaɪtli","slow":"sloʊ","small":"smɔl","smaller":"ˈsmɔlər","smith":"smɪθ","so":"soʊ","solution":"səˈluʃən","some":"sʌm","someone":"ˈsʌmˌwʌn","something":"ˈsʌmθɪŋ","soon":"sun","sorry":"ˈsɑri","sounds":"saʊndz","speak":"spik","speaker":"ˈspikər","speaking":"ˈspikɪŋ","speed":"spid","spell":"spɛl","spends":"spɛndz","spreadsheet":"ˈsprɛdˌʃit","stage":"steɪʤ","stakeholder":"ˈsteɪkˌhoʊldər","start":"stɑrt","started":"ˈstɑrtɪd","starting":"ˈstɑrtɪŋ","starts":"stɑrts","statement":"ˈsteɪtmənt","status":"ˈstætəs","stay":"steɪ","steel":"stil","steering":"ˈstɪrɪŋ","step":"stɛp","steps":"stɛps","still":"stɪl","stop":"stɑp","stopped":"stɑpt","streets":"strits","stressed":"strɛst","submit":"səbˈmɪt","success":"səkˈsɛs","suggest":"səˈʤɛst","sum":"sʌm","summarize":"ˈsʌməˌraɪz","summarizing":"ˈsʌmərˌaɪzɪŋ","summary":"ˈsʌməri","summing":"ˈsʌmɪŋ","sunday":"ˈsʌnˌdeɪ","sunrise":"ˈsʌnˌraɪz","supervisor":"ˈsupərˌvaɪzər","supplier":"səˈplaɪər","suppliers":"səˈplaɪərz","support":"səˈpɔrt","supporting":"səˈpɔrtɪŋ","sure":"ʃʊr","system":"ˈsɪstəm","table":"ˈteɪbəl","take":"teɪk","takeaway":"ˈteɪkəˌweɪ","taker":"ˈteɪkər","takes":"teɪks","taking":"ˈteɪkɪŋ","talk":"tɔk","target":"ˈtɑrɡət","task":"tæsk","tasks":"tæsks","tax":"tæks","taxes":"ˈtæksəz","team":"tim","teams":"timz","technical":"ˈtɛknɪkəl","telephone":"ˈtɛləˌfoʊn","telephoning":"ˈtɛləˌfoʊnɪŋ","tell":"tɛl","telling":"ˈtɛlɪŋ","ten":"tɛn","terms":"tɜrmz","terrible":"ˈtɛrəbəl","test":"tɛst","testers":"ˈtɛstərz","testing":"ˈtɛstɪŋ","than":"ðæn","thank":"θæŋk","thanks":"θæŋks","that":"ðæt","that's":"ðæts","the":"ðə","their":"ðɛr","them":"ðɛm","then":"ðɛn","there":"ðɛr","there's":"ðɛrz","these":"ðiz","they":"ðeɪ","thing":"θɪŋ","things":"θɪŋz","think":"θɪŋk","third":"θɜrd","thirty":"ˈθɜrti","this":"ðɪs","those":"ðoʊz","thousand":"ˈθaʊzənd","three":"θri","through":"θru","thursday":"ˈθɜrzˌdeɪ","ticket":"ˈtɪkət","tight":"taɪt","time":"taɪm","timekeeper":"ˈtaɪmˌkipər","to":"tu","today":"təˈdeɪ","today's":"təˈdeɪz","together":"təˈɡɛðər","tolerance":"ˈtɑlərəns","tom":"tɑm","tomorrow":"təˈmɑˌroʊ","tonight":"təˈnaɪt","too":"tu","took":"tʊk","top":"tɑp","total":"ˈtoʊtəl","totals":"ˈtoʊtəlz","track":"træk","tracker":"ˈtrækər","trading":"ˈtreɪdɪŋ","traffic":"ˈtræfɪk","train":"treɪn","training":"ˈtreɪnɪŋ","transfer":"trænˈsfɜr","transferring":"trænˈsfɜrɪŋ","transfers":"trænˈsfɜrz","travel":"ˈtrævəl","trend":"trɛnd","trends":"trɛndz","trial":"ˈtraɪəl","true":"tru","try":"traɪ","tuesday":"ˈtuzdi","tune":"tun","turn":"tɜrn","twelve":"twɛlv","twentieth":"ˈtwɛntiəθ","twenty":"ˈtwɛnti","twice":"twaɪs","two":"tu","typo":"ˈtaɪpoʊ","under":"ˈʌndər","understand":"ˌʌndərˈstænd","understood":"ˌʌndərˈstʊd","unfortunately":"ənˈfɔrʧənətli","unit":"ˈjunət","units":"ˈjunəts","unmute":"ənˈmjut","unpaid":"ənˈpeɪd","until":"ənˈtɪl","up":"ʌp","update":"ˈʌpˌdeɪt","updated":"əpˈdeɪtɪd","updates":"əpˈdeɪts","upload":"ˈʌˌploʊd","urgent":"ˈɜrʤənt","us":"ʌs","use":"juz","used":"juzd","useful":"ˈjusfəl","user":"ˈjuzər","users":"ˈjuzərz","uses":"ˈjusəz","usual":"ˈjuʒəwəl","valid":"ˈvælɪd","validate":"ˈvæləˌdeɪt","value":"ˈvælju","variance":"ˈvɛriəns","vendor":"ˈvɛndər","venue":"ˈvɛnju","version":"ˈvɜrʒən","very":"ˈvɛri","view":"vju","visit":"ˈvɪzɪt","visual":"ˈvɪʒəwəl","voice":"vɔɪs","wait":"weɪt","waiting":"ˈweɪtɪŋ","want":"wɑnt","wanted":"ˈwɑntɪd","warehouse":"ˈwɛrˌhaʊs","was":"wɑz","wasn't":"ˈwɑzənt","way":"weɪ","we":"wi","we'll":"wil","we're":"wɪr","we've":"wiv","wednesday":"ˈwɛnzdi","week":"wik","week's":"wiks","weekend":"ˈwiˌkɛnd","weekends":"ˈwiˌkɛndz","weekly":"ˈwikli","weeks":"wiks","welcome":"ˈwɛlkəm","well":"wɛl","went":"wɛnt","were":"wɜr","what":"wʌt","what's":"wʌts","when":"wɛn","where":"wɛr","which":"wɪʧ","while":"waɪl","who":"hu","who's":"huz","whole":"hoʊl","why":"waɪ","will":"wɪl","win":"wɪn","with":"wɪð","within":"wɪˈðɪn","without":"wɪˈθaʊt","won't":"woʊnt","wonderful":"ˈwʌndərfəl","work":"wɜrk","workaround":"ˈwɜrkəˌraʊnd","worked":"wɜrkt","workflow":"ˈwɜrkˌfloʊ","working":"ˈwɜrkɪŋ","workplace":"ˈwɜrkˌpleɪs","works":"wɜrks","workshop":"ˈwɜrkˌʃɑp","workstation":"ˈwɜrkˌsteɪʃən","worry":"ˈwɜri","would":"wʊd","wrap":"ræp","write":"raɪt","writes":"raɪts","writing":"ˈraɪtɪŋ","wrong":"rɔŋ","year":"jɪr","years":"jɪrz","yes":"jɛs","yesterday":"ˈjɛstərˌdeɪ","yet":"jɛt","you":"ju","you'll":"jul","you're":"jʊr","your":"jɔr","yours":"jʊrz","zero":"ˈzɪroʊ"};
 const IPA_V = {"update":"əpˈdeɪt"};
 const IPA_ACR = {};
 
@@ -2247,7 +2509,8 @@ const I = {
   play:svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
   lock:svg('<rect x="5" y="10.5" width="14" height="10" rx="2.2"' + ST + '/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"' + ST + '/>'),
   plus:svg('<path d="M12 5v14M5 12h14"' + ST + ' stroke-width="2.4"/>'),
-  out:svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"' + ST + ' stroke-width="2.2"/>')
+  out:svg('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h10"' + ST + ' stroke-width="2.2"/>'),
+  chat:svg('<path d="M3.5 6.5A2.5 2.5 0 0 1 6 4h8a2.5 2.5 0 0 1 2.5 2.5v5A2.5 2.5 0 0 1 14 14H9l-3.5 3v-3H6a2.5 2.5 0 0 1-2.5-2.5z" fill="currentColor"/><path d="M18.5 8.5h.5A2 2 0 0 1 21 10.5v5a2 2 0 0 1-2 2h-.5v2.5l-3-2.5H12a2 2 0 0 1-1.7-1"' + ST + '/>')
 };
 
 /* ---------- Nội dung: bài học, mục luyện tập ---------- */
@@ -2259,15 +2522,23 @@ UNITS.forEach((u, ui) => {
   u.n = ui + 1; u.tint = ui % 6; UMAP[u.id] = u;
   u.L.forEach((l, li) => { l.u = u; l.n = li + 1; l.no = u.n + '.' + l.n; l.i = LESSONS.length; LESSONS.push(l); LMAP[l.id] = l; });
 });
-/* Mỗi mục luyện tập có một khoá cố định: p:<bài>:<số> cụm từ, v:<bài>:<số> từ vựng, l:<bài>:<số> câu thoại, t:<bài> bài nói, c:<mã> từ riêng */
+/* Hội thoại: của từng bài (mã trùng mã bài, u1-l01) và hội thoại chủ đề (u1-c1): mỗi Unit 3 hội thoại tổng hợp theo nghề ERP, PM, Kế toán */
+const DLGS = [], DMAP = {}, TOPICS = [];
+UNITS.forEach(u => {
+  u.C = (typeof TOPIC_DIALOGS !== 'undefined' && TOPIC_DIALOGS[u.id]) || [];
+  u.C.forEach((c, ci) => { Object.assign(c, {u, kind:'topic', n:ci + 1, no:'Unit ' + u.n + ' · ' + JOB[c.r].s, les:null}); c.ls = (c.ls || []).filter(id => LMAP[id]); TOPICS.push(c); });
+  u.L.forEach(l => { const g = {id:l.id, kind:'lesson', u, les:l, en:l.en, vi:l.vi, r:l.r, sc:l.sc, d:l.d, no:l.no, ls:[l.id]}; l.g = g; DLGS.push(g); DMAP[g.id] = g; });
+  u.C.forEach(c => { DLGS.push(c); DMAP[c.id] = c; });
+});
+/* Mỗi mục luyện tập có một khoá cố định: p:<bài>:<số> cụm từ, v:<bài>:<số> từ vựng, l:<hội thoại>:<số> câu thoại, t:<bài> bài nói, c:<mã> từ riêng */
 const ITEM = {};
 let VOCAB = [];
 LESSONS.forEach(l => {
   l.p.forEach((p, i) => { ITEM['p:' + l.id + ':' + i] = {k:'p:' + l.id + ':' + i, kind:'p', en:p[0], vi:p[1], l}; });
   l.w.forEach((w, i) => { ITEM['v:' + l.id + ':' + i] = {k:'v:' + l.id + ':' + i, kind:'v', en:w[0], vi:w[1], job:w[2], ex:w[3], exv:w[4], l}; });
-  l.d.l.forEach((x, i) => { ITEM['l:' + l.id + ':' + i] = {k:'l:' + l.id + ':' + i, kind:'l', en:x[1], vi:x[2], who:x[0], l}; });
   ITEM['t:' + l.id] = {k:'t:' + l.id, kind:'t', en:l.s.a, vi:l.s.v, l};
 });
+DLGS.forEach(g => g.d.l.forEach((x, i) => { ITEM['l:' + g.id + ':' + i] = {k:'l:' + g.id + ':' + i, kind:'l', en:x[1], vi:x[2], who:x[0], l:g.les, g}; }));
 function rebuild(){
   Object.keys(ITEM).forEach(k => { if(k.startsWith('c:')) delete ITEM[k]; });
   S.words.forEach(c => { ITEM['c:' + c.id] = {k:'c:' + c.id, kind:'v', en:c.en, vi:c.vi, job:c.job || 'all', ex:c.ex || '', exv:c.exv || '', ipa:c.ipa || '', l:null, custom:1, by:c.by}; });
@@ -2276,8 +2547,8 @@ function rebuild(){
 const kindName = k => ({p:'cụm từ', v:'từ vựng', l:'câu thoại', t:'bài nói'})[k] || '';
 
 /* ---------- Trạng thái của phiên ---------- */
-const S = {booting:true, notice:'', acc:null, first:false, view:'hom-nay', les:null, tab:'p', role:null, res:null, playing:null, plKey:null,
-  LQ:null, SP:null, lmode:'w', lsrc:'today', smode:'s', ssrc:'today', vq:'', vjob:'', vunit:'', vnew:0, ljob:'', show:{}, ipaq:'',
+const S = {booting:true, notice:'', acc:null, first:false, view:'hom-nay', les:null, dlg:null, tab:'p', role:null, res:null, playing:null, plKey:null,
+  LQ:null, SP:null, lmode:'w', lsrc:'today', smode:'s', ssrc:'today', vq:'', vjob:'', vunit:'', vnew:0, ljob:'', djob:'', show:{}, ipaq:'',
   fail:0, lockUntil:0, lastU:'', adm:null, admBusy:false, rep:null, repD:null, words:[], defPw:false, edit:null, lastAct:0};
 const newDat = () => ({v:1, ipa:1, vi:1, slow:0, les:{}, known:{}, lw:{}, sp:{}, dl:{}, rv:{}, log:{}, hist:[], plan:null, notify:0, notiDay:''});
 function fixDat(d){
@@ -2983,8 +3254,17 @@ function vHome(){
     '<section class="panel"><div class="ph"><h2>Tuần này</h2><a href="#ke-hoach" class="muted">Xem kế hoạch</a></div>' + weekStrip(ps) + '</section>' +
     '<div class="kpis k3">' + kpi(dc + '/' + LESSONS.length, 'bài đã học') + kpi(sk, 'ngày học liền') + kpi(mins(L.sec), 'phút hôm nay', D.plan ? 'mục tiêu ' + D.plan.min + ' phút' : '') + '</div>' +
     '<section class="panel"><h2>Nhắc học</h2>' + (D.plan ? '<p class="muted">Nhắc lúc <b>' + esc(D.plan.time) + '</b> vào ' + D.plan.days.map(x => WDS[x]).join(', ') + (D.plan.review >= 0 ? ', ôn tập ' + WDS[D.plan.review] : '') + '.</p><div class="row"><a class="btn sm" href="#ke-hoach">' + I.cal + 'Thêm vào Lịch điện thoại</a></div>' : '<p class="muted">Chưa có kế hoạch. Lập kế hoạch để thêm lịch nhắc vào điện thoại.</p>') + '</section>' +
+    homeTopics() +
     '<section class="panel"><div class="ph"><h2>Cần ôn</h2><span class="muted">' + rv + ' mục</span></div>' + (rv ? '<p class="muted">Những câu bạn nghe sai hoặc nói chưa đạt.</p><div class="row"><button type="button" class="btn sm" data-act="go-listen" data-m="w" data-t="review">' + I.ear + 'Luyện nghe</button><button type="button" class="btn sm" data-act="go-speak" data-m="s" data-t="review">' + I.mic + 'Luyện nói</button></div>' : '<p class="muted">Chưa có mục nào. Mục bạn nghe sai, nói chưa đạt sẽ hiện ở đây.</p>') + '</section>' +
     '</aside></div>';
+}
+
+function homeTopics(){
+  const u = (LESSONS.find(l => !lesDone(D, l.id)) || LESSONS[LESSONS.length - 1]).u;
+  if(!u.C.length) return '';
+  const n = u.L.filter(l => lesDone(D, l.id)).length;
+  return '<section class="panel"><div class="ph"><h2>' + I.chat + 'Hội thoại Unit ' + u.n + '</h2><a href="#hoi-thoai" class="muted">Tất cả</a></div><p class="muted">' +
+    (n >= 3 ? 'Bạn đã học ' + n + ' bài của Unit này. Đóng vai một hội thoại chủ đề để ôn lại.' : 'Ba hội thoại tổng hợp theo nghề. Học vài bài của Unit rồi đóng vai để ôn.') + '</p>' + topicLinks(u) + '</section>';
 }
 
 /* ---------- Trang: Bài học (5 Unit × 10 bài) ---------- */
@@ -2998,7 +3278,8 @@ function vLessons(){
       return '<section class="unit" style="--tint:var(--t' + u.tint + ')"><div class="uh"><span class="ue" aria-hidden="true">' + esc(u.e) + '</span><div><h2>Unit ' + u.n + ' · <span lang="en">' + esc(u.en) + '</span></h2><p class="muted">' + esc(u.vi) + ' · ' + n + '/10 bài</p></div>' + meter(n * 10, 'um') + '</div>' +
         '<ol class="ll">' + ls.map(l => { const st = STEPS.filter(s => stepDone(D, l.id, s[0])).length, dn = lesDone(D, l.id);
           return '<li><a class="lr' + (dn ? ' dn' : '') + '" href="#bai-' + l.id + '"><span class="ln">' + (dn ? I.check : l.no) + '</span><span class="lt"><b lang="en">' + esc(l.en) + '</b><small>' + esc(l.vi) + '</small></span>' + jobB(l.r) +
-            (todayIds.includes(l.id) ? '<span class="today">Hôm nay</span>' : '') + '<span class="lp" aria-label="' + st + ' trên 4 phần">' + STEPS.map(s => '<i class="' + (stepDone(D, l.id, s[0]) ? 'ok' : '') + '"></i>').join('') + '</span></a></li>'; }).join('') + '</ol></section>';
+            (todayIds.includes(l.id) ? '<span class="today">Hôm nay</span>' : '') + '<span class="lp" aria-label="' + st + ' trên 4 phần">' + STEPS.map(s => '<i class="' + (stepDone(D, l.id, s[0]) ? 'ok' : '') + '"></i>').join('') + '</span></a></li>'; }).join('') + '</ol>' +
+        (u.C.length ? '<div class="utd"><b>' + I.chat + 'Hội thoại chủ đề</b>' + topicLinks({C:u.C.filter(c => !f || c.r === f)}, 'in') + '</div>' : '') + '</section>';
     }).join('');
 }
 
@@ -3015,14 +3296,28 @@ function vocabCard(it, showLes){
     '<div class="row vca">' + micBtn(it.en, it.k) + '<button type="button" class="btn sm' + (known ? ' on2' : '') + '" data-act="known" data-k="' + esc(it.k) + '" aria-pressed="' + known + '">' + I.check + (known ? 'Đã thuộc' : 'Đánh dấu đã thuộc') + '</button>' +
     (showLes && it.l ? '<a class="muted sm2" href="#bai-' + it.l.id + '-w">Bài ' + it.l.no + '</a>' : '') + (it.custom ? '<span class="muted sm2">Từ riêng của nhóm</span>' : '') + '</div>' + resBox(it.k) + '</article>';
 }
-function bubble(l, x, i, R){
-  const who = x[0], p = l.d[who], key = 'l:' + l.id + ':' + i, cur = R && !R.done && R.i === i, mine = cur && R.me === who;
+function bubble(g, x, i, R){
+  const who = x[0], p = g.d[who], key = 'l:' + g.id + ':' + i, cur = R && !R.done && R.i === i, mine = cur && R.me === who;
   return '<div class="msg' + (who === 'B' ? ' r' : '') + (cur ? ' cur' : '') + '" data-pl="' + key + '" id="m' + i + '"><span class="av" style="--tint:var(--t' + (who === 'A' ? 1 : 3) + ')" aria-hidden="true">' + esc(initials(p[0])) + '</span><div class="bub">' +
     '<span class="nm">' + esc(p[0]) + ' · ' + esc(p[2]) + '</span>' +
     '<p class="men"><span lang="en">' + esc(x[1]) + '</span>' + spk(x[1], key, 'Nghe câu này', who === 'A' ? 1 : 0, 1) + '</p>' +
     (D.ipa ? '<p class="mipa">' + ipaA(x[1]) + '</p>' : '') + (D.vi ? '<p class="mvi">' + esc(x[2]) + '</p>' : '') +
     (mine ? '<div class="turn"><b>Đến lượt bạn</b>' + (canSay() ? '<button type="button" class="btn sm" data-act="say" data-t="' + esc(x[1]) + '" data-pl="' + key + '">' + I.spk + 'Nghe mẫu</button>' : '') + micBtn(x[1], key, 'Nói câu này') + '<button type="button" class="btn sm pri" data-act="role-next">Tiếp' + I.next + '</button></div>' + resBox(key) : (!R ? resBox(key) : '')) +
     '</div></div>';
+}
+/* Một hội thoại: nghe cả bài, đóng vai A hoặc B (dùng cho hội thoại của bài và hội thoại chủ đề) */
+function dlgBlock(g, R){
+  const st = D.dl[g.id];
+  return '<p class="muted dctx">' + esc(g.d.A[0]) + ' (' + esc(g.d.A[2]) + ') và ' + esc(g.d.B[0]) + ' (' + esc(g.d.B[2]) + ') · ' + g.d.l.length + ' câu' + (st && st.r ? ' · bạn đã đóng vai ' + st.r + ' lần' : '') + '</p>' +
+    '<div class="row acts">' + (canSay() ? '<button type="button" class="btn pri" data-act="dlg-play" data-g="' + g.id + '">' + I.play + (S.playing === 'dlg' ? 'Dừng' : g.kind === 'topic' ? 'Nghe cả hội thoại' : 'Nghe cả bài') + '</button>' : '') +
+    ['A', 'B'].map(w => '<button type="button" class="btn" data-act="role" data-g="' + g.id + '" data-k="' + w + '" aria-pressed="' + !!(R && R.me === w) + '">' + I.user + 'Tôi đóng vai ' + esc(g.d[w][0]) + '</button>').join('') + '</div>' +
+    (R ? '<p class="rolebar"><span>Bạn là <b>' + esc(g.d[R.me][0]) + '</b>. ' + (R.done ? 'Xong hội thoại. Làm tốt lắm!' : 'Nghe người kia nói. Đến lượt bạn thì nói câu đang tô sáng.') + '</span>' + (R.done ? '' : '<button type="button" class="btn sm" data-act="role-next">Câu tiếp</button>') + '<button type="button" class="btn ghost sm" data-act="role-stop">Thôi đóng vai</button></p>' : '') +
+    '<div class="chat">' + g.d.l.map((x, i) => bubble(g, x, i, R)).join('') + '</div>';
+}
+const roleOn = id => S.role && S.role.g === id ? S.role : null;
+const dlgDone = id => !!(D.dl[id] && D.dl[id].r);
+function topicLinks(u, cls){
+  return '<ul class="tdl' + (cls ? ' ' + cls : '') + '">' + u.C.map(c => '<li><a href="#hoi-thoai-' + c.id + '">' + jobB(c.r) + '<span lang="en">' + esc(c.en) + '</span>' + (dlgDone(c.id) ? '<span class="okt">' + I.check + '</span>' : '') + '</a></li>').join('') + '</ul>';
 }
 function nextTabBtn(l, k){
   const i = STEPS.findIndex(s => s[0] === k), nx = STEPS[i + 1], done = stepDone(D, l.id, k);
@@ -3031,7 +3326,7 @@ function nextTabBtn(l, k){
 }
 function vLesson(){
   const l = LMAP[S.les]; if(!l) return vLessons();
-  const k = S.tab, R = S.role && S.role.l === l.id ? S.role : null, pv = LESSONS[l.i - 1], nx = LESSONS[l.i + 1];
+  const k = S.tab, R = roleOn(l.id), pv = LESSONS[l.i - 1], nx = LESSONS[l.i + 1];
   let body = '';
   if(k === 'p'){
     body = '<div class="row acts">' + (canSay() ? '<button type="button" class="btn" data-act="playall" data-l="' + l.id + '">' + I.spk + (S.playing === 'all' ? 'Dừng' : 'Nghe tất cả') + '</button>' : '') +
@@ -3040,12 +3335,7 @@ function vLesson(){
   } else if(k === 'w'){
     body = '<div class="vgrid">' + l.w.map((w, i) => vocabCard(ITEM['v:' + l.id + ':' + i])).join('') + '</div>';
   } else if(k === 'd'){
-    const st = D.dl[l.id];
-    body = '<p class="muted dctx">' + esc(l.d.A[0]) + ' (' + esc(l.d.A[2]) + ') và ' + esc(l.d.B[0]) + ' (' + esc(l.d.B[2]) + ')' + (st && st.r ? ' · bạn đã đóng vai ' + st.r + ' lần' : '') + '</p>' +
-      '<div class="row acts">' + (canSay() ? '<button type="button" class="btn pri" data-act="dlg-play">' + I.play + (S.playing === 'dlg' ? 'Dừng' : 'Nghe cả bài') + '</button>' : '') +
-      ['A', 'B'].map(w => '<button type="button" class="btn" data-act="role" data-k="' + w + '" aria-pressed="' + !!(R && R.me === w) + '">' + I.user + 'Tôi đóng vai ' + esc(l.d[w][0]) + '</button>').join('') + '</div>' +
-      (R ? '<p class="rolebar"><span>Bạn là <b>' + esc(l.d[R.me][0]) + '</b>. ' + (R.done ? 'Xong hội thoại. Làm tốt lắm!' : 'Nghe người kia nói. Đến lượt bạn thì nói câu đang tô sáng.') + '</span>' + (R.done ? '' : '<button type="button" class="btn sm" data-act="role-next">Câu tiếp</button>') + '<button type="button" class="btn ghost sm" data-act="role-stop">Thôi đóng vai</button></p>' : '') +
-      '<div class="chat">' + l.d.l.map((x, i) => bubble(l, x, i, R)).join('') + '</div>';
+    body = dlgBlock(l.g, R) + (l.u.C.length ? '<section class="panel dmore"><h3>' + I.chat + 'Hội thoại chủ đề của Unit ' + l.u.n + '</h3><p class="muted">Ba hội thoại dài hơn, ghép mẫu câu của nhiều bài trong Unit, mỗi nghề một hội thoại. Học xong vài bài thì đóng vai để ôn lại.</p>' + topicLinks(l.u) + '</section>' : '');
   } else {
     const kt = 't:' + l.id, best = D.sp[kt], show = S.show[l.id] || (best && best.n);
     body = '<section class="panel task"><h3>Đề bài</h3><p class="q">' + esc(l.s.q) + '</p>' +
@@ -3065,20 +3355,57 @@ function vLesson(){
 }
 async function roleStep(){
   const R = S.role; if(!R) return;
-  const l = LMAP[R.l];
-  if(R.i >= l.d.l.length){
-    R.done = true; const st = D.dl[l.id] || (D.dl[l.id] = {}); st.r = (st.r || 0) + 1; st.t = Date.now(); act(2);
-    markStep(l.id, 'd', true); toast('Xong hội thoại!'); render(); return;
+  const g = DMAP[R.g]; if(!g){ S.role = null; return; }
+  if(R.i >= g.d.l.length){
+    R.done = true; const st = D.dl[g.id] || (D.dl[g.id] = {}); st.r = (st.r || 0) + 1; st.t = Date.now(); act(2);
+    if(g.kind === 'lesson') markStep(g.id, 'd', true); else save();
+    toast('Xong hội thoại!'); render(); return;
   }
   S.res = null; render();
   const el = document.getElementById('m' + R.i); if(el) el.scrollIntoView({block:'center', behavior:'smooth'});
-  const x = l.d.l[R.i];
+  const x = g.d.l[R.i];
   if(x[0] === R.me) return;
-  const r = await say(x[1], 'l:' + l.id + ':' + R.i, x[0] === 'A' ? 1 : 0);
+  const r = await say(x[1], 'l:' + g.id + ':' + R.i, x[0] === 'A' ? 1 : 0);
   if(r === null || S.role !== R) return;
   if(r === false) await sleep(2200);
   if(S.role !== R) return;
   R.i++; roleStep();
+}
+
+/* ---------- Trang: Hội thoại (hội thoại chủ đề theo nghề và hội thoại của từng bài, gom theo Unit) ---------- */
+function topicCard(c){
+  const st = D.dl[c.id];
+  return '<article class="panel tcard" style="--tint:var(--t' + c.u.tint + ')"><div class="lch">' + jobB(c.r) + (st && st.r ? '<span class="okt">' + I.check + 'Đã đóng vai ' + st.r + ' lần</span>' : '<span class="muted sm2">' + c.d.l.length + ' câu</span>') + '</div>' +
+    '<h3><a href="#hoi-thoai-' + c.id + '" lang="en">' + esc(c.en) + '</a></h3><p class="muted">' + esc(c.vi) + '</p>' +
+    '<p class="sm2">' + esc(c.d.A[0]) + ' · ' + esc(c.d.A[2]) + '<br>' + esc(c.d.B[0]) + ' · ' + esc(c.d.B[2]) + '</p>' +
+    '<p class="muted sm2">Ôn mẫu câu bài ' + c.ls.map(id => LMAP[id].no).join(', ') + '</p>' +
+    '<div class="row vca"><a class="btn pri sm" href="#hoi-thoai-' + c.id + '">' + I.chat + (st && st.r ? 'Đóng vai lại' : 'Vào hội thoại') + '</a></div></article>';
+}
+function vDialogs(){
+  const f = S.djob, nT = TOPICS.filter(c => dlgDone(c.id)).length, nL = LESSONS.filter(l => dlgDone(l.id)).length;
+  return head('Hội thoại', TOPICS.length + ' hội thoại chủ đề theo nghề (mỗi Unit 3 hội thoại: tư vấn ERP, quản lý dự án, kế toán) và ' + LESSONS.length + ' hội thoại của từng bài. Bạn đã đóng vai ' + nT + '/' + TOPICS.length + ' hội thoại chủ đề, ' + nL + '/' + LESSONS.length + ' hội thoại bài.', false) +
+    '<div class="pbar"><div class="seg" role="group" aria-label="Lọc theo nghề">' + segBtn('djob', '', f, 'Tất cả') + JOBS.map(j => segBtn('djob', j, f, JOB[j].vi)).join('') + '</div>' +
+    '<button type="button" class="btn" data-act="go-listen" data-m="s" data-t="ht">' + I.ear + 'Luyện nghe hội thoại chủ đề</button><button type="button" class="btn" data-act="go-speak" data-m="s" data-t="ht">' + I.mic + 'Luyện nói</button></div>' +
+    UNITS.map(u => {
+      const cs = u.C.filter(c => !f || c.r === f), ls = u.L.filter(l => !f || l.r === f);
+      if(!cs.length && !ls.length) return '';
+      return '<section class="unit" style="--tint:var(--t' + u.tint + ')"><div class="uh"><span class="ue" aria-hidden="true">' + esc(u.e) + '</span><div><h2>Unit ' + u.n + ' · <span lang="en">' + esc(u.en) + '</span></h2><p class="muted">' + esc(u.vi) + '</p></div>' +
+        meter(u.C.filter(c => dlgDone(c.id)).length * 100 / Math.max(1, u.C.length), 'um') + '</div>' +
+        (cs.length ? '<div class="tgrid">' + cs.map(topicCard).join('') + '</div>' : '') +
+        (ls.length ? '<details class="dlist"><summary>Hội thoại trong ' + ls.length + ' bài' + (f ? ' của nghề ' + JOB[f].vi : '') + '</summary><ol class="ll">' + ls.map(l => '<li><a class="lr' + (dlgDone(l.id) ? ' dn' : '') + '" href="#bai-' + l.id + '-d"><span class="ln">' + (dlgDone(l.id) ? I.check : l.no) + '</span><span class="lt"><b lang="en">' + esc(l.en) + '</b><small>' +
+          esc(l.d.A[0]) + ' (' + esc(l.d.A[2]) + ') và ' + esc(l.d.B[0]) + ' (' + esc(l.d.B[2]) + ')</small></span>' + jobB(l.r) + '</a></li>').join('') + '</ol></details>' : '') + '</section>';
+    }).join('');
+}
+function vDialog(){
+  const c = DMAP[S.dlg]; if(!c || c.kind !== 'topic') return vDialogs();
+  const R = roleOn(c.id), i = TOPICS.indexOf(c), pv = TOPICS[i - 1], nx = TOPICS[i + 1];
+  return '<a class="back" href="#hoi-thoai">' + I.prev + 'Tất cả hội thoại</a>' +
+    head('<span lang="en">' + esc(c.en) + '</span>', esc(c.vi) + ' · Unit ' + c.u.n + ' ' + esc(c.u.en) + ' ' + jobB(c.r), true) +
+    '<section class="panel intro"><p><b>Tình huống.</b> ' + esc(c.sc) + '</p><p><b>Ôn lại mẫu câu của bài.</b> ' + c.ls.map(id => lesLink(LMAP[id], 'Bài ' + LMAP[id].no + ' <span lang="en">' + esc(LMAP[id].en) + '</span>')).join(' · ') + '</p>' +
+    '<p class="tip"><b>Cách luyện.</b> Nghe cả hội thoại một lượt, bật nghĩa tiếng Việt nếu cần. Sau đó đóng vai một người: máy đọc phần người kia, đến lượt bạn thì nói câu đang tô sáng. Đổi vai rồi làm lại.</p></section>' +
+    dlgBlock(c, R) +
+    '<div class="tabend"><button type="button" class="btn" data-act="go-listen" data-m="s" data-t="g:' + c.id + '">' + I.ear + 'Luyện nghe hội thoại này</button><button type="button" class="btn" data-act="go-listen" data-m="c" data-t="g:' + c.id + '">' + I.ear + 'Chép chính tả</button><button type="button" class="btn" data-act="go-speak" data-m="s" data-t="g:' + c.id + '">' + I.mic + 'Luyện nói từng câu</button></div>' +
+    '<div class="fnav">' + (pv ? '<a class="btn ghost" href="#hoi-thoai-' + pv.id + '">' + I.prev + 'Hội thoại ' + pv.no + '</a>' : '<span></span>') + (nx ? '<a class="btn ghost" href="#hoi-thoai-' + nx.id + '">Hội thoại ' + nx.no + I.next + '</a>' : '') + '</div>';
 }
 
 /* ---------- Trang: Từ vựng theo nghề ---------- */
@@ -3144,8 +3471,19 @@ function srcLessons(src){
   if(src.startsWith('l:') && LMAP[src.slice(2)]) return [LMAP[src.slice(2)]];
   if(src.startsWith('j:')) return LESSONS.filter(l => l.r === src.slice(2));
   if(src.startsWith('w:')){ const ps = planState(D), e = ps && ps.sch.find(x => x.kind === 'review' && x.date === src.slice(2)); if(e) return e.ids.map(id => LMAP[id]); }
+  if(src.startsWith('g:') && DMAP[src.slice(2)]) return DMAP[src.slice(2)].ls.map(id => LMAP[id]);
   return LESSONS;
 }
+/* Hội thoại chủ đề đi cùng nguồn luyện tập (tất cả, theo Unit, theo nghề, một hội thoại, mọi hội thoại chủ đề) */
+function srcTopics(src){
+  src = src || '';
+  if(!src || src === 'ht') return TOPICS;
+  if(src.startsWith('u:') && UMAP[src.slice(2)]) return UMAP[src.slice(2)].C;
+  if(src.startsWith('j:')) return TOPICS.filter(c => c.r === src.slice(2));
+  if(src.startsWith('g:') && DMAP[src.slice(2)]) return [DMAP[src.slice(2)]];
+  return [];
+}
+const dlgItems = g => g.d.l.map((x, i) => ITEM['l:' + g.id + ':' + i]);
 function pool(mode, src){
   src = src || '';
   if(src === 'review'){
@@ -3160,7 +3498,8 @@ function pool(mode, src){
   }
   const ls = srcLessons(src);
   if(mode === 't') return ls.map(l => ITEM['t:' + l.id]);
-  const its = [].concat(...ls.map(l => l.p.map((x, i) => ITEM['p:' + l.id + ':' + i]).concat(l.d.l.map((x, i) => ITEM['l:' + l.id + ':' + i]))));
+  const dOnly = src === 'ht' || src.startsWith('g:');
+  const its = (dOnly ? [] : [].concat(...ls.map(l => l.p.map((x, i) => ITEM['p:' + l.id + ':' + i]).concat(dlgItems(l.g))))).concat(...srcTopics(src).map(dlgItems));
   return mode === 'c' ? its.filter(it => it.en.split(' ').length <= 14) : its;
 }
 function srcLabel(s){
@@ -3173,15 +3512,17 @@ function srcLabel(s){
   if(s.startsWith('l:') && LMAP[s.slice(2)]) return 'Bài ' + LMAP[s.slice(2)].no + ' · ' + LMAP[s.slice(2)].en;
   if(s.startsWith('j:') && JOB[s.slice(2)]) return 'Nghề: ' + JOB[s.slice(2)].vi;
   if(s.startsWith('w:')) return 'Tuần ôn tập ' + vnDate(s.slice(2));
+  if(s === 'ht') return 'Mọi hội thoại chủ đề';
+  if(s.startsWith('g:') && DMAP[s.slice(2)]) return 'Hội thoại ' + DMAP[s.slice(2)].no + ' · ' + DMAP[s.slice(2)].en;
   return 'Tất cả bài';
 }
 function srcSelect(id, val){
   const o = (v, l) => '<option value="' + esc(v) + '"' + (val === v ? ' selected' : '') + '>' + esc(l) + '</option>';
   const rv = reviewItems().length;
-  return '<label class="fld" for="' + id + '">Nội dung<select id="' + id + '">' + o('today', 'Bài hôm nay') + (rv ? o('review', 'Mục cần ôn (' + rv + ')') : '') + o('done', 'Các bài đã học') + o('', 'Tất cả bài') +
+  return '<label class="fld" for="' + id + '">Nội dung<select id="' + id + '">' + o('today', 'Bài hôm nay') + (rv ? o('review', 'Mục cần ôn (' + rv + ')') : '') + o('done', 'Các bài đã học') + o('', 'Tất cả bài') + o('ht', 'Mọi hội thoại chủ đề') +
     (val && val.startsWith('w:') ? o(val, srcLabel(val)) : '') +
     '<optgroup label="Theo nghề">' + JOBS.map(j => o('j:' + j, JOB[j].vi)).join('') + '</optgroup>' +
-    UNITS.map(u => '<optgroup label="Unit ' + u.n + ' · ' + esc(u.en) + '">' + o('u:' + u.id, 'Cả Unit ' + u.n) + u.L.map(l => o('l:' + l.id, 'Bài ' + l.no + ' · ' + l.en)).join('') + '</optgroup>').join('') +
+    UNITS.map(u => '<optgroup label="Unit ' + u.n + ' · ' + esc(u.en) + '">' + o('u:' + u.id, 'Cả Unit ' + u.n) + u.C.map(c => o('g:' + c.id, 'Hội thoại ' + JOB[c.r].s + ' · ' + c.en)).join('') + u.L.map(l => o('l:' + l.id, 'Bài ' + l.no + ' · ' + l.en)).join('') + '</optgroup>').join('') +
     (S.words.length ? o('c', 'Từ riêng của nhóm') : '') + '</select></label>';
 }
 
@@ -3232,7 +3573,7 @@ function lqSay(slow){ const Q = S.LQ; if(!Q || Q.i >= Q.items.length) return; sa
 /* ---------- Trang: Luyện nói ---------- */
 function mkSpeak(mode, src){
   let p = pool(mode, src); if(!p.length) p = pool(mode, '');
-  const one = src && (src.startsWith('l:') || src.startsWith('w:'));
+  const one = src && (src.startsWith('l:') || src.startsWith('w:') || src.startsWith('g:'));
   return {mode, src, items:one ? p.slice(0, 20) : shuffle(p).slice(0, mode === 't' ? 5 : 10), i:0, ok:0, okSet:{}};
 }
 function vSpeak(){
@@ -3247,7 +3588,7 @@ function vSpeak(){
   }
   const it = P.items[P.i], key = it.k, best = D.sp[key];
   return top + '<div class="qhead wide"><b>' + (P.i + 1) + '/' + n + '</b>' + meter(P.i * 100 / n) + '<b>Đạt ' + P.ok + '</b></div>' +
-    '<section class="panel spc"><div class="spt"><span class="chip">' + (it.l ? 'Bài ' + it.l.no + ' · ' : '') + kindName(it.kind) + '</span>' +
+    '<section class="panel spc"><div class="spt"><span class="chip">' + (it.l ? 'Bài ' + it.l.no + ' · ' + kindName(it.kind) : it.g ? 'Hội thoại ' + esc(it.g.no) + ' · ' + esc(it.g.d[it.who][0]) : kindName(it.kind)) + '</span>' +
     '<p class="en spen' + (it.en.length > 60 ? ' long' : '') + '" lang="en" data-pl="spm">' + esc(it.en) + '</p>' + (D.ipa ? '<p>' + ipaA(it.en, it.ipa) + '</p>' : '') + (D.vi ? '<p class="pvi">' + esc(it.vi) + '</p>' : '') +
     (best ? '<p class="muted best">Lần tốt nhất: ' + starRow(best.b) + '</p>' : '') +
     '<div class="row">' + (canSay() ? '<button type="button" class="btn" data-act="say" data-t="' + esc(it.en) + '" data-pl="spm">' + I.spk + 'Nghe mẫu</button><button type="button" class="btn ghost" data-act="say" data-t="' + esc(it.en) + '" data-pl="spm2" data-slow="1">Nghe chậm</button>' : '') + '</div>' +
@@ -3259,7 +3600,7 @@ function vSpeak(){
 function onSpoken(key, st){
   if(S.view === 'luyen-noi' && S.SP && st >= 2){ const it = S.SP.items[S.SP.i]; if(it && it.k === key && !S.SP.okSet[key]){ S.SP.okSet[key] = 1; S.SP.ok++; render(); } }
   if(S.view === 'bai' && (key.startsWith('t:') || key.startsWith('sh:')) && markStep(key.slice(key.indexOf(':') + 1), 's', false)) render();
-  if(S.view === 'bai' && S.role && st >= 2){ const R = S.role, i = R.i; if('l:' + R.l + ':' + i !== key) return; setTimeout(() => { if(S.role === R && R.i === i && !REC){ R.i++; roleStep(); } }, 1400); }
+  if((S.view === 'bai' || S.view === 'ht') && S.role && st >= 2){ const R = S.role, i = R.i; if('l:' + R.g + ':' + i !== key) return; setTimeout(() => { if(S.role === R && R.i === i && !REC){ R.i++; roleStep(); } }, 1400); }
 }
 
 /* ---------- Trang: Kế hoạch học và nhắc học ---------- */
@@ -3329,11 +3670,12 @@ function vReport(){
     const lv = !a ? '' : m < 10 ? 'h1' : m < 20 ? 'h2' : m < 40 ? 'h3' : 'h4';
     cells += '<i class="' + lv + (day > today() ? ' fut' : '') + (day === today() ? ' now' : '') + '" title="' + vnDate(day) + ': ' + (a ? m + ' phút, ' + a + ' hoạt động' : 'không học') + '"></i>'; }
   const allRv = reviewItems(d), rv = allRv.slice(0, 8);
-  const known = VOCAB.filter(v => d.known[v.k]).length;
+  const known = VOCAB.filter(v => d.known[v.k]).length, rpT = TOPICS.filter(c => d.dl[c.id] && d.dl[c.id].r).length, rpAll = DLGS.filter(g => d.dl[g.id] && d.dl[g.id].r).length;
   return repPicker() + head(esc(who.name) + ': ' + dc + '/' + LESSONS.length + ' bài', (who.job && JOB[who.job] ? JOB[who.job].vi + ' · ' : '') + 'Bài xong là bài đã làm đủ 4 phần: cụm từ, từ vựng, hội thoại, luyện nói.', false) +
     '<div class="kpis">' + kpi(dc + '/' + LESSONS.length, 'bài đã học', known + ' từ đã thuộc') + kpi(sk, 'ngày học liền', days28 + ' ngày học trong 4 tuần') + kpi(mins(sec7), 'phút trong 7 ngày', d.plan ? 'mục tiêu ' + d.plan.min * d.plan.days.length + ' phút/tuần' : '') +
     kpi(heard ? Math.round(right * 100 / heard) + '%' : '–', 'nghe đúng', heard ? right + '/' + heard + ' câu' : 'chưa luyện nghe') +
     kpi(sps.length ? spOk + '/' + sps.length : '–', 'câu nói đạt 2 sao', sps.length ? 'tính theo lần tốt nhất' : 'chưa luyện nói') +
+    kpi(rpAll + '/' + DLGS.length, 'hội thoại đã đóng vai', 'chủ đề ' + rpT + '/' + TOPICS.length) +
     kpi(ps ? (ps.late ? 'Chậm ' + ps.late : 'Đúng hạn') : '–', 'so với kế hoạch', ps ? 'xong dự kiến ' + vnDate(ps.end) : 'chưa có kế hoạch') + '</div>' +
     '<div class="rgrid"><section class="panel"><h2>12 tuần gần đây</h2><p class="muted" style="margin:2px 0 12px">Mỗi ô là một ngày, màu càng đậm học càng lâu.</p><div class="heatwrap"><div class="heatdays"><span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span><span>CN</span></div><div class="heat" role="img" aria-label="Thời gian học mỗi ngày trong 12 tuần">' + cells + '</div></div>' +
     '<div class="hkey"><span>Ít</span><i></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>Nhiều</span></div></section>' +
@@ -3439,15 +3781,18 @@ function vConsole(){
 }
 
 /* ---------- Điều hướng ---------- */
-const NAV = [['hom-nay', 'Hôm nay', I.sun], ['bai-hoc', 'Bài học', I.book], ['tu-vung', 'Từ vựng', I.abc], ['phat-am', 'Phát âm', I.wave], ['luyen-nghe', 'Luyện nghe', I.ear], ['luyen-noi', 'Luyện nói', I.mic],
+const NAV = [['hom-nay', 'Hôm nay', I.sun], ['bai-hoc', 'Bài học', I.book], ['hoi-thoai', 'Hội thoại', I.chat], ['tu-vung', 'Từ vựng', I.abc], ['phat-am', 'Phát âm', I.wave], ['luyen-nghe', 'Luyện nghe', I.ear], ['luyen-noi', 'Luyện nói', I.mic],
   ['ke-hoach', 'Kế hoạch', I.cal], ['bao-cao', 'Báo cáo', I.chart], ['quan-ly', 'Quản lý', I.team, 1]];
-const VIEWS = {'hom-nay':vHome, 'bai-hoc':vLessons, 'bai':vLesson, 'tu-vung':vVocab, 'phat-am':vSounds, 'luyen-nghe':vListen, 'luyen-noi':vSpeak, 'ke-hoach':vPlan, 'bao-cao':vReport, 'ho-so':vProfile, 'quan-ly':vConsole};
+const VIEWS = {'hom-nay':vHome, 'bai-hoc':vLessons, 'bai':vLesson, 'hoi-thoai':vDialogs, 'ht':vDialog, 'tu-vung':vVocab, 'phat-am':vSounds, 'luyen-nghe':vListen, 'luyen-noi':vSpeak, 'ke-hoach':vPlan, 'bao-cao':vReport, 'ho-so':vProfile, 'quan-ly':vConsole};
 function route(){
   const h = decodeURIComponent((location.hash || '').slice(1));
   let v = 'hom-nay';
   const m = h.match(/^bai-(u\d-l\d\d)(?:-([pwds]))?$/);
+  const m2 = h.match(/^hoi-thoai-(u\d-c\d)$/);
   if(m && LMAP[m[1]]){ v = 'bai'; if(S.les !== m[1]){ S.role = null; S.les = m[1]; S.tab = 'p'; } if(m[2]) S.tab = m[2]; }
-  else if(VIEWS[h] && h !== 'bai') v = h;
+  else if(m2 && DMAP[m2[1]]){ v = 'ht'; if(S.dlg !== m2[1]){ S.role = null; S.dlg = m2[1]; } }
+  else if(VIEWS[h] && h !== 'bai' && h !== 'ht') v = h;
+  if(v !== S.view) S.role = null;
   if(v !== S.view) S.res = null;
   S.view = v;
 }
@@ -3463,7 +3808,7 @@ function render(){
   me.setAttribute('aria-current', S.view === 'ho-so' ? 'page' : 'false');
   const sk = streak(); stk.querySelector('b').textContent = sk; stk.title = 'Học liền ' + sk + ' ngày';
   m.innerHTML = notice + (VIEWS[S.view] || vHome)();
-  const cur = S.view === 'bai' ? 'bai-hoc' : S.view;
+  const cur = S.view === 'bai' ? 'bai-hoc' : S.view === 'ht' ? 'hoi-thoai' : S.view;
   $('#nav').innerHTML = NAV.filter(n => !n[3] || anyAdmin()).map(n => '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + '<span>' + n[1] + '</span></a>').join('');
   { const nv = $('#nav'), c = nv && nv.querySelector('[aria-current]');
     if(c && nv.scrollWidth > nv.clientWidth + 2){ const l = c.offsetLeft - nv.offsetLeft, r = l + c.offsetWidth; if(l < nv.scrollLeft || r > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = Math.max(0, l - (nv.clientWidth - c.offsetWidth) / 2); } }
@@ -3660,18 +4005,19 @@ ACT.known = a => { const k = a.dataset.k; if(D.known[k]) delete D.known[k]; else
 ACT.mic = a => recStart(a.dataset.t, a.dataset.k, a.dataset.free === '1');
 ACT.playall = a => { if(S.playing === 'all'){ stopSay(); return; } const l = LMAP[a.dataset.l]; act(); sayList(l.p.map((p, i) => ({t:p[0], k:'p:' + l.id + ':' + i, gap:700})), 'all'); };
 ACT.playctx = () => { if(S.playing === 'all'){ stopSay(); return; } act(); sayList((S.ctx || []).slice(0, 60).map(k => ({t:ITEM[k].en, k, gap:600})), 'all'); };
-ACT['dlg-play'] = () => {
+ACT['dlg-play'] = a => {
   if(S.playing === 'dlg'){ stopSay(); return; }
-  const l = LMAP[S.les]; S.role = null;
-  sayList(l.d.l.map((x, i) => ({t:x[1], k:'l:' + l.id + ':' + i, v:x[0] === 'A' ? 1 : 0, gap:500})), 'dlg').then(r => { if(r){ const st = D.dl[l.id] || (D.dl[l.id] = {}); st.p = (st.p || 0) + 1; st.t = Date.now(); act(2); } });
+  const g = DMAP[a.dataset.g]; if(!g) return; S.role = null;
+  sayList(g.d.l.map((x, i) => ({t:x[1], k:'l:' + g.id + ':' + i, v:x[0] === 'A' ? 1 : 0, gap:500})), 'dlg').then(r => { if(r){ const st = D.dl[g.id] || (D.dl[g.id] = {}); st.p = (st.p || 0) + 1; st.t = Date.now(); act(2); } });
 };
-ACT.role = a => { stopSay(); if(REC) recStop(); S.role = {l:S.les, me:a.dataset.k, i:0, done:false}; roleStep(); };
+ACT.role = a => { if(!DMAP[a.dataset.g]) return; stopSay(); if(REC) recStop(); S.role = {g:a.dataset.g, me:a.dataset.k, i:0, done:false}; roleStep(); };
 ACT['role-next'] = () => { const R = S.role; if(!R) return; if(REC) recStop(); stopSay(); R.i++; roleStep(); };
 ACT['role-stop'] = () => { stopSay(); if(REC) recStop(); S.role = null; S.res = null; render(); };
 ACT['show-model'] = a => { S.show[a.dataset.l] = 1; render(); };
 ACT['go-listen'] = a => { S.lmode = a.dataset.m || 'w'; S.lsrc = a.dataset.t || ''; S.LQ = mkListen(S.lmode, S.lsrc); S.auto = 1; go('luyen-nghe'); };
 ACT['go-speak'] = a => { S.smode = a.dataset.m || 's'; S.ssrc = a.dataset.t || ''; S.SP = null; S.res = null; go('luyen-noi'); };
 ACT.ljob = a => { S.ljob = a.dataset.v; render(); };
+ACT.djob = a => { S.djob = a.dataset.v; render(); };
 ACT.vjob = a => { S.vjob = a.dataset.v; render(); };
 ACT.vnew = () => { S.vnew = S.vnew ? 0 : 1; render(); };
 ACT['lq-mode'] = a => { S.lmode = a.dataset.v; S.LQ = null; stopSay(); render(); };
@@ -3813,9 +4159,9 @@ document.addEventListener('change', async e => {
   }
 });
 window.addEventListener('hashchange', () => {
-  const prev = S.view + S.les;
+  const prev = S.view + S.les + S.dlg;
   route();
-  if(prev !== S.view + S.les){ if(S.playing || S.plKey) stopSay(); if(REC) recStop(); S.edit = null; window.scrollTo(0, 0); }
+  if(prev !== S.view + S.les + S.dlg){ if(S.playing || S.plKey) stopSay(); if(REC) recStop(); S.edit = null; window.scrollTo(0, 0); }
   if(S.view === 'quan-ly' && S.acc && S.adm && !S.admBusy && Date.now() - (S.admAt || 0) > 20000) S.adm = null;
   render();
   if(S.auto){ S.auto = 0; if(S.view === 'luyen-nghe') lqSay(); }

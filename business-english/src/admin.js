@@ -89,15 +89,18 @@ function vConsole(){
 }
 
 /* ---------- Điều hướng ---------- */
-const NAV = [['hom-nay', 'Hôm nay', I.sun], ['bai-hoc', 'Bài học', I.book], ['tu-vung', 'Từ vựng', I.abc], ['phat-am', 'Phát âm', I.wave], ['luyen-nghe', 'Luyện nghe', I.ear], ['luyen-noi', 'Luyện nói', I.mic],
+const NAV = [['hom-nay', 'Hôm nay', I.sun], ['bai-hoc', 'Bài học', I.book], ['hoi-thoai', 'Hội thoại', I.chat], ['tu-vung', 'Từ vựng', I.abc], ['phat-am', 'Phát âm', I.wave], ['luyen-nghe', 'Luyện nghe', I.ear], ['luyen-noi', 'Luyện nói', I.mic],
   ['ke-hoach', 'Kế hoạch', I.cal], ['bao-cao', 'Báo cáo', I.chart], ['quan-ly', 'Quản lý', I.team, 1]];
-const VIEWS = {'hom-nay':vHome, 'bai-hoc':vLessons, 'bai':vLesson, 'tu-vung':vVocab, 'phat-am':vSounds, 'luyen-nghe':vListen, 'luyen-noi':vSpeak, 'ke-hoach':vPlan, 'bao-cao':vReport, 'ho-so':vProfile, 'quan-ly':vConsole};
+const VIEWS = {'hom-nay':vHome, 'bai-hoc':vLessons, 'bai':vLesson, 'hoi-thoai':vDialogs, 'ht':vDialog, 'tu-vung':vVocab, 'phat-am':vSounds, 'luyen-nghe':vListen, 'luyen-noi':vSpeak, 'ke-hoach':vPlan, 'bao-cao':vReport, 'ho-so':vProfile, 'quan-ly':vConsole};
 function route(){
   const h = decodeURIComponent((location.hash || '').slice(1));
   let v = 'hom-nay';
   const m = h.match(/^bai-(u\d-l\d\d)(?:-([pwds]))?$/);
+  const m2 = h.match(/^hoi-thoai-(u\d-c\d)$/);
   if(m && LMAP[m[1]]){ v = 'bai'; if(S.les !== m[1]){ S.role = null; S.les = m[1]; S.tab = 'p'; } if(m[2]) S.tab = m[2]; }
-  else if(VIEWS[h] && h !== 'bai') v = h;
+  else if(m2 && DMAP[m2[1]]){ v = 'ht'; if(S.dlg !== m2[1]){ S.role = null; S.dlg = m2[1]; } }
+  else if(VIEWS[h] && h !== 'bai' && h !== 'ht') v = h;
+  if(v !== S.view) S.role = null;
   if(v !== S.view) S.res = null;
   S.view = v;
 }
@@ -113,7 +116,7 @@ function render(){
   me.setAttribute('aria-current', S.view === 'ho-so' ? 'page' : 'false');
   const sk = streak(); stk.querySelector('b').textContent = sk; stk.title = 'Học liền ' + sk + ' ngày';
   m.innerHTML = notice + (VIEWS[S.view] || vHome)();
-  const cur = S.view === 'bai' ? 'bai-hoc' : S.view;
+  const cur = S.view === 'bai' ? 'bai-hoc' : S.view === 'ht' ? 'hoi-thoai' : S.view;
   $('#nav').innerHTML = NAV.filter(n => !n[3] || anyAdmin()).map(n => '<a href="#' + n[0] + '"' + (cur === n[0] ? ' aria-current="page"' : '') + '>' + n[2] + '<span>' + n[1] + '</span></a>').join('');
   { const nv = $('#nav'), c = nv && nv.querySelector('[aria-current]');
     if(c && nv.scrollWidth > nv.clientWidth + 2){ const l = c.offsetLeft - nv.offsetLeft, r = l + c.offsetWidth; if(l < nv.scrollLeft || r > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = Math.max(0, l - (nv.clientWidth - c.offsetWidth) / 2); } }
@@ -310,18 +313,19 @@ ACT.known = a => { const k = a.dataset.k; if(D.known[k]) delete D.known[k]; else
 ACT.mic = a => recStart(a.dataset.t, a.dataset.k, a.dataset.free === '1');
 ACT.playall = a => { if(S.playing === 'all'){ stopSay(); return; } const l = LMAP[a.dataset.l]; act(); sayList(l.p.map((p, i) => ({t:p[0], k:'p:' + l.id + ':' + i, gap:700})), 'all'); };
 ACT.playctx = () => { if(S.playing === 'all'){ stopSay(); return; } act(); sayList((S.ctx || []).slice(0, 60).map(k => ({t:ITEM[k].en, k, gap:600})), 'all'); };
-ACT['dlg-play'] = () => {
+ACT['dlg-play'] = a => {
   if(S.playing === 'dlg'){ stopSay(); return; }
-  const l = LMAP[S.les]; S.role = null;
-  sayList(l.d.l.map((x, i) => ({t:x[1], k:'l:' + l.id + ':' + i, v:x[0] === 'A' ? 1 : 0, gap:500})), 'dlg').then(r => { if(r){ const st = D.dl[l.id] || (D.dl[l.id] = {}); st.p = (st.p || 0) + 1; st.t = Date.now(); act(2); } });
+  const g = DMAP[a.dataset.g]; if(!g) return; S.role = null;
+  sayList(g.d.l.map((x, i) => ({t:x[1], k:'l:' + g.id + ':' + i, v:x[0] === 'A' ? 1 : 0, gap:500})), 'dlg').then(r => { if(r){ const st = D.dl[g.id] || (D.dl[g.id] = {}); st.p = (st.p || 0) + 1; st.t = Date.now(); act(2); } });
 };
-ACT.role = a => { stopSay(); if(REC) recStop(); S.role = {l:S.les, me:a.dataset.k, i:0, done:false}; roleStep(); };
+ACT.role = a => { if(!DMAP[a.dataset.g]) return; stopSay(); if(REC) recStop(); S.role = {g:a.dataset.g, me:a.dataset.k, i:0, done:false}; roleStep(); };
 ACT['role-next'] = () => { const R = S.role; if(!R) return; if(REC) recStop(); stopSay(); R.i++; roleStep(); };
 ACT['role-stop'] = () => { stopSay(); if(REC) recStop(); S.role = null; S.res = null; render(); };
 ACT['show-model'] = a => { S.show[a.dataset.l] = 1; render(); };
 ACT['go-listen'] = a => { S.lmode = a.dataset.m || 'w'; S.lsrc = a.dataset.t || ''; S.LQ = mkListen(S.lmode, S.lsrc); S.auto = 1; go('luyen-nghe'); };
 ACT['go-speak'] = a => { S.smode = a.dataset.m || 's'; S.ssrc = a.dataset.t || ''; S.SP = null; S.res = null; go('luyen-noi'); };
 ACT.ljob = a => { S.ljob = a.dataset.v; render(); };
+ACT.djob = a => { S.djob = a.dataset.v; render(); };
 ACT.vjob = a => { S.vjob = a.dataset.v; render(); };
 ACT.vnew = () => { S.vnew = S.vnew ? 0 : 1; render(); };
 ACT['lq-mode'] = a => { S.lmode = a.dataset.v; S.LQ = null; stopSay(); render(); };
@@ -463,9 +467,9 @@ document.addEventListener('change', async e => {
   }
 });
 window.addEventListener('hashchange', () => {
-  const prev = S.view + S.les;
+  const prev = S.view + S.les + S.dlg;
   route();
-  if(prev !== S.view + S.les){ if(S.playing || S.plKey) stopSay(); if(REC) recStop(); S.edit = null; window.scrollTo(0, 0); }
+  if(prev !== S.view + S.les + S.dlg){ if(S.playing || S.plKey) stopSay(); if(REC) recStop(); S.edit = null; window.scrollTo(0, 0); }
   if(S.view === 'quan-ly' && S.acc && S.adm && !S.admBusy && Date.now() - (S.admAt || 0) > 20000) S.adm = null;
   render();
   if(S.auto){ S.auto = 0; if(S.view === 'luyen-nghe') lqSay(); }

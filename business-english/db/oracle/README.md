@@ -6,9 +6,9 @@ Bộ script dựng cơ sở dữ liệu Business English trên Oracle, schema ri
 |---|---|---|
 | `chay_tu_dong.sh` | Terminal | **Chạy tự động** mọi bước: tạo hoặc bật container, chờ Oracle sẵn sàng, tạo user, dựng bảng, nạp dữ liệu, đếm số dòng |
 | `00_tao_user.sql` | SYSTEM | Tạo schema `BIZEN`; đã có thì chỉ đặt lại mật khẩu |
-| `01_bang.sql` | BIZEN | 28 bảng `BE_…`, khoá chính, khoá ngoại, ràng buộc, chú thích tiếng Việt |
+| `01_bang.sql` | BIZEN | 30 bảng `BE_…`, khoá chính, khoá ngoại, ràng buộc, chú thích tiếng Việt |
 | `02_du_lieu.sql` | BIZEN | Dữ liệu: 5 Unit, 50 bài, 300 cụm từ, 300 từ vựng, 461 câu thoại, phiên âm, phân quyền, tài khoản, kế hoạch, tiến độ |
-| `03_view.sql` | BIZEN | 8 view `BE_…_V` |
+| `03_view.sql` | BIZEN | 9 view `BE_…_V` |
 | `chay_tat_ca.sql` | BIZEN | Chạy 99 → 01 → 02 → 03: xoá bảng cũ rồi dựng lại, chạy lại bao nhiêu lần cũng được |
 | `99_xoa_tat_ca.sql` | BIZEN | Xoá toàn bộ bảng, view `BE_` |
 | `kiem_tra.sql` | BIZEN | Đếm số dòng từng bảng, so với số dòng đúng ra phải có |

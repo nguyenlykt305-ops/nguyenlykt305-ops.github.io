@@ -28,7 +28,7 @@ async def main():
             check('chưa đúng' in await pg.inner_text('form[data-form=login] .err'), 'sai mật khẩu bị từ chối')
             await login(pg)
             check(await pg.locator('.warn').count() >= 1 and 'đổi mật khẩu' in await pg.inner_text('#main'), 'admin / 133456 đăng nhập được, nhắc đổi mật khẩu mặc định')
-            check(await pg.locator('#nav a').count() == 9 and await pg.locator('#nav a[href="#quan-ly"]').count() == 1, 'admin thấy đủ 9 mục, có Quản lý')
+            check(await pg.locator('#nav a').count() == 10 and await pg.locator('#nav a[href="#quan-ly"]').count() == 1 and await pg.locator('#nav a[href="#hoi-thoai"]').count() == 1, 'admin thấy đủ 10 mục, có Hội thoại, Quản lý')
             # đổi mật khẩu admin
             await go(pg, '#ho-so', 500)
             await pg.fill('form[data-form=pw-change] [name=o]', ADMIN_PW); await pg.fill('form[data-form=pw-change] [name=n]', 'Moi2026')
@@ -77,7 +77,7 @@ async def main():
             await logout(pg)
             # học viên
             await login(pg, 'hoa.nguyen', 'hoa123')
-            check(await pg.locator('#nav a').count() == 8 and await pg.locator('#nav a[href="#quan-ly"]').count() == 0, 'học viên: 8 mục, không có Quản lý')
+            check(await pg.locator('#nav a').count() == 9 and await pg.locator('#nav a[href="#quan-ly"]').count() == 0, 'học viên: 9 mục, không có Quản lý')
             await go(pg, '#quan-ly', 500)
             check('dành cho tài khoản có quyền quản lý' in await pg.inner_text('#main'), 'học viên gõ thẳng #quan-ly cũng không vào được')
             await go(pg, '#ho-so', 500)

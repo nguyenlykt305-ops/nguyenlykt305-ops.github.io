@@ -7,7 +7,7 @@ from chung import *
 
 SIZES = [('điện thoại', 390, 844), ('điện thoại nhỏ', 360, 740), ('iPad dọc', 810, 1080), ('iPad ngang', 1080, 810), ('iPad Pro ngang', 1366, 1024),
          ('iPad chia đôi', 585, 820), ('iPad 1/3 màn hình', 375, 820), ('máy tính', 1280, 900)]
-PAGES = ['#hom-nay', '#bai-hoc', '#bai-u1-l01', '#bai-u2-l05-w', '#bai-u3-l05-d', '#bai-u4-l06-s', '#tu-vung', '#phat-am', '#luyen-nghe', '#luyen-noi', '#ke-hoach', '#bao-cao', '#ho-so', '#quan-ly']
+PAGES = ['#hom-nay', '#bai-hoc', '#bai-u1-l01', '#bai-u2-l05-w', '#bai-u3-l05-d', '#bai-u4-l06-s', '#hoi-thoai', '#hoi-thoai-u3-c2', '#tu-vung', '#phat-am', '#luyen-nghe', '#luyen-noi', '#ke-hoach', '#bao-cao', '#ho-so', '#quan-ly']
 
 async def main():
     url = serve()
@@ -24,7 +24,7 @@ async def main():
                 if await pg.evaluate('document.documentElement.scrollWidth - innerWidth') > 0: over.append(hs)
             check(not over, f'{name} {w}×{h}: không tràn ngang' + (': ' + ', '.join(over) if over else ''))
             vis = await pg.evaluate("""() => [...document.querySelectorAll('#nav a')].map(a => { const r = a.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 1; })""")
-            if 600 <= w < 1100: check(all(vis) and len(vis) == 9, f'  menu dạng thẻ hiện đủ {len(vis)} mục')
+            if 600 <= w < 1100: check(all(vis) and len(vis) == 10, f'  menu dạng thẻ hiện đủ {len(vis)} mục')
             elif w < 600:
                 cur = await pg.evaluate("""() => { const a = document.querySelector('#nav [aria-current]'); const r = a.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1; }""")
                 check(cur, '  màn hẹp: mục đang mở nằm trong khung nhìn')
