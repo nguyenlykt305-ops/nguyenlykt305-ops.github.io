@@ -25,12 +25,12 @@ subprocess.run(['node', str(ROOT / 'tools' / 'dump_content.js'), str(tmp)], chec
 C = json.loads(tmp.read_text(encoding='utf8'))
 n = lambda q: db.execute(q).fetchone()[0]
 print('SQLite: ' + str(DB))
-check(n('SELECT COUNT(*) FROM units') == 5 and n('SELECT COUNT(*) FROM lessons') == 50, 'đủ 5 Unit, 50 bài')
+check(n('SELECT COUNT(*) FROM units') == 6 and n('SELECT COUNT(*) FROM lessons') == 60, 'đủ 6 Unit, 60 bài')
 check(n("SELECT COUNT(*) FROM vocabulary WHERE source = 'builtin'") == len(C['vocab']) and n('SELECT COUNT(*) FROM phrases') == len(C['phrases']), f"đủ {len(C['phrases'])} cụm từ, {len(C['vocab'])} từ vựng")
-check(n("SELECT COUNT(*) FROM dialogs WHERE dialog_kind = 'lesson'") == 50 and n("SELECT COUNT(*) FROM dialogs WHERE dialog_kind = 'topic'") == 15 and len(C['dialogs']) == 65, 'đủ 65 hội thoại: 50 của bài, 15 hội thoại chủ đề')
-check(n('SELECT COUNT(*) FROM dialog_lines') == len(C['lines']) and n('SELECT COUNT(*) FROM dialog_speakers') == 130, f"đủ {len(C['lines'])} câu thoại, 2 vai mỗi hội thoại")
+check(n("SELECT COUNT(*) FROM dialogs WHERE dialog_kind = 'lesson'") == 60 and n("SELECT COUNT(*) FROM dialogs WHERE dialog_kind = 'topic'") == 18 and len(C['dialogs']) == 78, 'đủ 78 hội thoại: 60 của bài, 18 hội thoại chủ đề')
+check(n('SELECT COUNT(*) FROM dialog_lines') == len(C['lines']) and n('SELECT COUNT(*) FROM dialog_speakers') == 156, f"đủ {len(C['lines'])} câu thoại, 2 vai mỗi hội thoại")
 check([tuple(r) for r in db.execute("SELECT unit_id, GROUP_CONCAT(job_code) FROM (SELECT unit_id, job_code FROM dialogs WHERE dialog_kind = 'topic' ORDER BY unit_id, sort_order) GROUP BY unit_id")] ==
-      [(f'u{i}', 'erp,pm,acc') for i in range(1, 6)], 'mỗi Unit có 3 hội thoại chủ đề: ERP, PM, Kế toán')
+      [(f'u{i}', 'erp,pm,acc') for i in range(1, 7)], 'mỗi Unit có 3 hội thoại chủ đề: ERP, PM, Kế toán')
 check(n("SELECT COUNT(*) FROM dialog_lessons x JOIN dialogs g ON g.dialog_id = x.dialog_id JOIN lessons l ON l.lesson_id = x.lesson_id WHERE g.dialog_kind <> 'topic' OR l.unit_id <> g.unit_id") == 0 and
       n("SELECT COUNT(*) FROM dialogs g WHERE g.dialog_kind = 'topic' AND NOT EXISTS (SELECT 1 FROM dialog_lessons x WHERE x.dialog_id = g.dialog_id)") == 0, 'hội thoại chủ đề nào cũng gắn với các bài của chính Unit đó')
 check(n("SELECT COUNT(*) FROM dialogs WHERE (dialog_kind = 'lesson') <> (lesson_id IS NOT NULL) OR (dialog_kind = 'lesson' AND dialog_id <> lesson_id)") == 0, 'hội thoại của bài trùng mã bài, hội thoại chủ đề không thuộc bài nào')
@@ -40,7 +40,7 @@ check(n("SELECT COUNT(*) FROM phrases WHERE ipa IS NULL") + n("SELECT COUNT(*) F
 web = {v['vocab_id']: v for v in C['vocab']}
 check(all(web[r[0]]['term_en'] == r[1] and web[r[0]]['meaning_vi'] == r[2] and web[r[0]]['ipa'] == r[3] for r in db.execute("SELECT vocab_id, term_en, meaning_vi, ipa FROM vocabulary WHERE source = 'builtin'")),
       'từ vựng, nghĩa, phiên âm khớp từng dòng với web')
-check({r[0]: r[1] for r in db.execute('SELECT job_code, COUNT(*) FROM lessons GROUP BY job_code')} == {'erp': 15, 'pm': 19, 'acc': 15, 'all': 1}, 'bài chia theo nghề: ERP 15, PM 19, Kế toán 15, chung 1')
+check({r[0]: r[1] for r in db.execute('SELECT job_code, COUNT(*) FROM lessons GROUP BY job_code')} == {'erp': 18, 'pm': 22, 'acc': 18, 'all': 2}, 'bài chia theo nghề: ERP 18, PM 22, Kế toán 18, chung 2')
 check(list(db.execute('PRAGMA foreign_key_check')) == [], 'không lỗi khoá ngoại')
 admin = db.execute("SELECT u.is_system, r.code FROM users u JOIN user_roles ur ON ur.user_id = u.user_id JOIN roles r ON r.role_id = ur.role_id WHERE u.username = 'admin'").fetchall()
 check(admin == [(1, 'admin')], 'có tài khoản admin hệ thống, vai trò admin')

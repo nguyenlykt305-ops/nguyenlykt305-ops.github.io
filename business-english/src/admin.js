@@ -9,7 +9,7 @@ const jobSel = (id, cur) => '<label for="' + id + '">Công việc chính</label>
 const pwField = (id, name, label, ac) => '<label for="' + id + '">' + label + '</label><div class="pw"><input id="' + id + '" name="' + name + '" type="password" autocomplete="' + ac + '" maxlength="60"><button type="button" class="btn ghost sm" data-act="pw-eye" data-for="' + id + '" aria-label="Hiện mật khẩu">Hiện</button></div>';
 const uField = (id, val, ac) => '<label for="' + id + '">Tên đăng nhập</label><input id="' + id + '" name="u" autocomplete="' + (ac || 'username') + '" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" value="' + esc(val || '') + '" placeholder="ví dụ: ly.nguyen">';
 function authShell(card){
-  const f = [['Học theo 5 chủ đề, 50 bài', 'Giới thiệu, gọi điện, họp, thuyết trình, xử lý sự cố'], ['Tình huống dự án ERP', 'Tư vấn ERP, quản lý dự án, kế toán trên Oracle EBS'], ['Phát âm, nghe, nói', 'Phiên âm toPhonetics, chấm điểm nói bằng micro'], ['Kế hoạch và nhắc học', 'Lịch theo ngày, tuần; thêm vào Lịch điện thoại']];
+  const f = [['Học theo ' + UNITS.length + ' chủ đề, ' + LESSONS.length + ' bài', 'Giới thiệu, gọi điện, họp, thuyết trình, xử lý sự cố, phỏng vấn xin việc'], ['Tình huống dự án ERP', 'Tư vấn ERP, quản lý dự án, kế toán trên Oracle EBS'], ['Phát âm, nghe, nói', 'Phiên âm toPhonetics, chấm điểm nói bằng micro'], ['Kế hoạch và nhắc học', 'Lịch theo ngày, tuần; thêm vào Lịch điện thoại']];
   return '<div class="wel"><div class="welt"><p class="kick">Business English for ERP, PM &amp; Accounting</p><h1>Tiếng Anh cho công việc dự án ERP</h1><p class="sub">Mỗi ngày một bài khoảng 30 phút: cụm từ, từ vựng, hội thoại đóng vai và bài nói, đúng ngữ cảnh công việc của bạn.</p>' +
     '<ul class="feat">' + f.map(x => '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>').join('') + '</ul></div><section class="panel wf">' + card + '</section></div>';
 }
@@ -249,7 +249,7 @@ FORM.plan = f => {
   const p = planFromForm(f);
   if(!p.days.length) return ferr(f, 'Chọn ít nhất một ngày học.');
   if(!/^\d{4}-\d\d-\d\d$/.test(p.start)) return ferr(f, 'Chọn ngày bắt đầu.');
-  if(!p.list.length) return ferr(f, 'Bạn đã học xong cả 50 bài. Muốn học lại thì vào từng bài để ôn.');
+  if(!p.list.length) return ferr(f, 'Bạn đã học xong cả ' + LESSONS.length + ' bài. Muốn học lại thì vào từng bài để ôn.');
   const had = !!D.plan; D.plan = p; save(0);
   toast(had ? 'Đã lưu kế hoạch mới.' : 'Đã tạo kế hoạch. Thêm lịch nhắc vào điện thoại ở mục Nhắc học bên dưới.'); render();
   if(!had){ const r = document.getElementById('remind'); if(r) r.scrollIntoView({block:'start', behavior:'smooth'}); }

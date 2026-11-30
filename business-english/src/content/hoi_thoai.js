@@ -1,4 +1,4 @@
-/* Hội thoại chủ đề: mỗi Unit 3 hội thoại tổng hợp, một cho mỗi nghề (ERP, PM, Kế toán), dùng lại mẫu câu của nhiều bài trong Unit.
+/* Hội thoại chủ đề: mỗi Unit 3 hội thoại tổng hợp (Unit 6: ba buổi phỏng vấn cho ba hướng vị trí), một cho mỗi nghề (ERP, PM, Kế toán), dùng lại mẫu câu của nhiều bài trong Unit.
    Mỗi hội thoại: id u<unit>-c<số>, r nghề, sc tình huống, ls các bài được ôn lại, d {A, B: [tên, vai tiếng Anh, vai tiếng Việt], l: [[A|B, câu, nghĩa]]}.
    Chỉ thêm câu vào CUỐI mảng l để mã câu cũ (và tiến độ đã lưu) không đổi. */
 const TOPIC_DIALOGS = {
@@ -233,5 +233,57 @@ u5:[
   ['A', 'I checked with the warehouse. All the goods arrived, and nothing is missing.', 'Em đã kiểm tra với kho. Hàng về đủ, không thiếu gì.'],
   ['B', 'OK. How can we stop this from happening again?', 'Được. Làm sao để chuyện này không lặp lại?'],
   ['A', "Linh will add a duplicate check for the amount and date. I'll also double-check every payment run.", 'Linh sẽ thêm kiểm tra trùng theo số tiền và ngày. Em cũng sẽ kiểm tra kỹ mỗi đợt chạy thanh toán.'],
-  ['B', 'Good. Everyone makes mistakes. The important thing is how we fix them.', 'Tốt. Ai cũng có lúc sai. Quan trọng là mình sửa thế nào.']]}}]
+  ['B', 'Good. Everyone makes mistakes. The important thing is how we fix them.', 'Tốt. Ai cũng có lúc sai. Quan trọng là mình sửa thế nào.']]}}],
+u6:[
+{id:'u6-c1', en:'Interview for an Oracle Financials lead', vi:'Phỏng vấn vị trí trưởng nhóm Oracle Financials', r:'erp', ls:['u6-l02', 'u6-l03', 'u6-l04', 'u6-l10'],
+ sc:'Ly phỏng vấn vị trí trưởng nhóm Oracle Financials ở trung tâm công nghệ của một ngân hàng quốc tế. Hội thoại ghép phần giới thiệu bản thân, quá trình làm việc, dự án tiêu biểu và câu hỏi cuối buổi.',
+ d:{A:['Emma', 'Delivery Manager', 'Quản lý triển khai'], B:['Ly', 'Candidate', 'Ứng viên'], l:[
+  ['A', "Thanks for coming, Ly. Let's start with a short introduction.", 'Cảm ơn chị Ly đã đến. Mình bắt đầu bằng phần giới thiệu ngắn nhé.'],
+  ['B', 'Thank you for inviting me. I have more than eight years of experience in ERP consulting, mainly in Oracle finance modules.', 'Cảm ơn chị đã mời tôi. Tôi có hơn tám năm kinh nghiệm tư vấn ERP, chủ yếu về các phân hệ tài chính Oracle.'],
+  ['A', 'I see you started with SAP. Why did you move to Oracle?', 'Tôi thấy chị bắt đầu với SAP. Vì sao chị chuyển sang Oracle?'],
+  ['B', 'I started in 2018 with SAP Business One for manufacturing companies. In 2021, I moved to Oracle EBS because I wanted to work on larger systems.', 'Tôi bắt đầu năm 2018 với SAP Business One cho các công ty sản xuất. Năm 2021, tôi chuyển sang Oracle EBS vì muốn làm với hệ thống lớn hơn.'],
+  ['A', 'Have you worked with banks before?', 'Chị đã làm với ngân hàng chưa?'],
+  ['B', 'Yes. I have worked on Oracle EBS projects for several banks, a securities company and an asset management company.', 'Rồi. Tôi đã làm dự án Oracle EBS cho một số ngân hàng, một công ty chứng khoán và một công ty quản lý tài sản.'],
+  ['A', 'Tell me about one of those projects.', 'Chị kể về một trong các dự án đó nhé.'],
+  ['B', 'For a commercial bank, I led the finance team. We replaced the legacy system and went live on time.', 'Với một ngân hàng thương mại, tôi dẫn dắt nhóm tài chính. Chúng tôi thay hệ thống cũ và vận hành chính thức đúng hạn.'],
+  ['A', 'What was the hardest part?', 'Phần nào khó nhất?'],
+  ['B', 'The data migration. The old data had many errors, so we reconciled every balance with the business before go-live.', 'Chuyển đổi dữ liệu. Dữ liệu cũ có nhiều lỗi, nên chúng tôi đối chiếu từng số dư với bộ phận nghiệp vụ trước ngày vận hành.'],
+  ['A', 'Good. Do you have any questions for me?', 'Tốt. Chị có câu hỏi nào cho tôi không?'],
+  ['B', 'Yes. What would you expect from me in the first three months?', 'Có. Chị kỳ vọng gì ở tôi trong ba tháng đầu?'],
+  ['A', "We'd like you to review our month-end process and suggest improvements.", 'Chúng tôi muốn chị rà soát quy trình cuối tháng và đề xuất cải tiến.'],
+  ['B', 'That sounds great. Thank you for your time. I look forward to hearing from you.', 'Nghe rất hay. Cảm ơn chị đã dành thời gian. Mong sớm nhận được tin từ chị.']]}},
+{id:'u6-c2', en:'Interview for Deputy Head of IT', vi:'Phỏng vấn vị trí phó phòng công nghệ thông tin', r:'pm', ls:['u6-l04', 'u6-l06', 'u6-l07', 'u6-l08'],
+ sc:'Ly phỏng vấn vị trí phó phòng công nghệ thông tin ở một doanh nghiệp sản xuất hàng tiêu dùng dùng SAP, cần mạnh về Controlling. Hội thoại ghép kinh nghiệm quản lý nhóm, câu hỏi chuyên môn, điểm mạnh, điểm yếu và cách xử lý xung đột.',
+ d:{A:['Tuan', 'IT Director', 'Giám đốc công nghệ thông tin'], B:['Ly', 'Candidate', 'Ứng viên'], l:[
+  ['A', 'Ly, this role leads our ERP team. Have you managed a team before?', 'Chị Ly, vị trí này phụ trách nhóm ERP. Chị từng quản lý nhóm chưa?'],
+  ['B', 'Yes. As deputy head of department, I managed a team of consultants and planned their work across several projects.', 'Rồi. Khi làm phó phòng, tôi quản lý một nhóm tư vấn và lên kế hoạch công việc cho họ ở nhiều dự án.'],
+  ['A', 'Our system is SAP. How strong is your SAP experience?', 'Hệ thống của chúng tôi là SAP. Kinh nghiệm SAP của chị thế nào?'],
+  ['B', 'I worked with SAP for three years and implemented SAP Business One for about ten manufacturing companies. My recent work is mainly Oracle, but the finance processes are very similar.', 'Tôi làm SAP ba năm và triển khai SAP Business One cho khoảng mười công ty sản xuất. Gần đây tôi chủ yếu làm Oracle, nhưng quy trình tài chính rất giống nhau.'],
+  ['A', 'We need strong Controlling. How would you set up cost centers?', 'Chúng tôi cần mạnh về Controlling. Chị sẽ thiết lập trung tâm chi phí thế nào?'],
+  ['B', 'I would start from the organization chart. Each department gets a cost center, and we agree on the hierarchy with the finance team.', 'Tôi sẽ bắt đầu từ sơ đồ tổ chức. Mỗi phòng ban có một trung tâm chi phí, và chúng tôi thống nhất cấu trúc phân cấp với phòng tài chính.'],
+  ['A', 'What is your main strength as a manager?', 'Điểm mạnh chính của chị khi làm quản lý là gì?'],
+  ['B', 'I understand both finance and systems, so I can explain IT issues to the business in simple language.', 'Tôi hiểu cả tài chính lẫn hệ thống, nên tôi có thể giải thích vấn đề IT cho bộ phận nghiệp vụ bằng ngôn ngữ đơn giản.'],
+  ['A', 'And a weakness?', 'Còn điểm yếu?'],
+  ['B', "I sometimes take on too much work myself, so I'm learning to delegate more to my team.", 'Đôi khi tôi tự ôm quá nhiều việc, nên tôi đang học cách giao việc cho nhóm nhiều hơn.'],
+  ['A', 'How do you handle conflicts between IT and finance?', 'Chị xử lý xung đột giữa IT và tài chính thế nào?'],
+  ['B', 'I listen to both sides, check the impact on time and cost, and suggest a compromise. Then we agree on it in writing.', 'Tôi lắng nghe cả hai bên, kiểm tra tác động về thời gian và chi phí, rồi đề xuất phương án dung hoà. Sau đó hai bên thống nhất bằng văn bản.'],
+  ['A', "Thank you, Ly. We'll contact you next week about the second round.", 'Cảm ơn chị Ly. Tuần sau chúng tôi sẽ liên hệ chị về vòng hai.'],
+  ['B', "Thank you for your time. I'm very interested in this role.", 'Cảm ơn anh đã dành thời gian. Tôi rất quan tâm đến vị trí này.']]}},
+{id:'u6-c3', en:'Interview for a Senior Data Analyst role', vi:'Phỏng vấn vị trí chuyên viên phân tích dữ liệu cấp cao', r:'acc', ls:['u6-l05', 'u6-l08', 'u6-l09'],
+ sc:'Ly phỏng vấn vị trí chuyên viên phân tích dữ liệu cấp cao ở một công ty công nghệ trong ngành chứng khoán. Hội thoại ghép lý do chuyển hướng sang dữ liệu, công cụ, thành tích có con số, cách kiểm tra số liệu và phần còn đang học.',
+ d:{A:['Daniel', 'Head of Data Analytics', 'Trưởng bộ phận phân tích dữ liệu'], B:['Ly', 'Candidate', 'Ứng viên'], l:[
+  ['A', 'Ly, you come from ERP consulting. Why do you want to be a data analyst?', 'Chị Ly, chị xuất thân từ tư vấn ERP. Vì sao chị muốn làm phân tích dữ liệu?'],
+  ['B', 'I have worked with financial data for eight years. Now I want to focus on analysis and help managers make better decisions.', 'Tôi đã làm với dữ liệu tài chính tám năm. Giờ tôi muốn tập trung vào phân tích và giúp quản lý ra quyết định tốt hơn.'],
+  ['A', 'Which tools do you use?', 'Chị dùng công cụ nào?'],
+  ['B', "I use SQL to extract data and Oracle Analytics Cloud to build dashboards. I'm certified in Oracle Analytics Cloud.", 'Tôi dùng SQL để lấy dữ liệu và Oracle Analytics Cloud để làm dashboard. Tôi có chứng chỉ Oracle Analytics Cloud.'],
+  ['A', 'Can you give me an example of your analysis?', 'Chị cho một ví dụ về phân tích của mình được không?'],
+  ['B', 'I built a cash and revenue dashboard for a finance director. It cut the time to prepare the weekly report from one day to one hour.', 'Tôi làm dashboard tiền và doanh thu cho một giám đốc tài chính. Nó rút thời gian chuẩn bị báo cáo tuần từ một ngày xuống một giờ.'],
+  ['A', 'How do you make sure the numbers are correct?', 'Chị làm sao chắc chắn số liệu đúng?'],
+  ['B', 'I reconcile the totals with the general ledger, and I check for missing values and duplicates.', 'Tôi đối chiếu số tổng với sổ cái, và kiểm tra giá trị bị thiếu, dữ liệu trùng.'],
+  ['A', 'Our data is mainly about trading and customers. Is that new for you?', 'Dữ liệu của chúng tôi chủ yếu về giao dịch và khách hàng. Phần đó có mới với chị không?'],
+  ['B', 'Trading data is new for me, but I have worked with a securities company before, so I know the main processes.', 'Dữ liệu giao dịch thì mới với tôi, nhưng tôi từng làm với một công ty chứng khoán nên nắm được các quy trình chính.'],
+  ['A', 'What about Python and AI?', 'Còn Python và AI thì sao?'],
+  ['B', "To be honest, I'm still learning Python. I'm taking a course, and I use AI tools to write and check SQL faster.", 'Thành thật mà nói, tôi vẫn đang học Python. Tôi đang theo một khoá học, và dùng công cụ AI để viết, kiểm tra SQL nhanh hơn.'],
+  ['A', 'Thank you. That was very clear.', 'Cảm ơn chị. Rất rõ ràng.'],
+  ['B', "Thank you. I'm excited about this role, and I look forward to hearing from you.", 'Cảm ơn anh. Tôi rất hào hứng với vị trí này và mong sớm nhận được tin từ anh.']]}}]
 };

@@ -69,7 +69,7 @@ function vHome(){
   let main = '';
   if(!ps){
     const nx = LESSONS.find(l => !lesDone(D, l.id)) || LESSONS[0];
-    main = '<section class="panel start"><h2>' + I.cal + 'Lập kế hoạch học để được nhắc mỗi ngày</h2><p>Gợi ý cho người đi làm: học <b>thứ Hai đến thứ Sáu, mỗi ngày 1 bài khoảng 30 phút</b>, thứ Bảy ôn tập. 50 bài xong trong khoảng 12 tuần, đúng lộ trình 3 tháng.</p>' +
+    main = '<section class="panel start"><h2>' + I.cal + 'Lập kế hoạch học để được nhắc mỗi ngày</h2><p>Gợi ý cho người đi làm: học <b>thứ Hai đến thứ Sáu, mỗi ngày 1 bài khoảng 30 phút</b>, thứ Bảy ôn tập. ' + LESSONS.length + ' bài xong trong khoảng ' + Math.ceil(LESSONS.length / 5) + ' tuần, đúng lộ trình 3 tháng.</p>' +
       '<div class="row"><button type="button" class="btn pri" data-act="plan-quick">' + I.check + 'Dùng kế hoạch gợi ý</button><a class="btn" href="#ke-hoach">Tự chọn ngày, giờ học</a></div></section>' + lessonCard(nx, true);
   } else {
     if(ps.todayE.length) main = ps.todayE.map(e => e.kind === 'review' ? reviewCard(e) : e.ids.map(id => lessonCard(LMAP[id], true)).join('')).join('');
@@ -96,10 +96,10 @@ function homeTopics(){
     (n >= 3 ? 'Bạn đã học ' + n + ' bài của Unit này. Đóng vai một hội thoại chủ đề để ôn lại.' : 'Ba hội thoại tổng hợp theo nghề. Học vài bài của Unit rồi đóng vai để ôn.') + '</p>' + topicLinks(u) + '</section>';
 }
 
-/* ---------- Trang: Bài học (5 Unit × 10 bài) ---------- */
+/* ---------- Trang: Bài học (6 Unit × 10 bài) ---------- */
 function vLessons(){
   const f = S.ljob, ps = planState(D), todayIds = ps ? [].concat(...ps.todayE.filter(e => e.kind === 'learn').map(e => e.ids)) : [];
-  return head('Bài học', 'Theo giáo trình Business English (QQ English Book 4), đặt vào tình huống dự án Oracle EBS: tư vấn ERP, quản lý dự án, kế toán.', false) +
+  return head('Bài học', 'Unit 1–5 theo giáo trình Business English (QQ English Book 4), đặt vào tình huống dự án Oracle EBS: tư vấn ERP, quản lý dự án, kế toán. Unit 6 luyện phỏng vấn xin việc theo luồng CV của một tư vấn ERP 8 năm kinh nghiệm.', false) +
     '<div class="pbar"><div class="seg" role="group" aria-label="Lọc theo nghề">' + segBtn('ljob', '', f, 'Tất cả') + JOBS.map(j => segBtn('ljob', j, f, JOB[j].vi)).join('') + '</div></div>' +
     UNITS.map(u => {
       const n = u.L.filter(l => lesDone(D, l.id)).length, ls = u.L.filter(l => !f || l.r === f);
@@ -475,7 +475,7 @@ function vPlan(){
           '</tbody></table></details>';
       }).join('') + '</section>';
   }
-  return head('Kế hoạch học', has ? 'Lịch học từ ' + vnFull(D.plan.start) + ' đến ' + vnFull(ps.end) + '. Nhắc lúc ' + esc(D.plan.time) + '.' : 'Chọn ngày học, số bài mỗi ngày và giờ nhắc. Web xếp 50 bài vào lịch và nhắc bạn mỗi ngày.', false) +
+  return head('Kế hoạch học', has ? 'Lịch học từ ' + vnFull(D.plan.start) + ' đến ' + vnFull(ps.end) + '. Nhắc lúc ' + esc(D.plan.time) + '.' : 'Chọn ngày học, số bài mỗi ngày và giờ nhắc. Web xếp ' + LESSONS.length + ' bài vào lịch và nhắc bạn mỗi ngày.', false) +
     '<div class="pgrid">' + form + daily + '</div>' + (remind ? '<div style="margin-top:20px">' + remind + '</div>' : '') + (sch ? '<div style="margin-top:20px">' + sch + '</div>' : '');
 }
 

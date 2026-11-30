@@ -14,7 +14,7 @@ Cấu trúc bảng viết một lần trong [`tools/db_schema.py`](../tools/db_s
 | Nhóm | Bảng |
 |---|---|
 | Người dùng, phân quyền | `users` (hash + salt PBKDF2-SHA256, trạng thái khoá), `jobs` (ERP, PM, kế toán), `roles` (admin, manager, learner), `permissions` (13 quyền: base, grant, admin), `role_permissions` (ma trận phân quyền), `user_roles` |
-| Nội dung học | `units` (5), `lessons` (50: tình huống, mục tiêu, mẹo, bài nói, câu mẫu), `phrases` (300 cụm từ), `vocabulary` (300 từ có sẵn + từ riêng của nhóm), `dialogs` (65 hội thoại: 50 của bài, 15 hội thoại chủ đề theo nghề), `dialog_lessons` (hội thoại chủ đề ôn lại những bài nào), `dialog_speakers`, `dialog_lines` (643 câu thoại) |
+| Nội dung học | `units` (6), `lessons` (60: tình huống, mục tiêu, mẹo, bài nói, câu mẫu), `phrases` (360 cụm từ), `vocabulary` (360 từ có sẵn + từ riêng của nhóm), `dialogs` (78 hội thoại: 60 của bài, 18 hội thoại chủ đề theo nghề), `dialog_lessons` (hội thoại chủ đề ôn lại những bài nào), `dialog_speakers`, `dialog_lines` (784 câu thoại) |
 | Phát âm | `pronunciation_sounds` (31 âm), `sound_examples`, `ipa_dictionary` (phiên âm toPhonetics / CMU; dạng `verb` cho từ đọc khác khi là động từ) |
 | Kế hoạch, nhắc học | `study_plans` (ngày bắt đầu, số bài mỗi ngày, ngày ôn tập, giờ nhắc, số phút), `study_plan_days`, `plan_sessions` (lịch từng buổi, xếp bằng đúng hàm của web), `review_sessions` |
 | Tiến độ | `user_settings`, `lesson_progress` (4 phần mỗi bài), `known_vocabulary`, `listening_progress`, `speaking_progress` (0–3 sao; câu thoại có thêm `dialog_id`), `dialog_progress` (theo từng hội thoại), `daily_activity` (số hoạt động, số giây học), `practice_sessions`, `login_events` |

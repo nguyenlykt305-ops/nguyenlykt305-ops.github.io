@@ -7,7 +7,7 @@ from chung import *
 
 SIZES = [('điện thoại', 390, 844), ('điện thoại nhỏ', 360, 740), ('iPad dọc', 810, 1080), ('iPad ngang', 1080, 810), ('iPad Pro ngang', 1366, 1024),
          ('iPad chia đôi', 585, 820), ('iPad 1/3 màn hình', 375, 820), ('máy tính', 1280, 900)]
-PAGES = ['#hom-nay', '#bai-hoc', '#bai-u1-l01', '#bai-u2-l05-w', '#bai-u3-l05-d', '#bai-u4-l06-s', '#hoi-thoai', '#hoi-thoai-u3-c2', '#tu-vung', '#phat-am', '#luyen-nghe', '#luyen-noi', '#ke-hoach', '#bao-cao', '#ho-so', '#quan-ly']
+PAGES = ['#hom-nay', '#bai-hoc', '#bai-u1-l01', '#bai-u2-l05-w', '#bai-u3-l05-d', '#bai-u4-l06-s', '#hoi-thoai', '#hoi-thoai-u3-c2', '#bai-u6-l03-d', '#hoi-thoai-u6-c3', '#tu-vung', '#phat-am', '#luyen-nghe', '#luyen-noi', '#ke-hoach', '#bao-cao', '#ho-so', '#quan-ly']
 
 async def main():
     url = serve()

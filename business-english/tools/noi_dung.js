@@ -2,7 +2,7 @@
 //   const C = require('./noi_dung')();   ->  {UNITS, TOPIC_DIALOGS, SOUNDS, SOUND_GROUPS, ENDINGS, STRESS, LETTER_IPA, IPA, IPA_V, IPA_ACR, ipaOf, ipaWord, toks}
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
-const CONTENT = ['u1.js', 'u2.js', 'u3.js', 'u4.js', 'u5.js', 'hoi_thoai.js', 'sounds.js'];
+const CONTENT = ['u1.js', 'u2.js', 'u3.js', 'u4.js', 'u5.js', 'u6.js', 'hoi_thoai.js', 'sounds.js'];
 const rd = f => fs.readFileSync(path.join(ROOT, 'src', f), 'utf8');
 function dataJS(){ return 'const UNITS = [];\n' + CONTENT.map(f => rd('content/' + f)).join('\n'); }
 function load(opts){
