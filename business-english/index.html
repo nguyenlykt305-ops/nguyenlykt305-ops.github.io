@@ -3153,16 +3153,30 @@ const BADV = /\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jeste
 const VKEY = 'bizen-voice';
 let VPREF = ''; try { VPREF = localStorage.getItem(VKEY) || ''; } catch(e){}
 function setVoicePref(n){ VPREF = n || ''; try { if(VPREF) localStorage.setItem(VKEY, VPREF); else localStorage.removeItem(VKEY); } catch(e){} }
-/* v = 0 giọng chính; v = 1 giọng thứ hai cho vai A trong hội thoại (khác giọng chính nếu máy có) */
-function pickVoice(v){
+/* Giọng hỏng: Chrome trên macOS có lúc báo bắt đầu rồi kết thúc ngay mà không phát tiếng, hoặc không bắt đầu, hoặc báo lỗi.
+   Ghi lại 3 ngày trên máy này để lần sau dùng giọng khác trước; giọng hỏng vẫn được thử sau cùng. */
+const VBAD_KEY = 'bizen-voice-bad';
+let VBAD = {}; try { VBAD = JSON.parse(localStorage.getItem(VBAD_KEY) || '{}') || {}; } catch(e){ VBAD = {}; }
+const isBad = x => !!(x && VBAD[x.name] && Date.now() - VBAD[x.name] < 3 * 864e5);
+function setBad(n, on){ if(!n || !!VBAD[n] === !!on) return; if(on) VBAD[n] = Date.now(); else delete VBAD[n]; try { localStorage.setItem(VBAD_KEY, JSON.stringify(VBAD)); } catch(e){} }
+/* Các giọng sẽ thử theo thứ tự. v = 0 giọng chính; v = 1 giọng thứ hai cho vai A trong hội thoại (khác giọng chính nếu máy có) */
+function voiceCands(v){
   const en = VOICES.filter(x => /^en[-_]/i.test(x.lang) && !BADV.test(x.name + ' ' + (x.voiceURI || ''))), us = en.filter(x => /en[-_]US/i.test(x.lang));
   const mine = VPREF ? VOICES.find(x => x.name === VPREF) : null;
-  const pref = mine || us.find(x => /Samantha|Google US|Aria|Jenny|Ava|Allison|Natural|Zira/i.test(x.name)) || us.find(x => /Enhanced|Premium|Siri/i.test(x.name + ' ' + (x.voiceURI || ''))) || us[0] ||
-    en.find(x => /Daniel|Karen|Moira|Tessa|Serena|Kate|Google UK/i.test(x.name)) || en[0] || null;
-  if(v !== 1 || !pref) return pref;
-  const alt = us.find(x => x !== pref && /Alex|Fred|Guy|Davis|Tom|Aaron|Daniel|Male|Google UK English Male|Andrew|Brian|Christopher|Eric/i.test(x.name)) || us.find(x => x !== pref) || en.find(x => x !== pref);
-  return alt || pref;
+  const all = [mine, us.find(x => /Samantha|Google US|Aria|Jenny|Ava|Allison|Natural|Zira/i.test(x.name)), us.find(x => /Enhanced|Premium|Siri/i.test(x.name + ' ' + (x.voiceURI || ''))),
+    ...us.filter(x => x.localService !== false), ...us, en.find(x => /Daniel|Karen|Moira|Tessa|Serena|Kate|Google UK/i.test(x.name)), ...en].filter(Boolean);
+  let list = [...new Set(all)];
+  list = list.filter(x => !isBad(x)).concat(list.filter(isBad));
+  if(v === 1 && list.length > 1){
+    const p0 = list[0], ok = x => x !== p0 && !isBad(x);
+    const alt = list.find(x => ok(x) && /en[-_]US/i.test(x.lang) && /Alex|Fred|Guy|Davis|Tom|Aaron|Daniel|Male|Google UK English Male|Andrew|Brian|Christopher|Eric/i.test(x.name)) || list.find(x => ok(x) && /en[-_]US/i.test(x.lang)) || list.find(ok);
+    if(alt) list = [alt].concat(list.filter(x => x !== alt));
+  }
+  return list;
 }
+const pickVoice = v => voiceCands(v)[0] || null;
+/* Chrome trên máy Mac: kiểm tra câu kết thúc quá nhanh (giọng báo đọc xong mà không phát tiếng) */
+const MAC_CHROME = /Macintosh/.test(navigator.userAgent || '') && /Chrome\//.test(navigator.userAgent || '') && !(navigator.maxTouchPoints > 1);
 const canSay = () => !!((TTS && !TTS_OFF) || SS);
 const VNAME = ['airy', 'buttery', 'rounded'];
 let playTok = 0;
@@ -3171,8 +3185,8 @@ function markPl(k){
   document.querySelectorAll('.on[data-pl]').forEach(x => x.classList.remove('on'));
   if(k) document.querySelectorAll('[data-pl="' + (window.CSS && CSS.escape ? CSS.escape(k) : k) + '"]').forEach(x => x.classList.add('on'));
 }
-let ssCancelAt = 0;
-function ssCancel(force){ try { if(SS && (force || SS.speaking || SS.pending)){ SS.cancel(); ssCancelAt = Date.now(); } } catch(e){} }
+let ssCancelAt = 0, ssGen = 0;
+function ssCancel(force){ try { if(SS && (force || SS.speaking || SS.pending)){ ssGen++; SS.cancel(); ssCancelAt = Date.now(); } } catch(e){} }
 function stopSay(){
   playTok++;
   ssCancel(/iPad|iPhone|iPod/.test(navigator.userAgent || ''));
@@ -3215,25 +3229,35 @@ function kickAudio(){
 }
 function ssSay(text, v, rate){
   return new Promise(res => {
-    let done = false, started = false, tries = 0, wd1 = 0, wd2 = 0, cur = null, err = '', vname = '';
-    const fin = ok => { if(done) return; done = true; clearTimeout(wd1); clearTimeout(wd2); SS_LAST = {ok, started, err, voice:vname, tries, at:Date.now()}; res(ok); };
+    let done = false, wd1 = 0, wd2 = 0, cur = null, n = 0;
+    const log = [], expect = text.length / 14 * 1000 / rate;
+    const fin = ok => { if(done) return; done = true; clearTimeout(wd1); clearTimeout(wd2); cur = null; SS_LAST = {ok, log, voice:log.length ? log[log.length - 1].voice : '', at:Date.now()}; res(ok); };
+    /* giọng vừa thử không phát được: ghi lại rồi thử giọng kế tiếp (tối đa 3 lần) */
+    const next = vo => { if(vo) setBad(vo.name, true); n++; cur = null; clearTimeout(wd1); clearTimeout(wd2); if(n >= 3) return fin(false); ssCancel(true); setTimeout(go, 300); };
     const go = () => {
       if(done) return;
       try {
         if(!VOICES.length) loadV();
         try { if(SS.paused) SS.resume(); } catch(e){}
-        const u = new SpeechSynthesisUtterance(text), vo = pickVoice(v);
+        const vo = pickVoice(v), gen = ssGen, e1 = {voice:vo ? vo.name : '', r:''}, u = new SpeechSynthesisUtterance(text);
+        log.push(e1);
         if(vo){ u.voice = vo; u.lang = vo.lang; } else u.lang = 'en-US';
-        vname = vo ? vo.name : '';
         u.rate = rate; u.pitch = v === 1 && (!vo || vo === pickVoice(0)) ? 0.85 : 1; u.volume = 1;
-        u.onstart = () => { if(u !== cur) return; started = true; clearTimeout(wd1); };
-        u.onend = () => { if(u === cur) fin(true); };
-        u.onerror = e => { if(u !== cur) return; const c = e && e.error; err = c || 'error'; if(c === 'interrupted' || c === 'canceled') return fin(false); if(!started && tries < 1){ tries++; cur = null; clearTimeout(wd1); setTimeout(go, 250); } else fin(false); };
+        let t0 = 0;
+        u.onstart = () => { if(u !== cur) return; t0 = Date.now(); clearTimeout(wd1); };
+        u.onend = () => {
+          if(u !== cur) return;
+          if(gen !== ssGen){ e1.r = 'stopped'; return fin(false); }
+          const el = t0 ? Date.now() - t0 : 0;
+          if(MAC_CHROME && t0 && text.length >= 12 && el < Math.min(expect * 0.3, 1500)){ e1.r = 'quick:' + el; return next(vo); }
+          e1.r = 'ok'; if(vo) setBad(vo.name, false); fin(true);
+        };
+        u.onerror = ev => { if(u !== cur) return; const c = (ev && ev.error) || 'error'; e1.r = c; if(c === 'interrupted' || c === 'canceled' || gen !== ssGen) return fin(false); next(vo); };
         cur = u; ssU = u;
         SS.speak(u);
         clearTimeout(wd1); clearTimeout(wd2);
-        wd1 = setTimeout(() => { if(started || done) return; cur = null; err = 'no-start'; ssCancel(true); if(tries < 1){ tries++; setTimeout(go, 300); } else fin(false); }, 2500);
-        wd2 = setTimeout(() => { try { if(ssU === u) SS.cancel(); } catch(e){} fin(true); }, 6000 + text.length * 110);
+        wd1 = setTimeout(() => { if(t0 || done || u !== cur) return; e1.r = 'no-start'; next(vo); }, 2500);
+        wd2 = setTimeout(() => { if(u !== cur) return; try { SS.cancel(); } catch(e){} fin(true); }, 6000 + text.length * 110);
       } catch(e){ fin(false); }
     };
     let busy = false; try { busy = SS.speaking || SS.pending; } catch(e){}
@@ -3279,6 +3303,7 @@ function sayTip(){
   if(!enVoices().length) return (VOICES.length ? 'Máy chưa có giọng đọc tiếng Anh. ' : 'Trình duyệt chưa thấy giọng đọc nào trên máy. ') + voiceHelp();
   const ua = navigator.userAgent || '';
   if(/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'Kiểm tra âm lượng, tắt chế độ im lặng (nút gạt bên hông máy) rồi bấm lại.';
+  if(MAC_CHROME) return 'Trên Mac, thử mở trang bằng Safari (dùng giọng của macOS trực tiếp), hoặc tải thêm giọng English (US) ở System Settings › Accessibility › Spoken Content › System Voice › Manage Voices rồi mở lại Chrome.';
   return 'Kiểm tra âm lượng, loa hoặc tai nghe Bluetooth rồi bấm lại.';
 }
 const say = (t, k, v, slow) => sayList([{t, k, v, slow}]);
@@ -3628,14 +3653,18 @@ function soundPanel(){
   const T = S.ttsTest, claude = TTS && !TTS_OFF, vo = !claude && SS ? pickVoice(0) : null, n = enVoices().length;
   const voice = claude ? 'giọng đọc của Claude' : !SS ? 'không có' : vo ? esc(vo.name) + ' (' + esc(vo.lang) + (vo.localService === false ? ', cần mạng' : '') + ')' : 'giọng mặc định của máy';
   const L = SS_LAST, opts = claude || !SS ? [] : enVoices().slice().sort((a, b) => (b.localService !== false) - (a.localService !== false) || a.name.localeCompare(b.name));
-  const why = !L || L.ok ? '' : L.err === 'no-start' ? 'trình duyệt nhận lệnh nhưng không bắt đầu đọc' : L.err ? 'trình duyệt báo lỗi "' + esc(L.err) + '"' : 'không đọc được';
+  const rWord = r => r === 'ok' ? 'đọc được' : /^quick:/.test(r) ? 'báo đọc xong sau ' + (+r.slice(6) / 1000).toFixed(2).replace('.', ',') + ' giây mà không phát tiếng' : r === 'no-start' ? 'không bắt đầu đọc' : r === 'stopped' ? 'bị dừng' : 'lỗi "' + esc(r) + '"';
+  const tried = L && L.log ? L.log.filter(x => x.r && x.r !== 'ok').map(x => esc(x.voice || 'giọng mặc định') + ': ' + rWord(x.r)) : [];
+  const why = tried.length ? tried.join('; ') : '';
+  const bad = Object.keys(VBAD).filter(k => isBad({name:k}));
   return '<section class="panel" id="am-thanh"><h2>' + I.spk + 'Âm thanh trên máy này</h2>' +
     '<p class="muted">Giọng đọc đang dùng: <b>' + voice + '</b>' + (claude || !SS ? '' : ' · ' + n + ' giọng tiếng Anh trên máy') + '</p>' +
     (opts.length ? '<label class="fld" for="tts-v" style="margin-top:10px">Chọn giọng đọc (lưu riêng máy này)<select id="tts-v"><option value="">Tự chọn giọng phù hợp</option>' +
-      opts.map(x => '<option value="' + esc(x.name) + '"' + (x.name === VPREF ? ' selected' : '') + '>' + esc(x.name) + ' · ' + esc(x.lang) + (x.localService === false ? ' · cần mạng' : '') + '</option>').join('') + '</select></label>' : '') +
+      opts.map(x => '<option value="' + esc(x.name) + '"' + (x.name === VPREF ? ' selected' : '') + '>' + esc(x.name) + ' · ' + esc(x.lang) + (x.localService === false ? ' · cần mạng' : '') + (isBad(x) ? ' · không phát được' : '') + '</option>').join('') + '</select></label>' : '') +
     '<div class="row" style="margin-top:10px">' + (canSay() ? '<button type="button" class="btn pri" data-act="tts-test" data-pl="tts-test">' + I.play + 'Phát thử</button>' : '') + '</div>' +
-    (T ? '<p class="' + (T.ok ? 'okt' : 'warn') + '" role="status" style="margin-top:12px">' + (T.ok ? 'Máy đã đọc xong câu thử' + (L && L.voice ? ' bằng giọng ' + esc(L.voice) : '') + '. Nếu vẫn không nghe thấy: tăng âm lượng, kiểm tra loa đang chọn trong cài đặt âm thanh của máy, tab Chrome không bị tắt tiếng (biểu tượng loa gạch chéo trên tab), tai nghe Bluetooth.' :
-      'Máy chưa phát được' + (why ? ': ' + why + (L && L.voice ? ' (giọng ' + esc(L.voice) + ')' : '') : '') + '. ' + (opts.length > 1 ? 'Thử chọn giọng khác ở ô trên rồi bấm Phát thử. ' : '') + esc(sayTip())) + '</p>' : '') +
+    (T ? '<p class="' + (T.ok ? 'okt' : 'warn') + '" role="status" style="margin-top:12px">' + (T.ok ? 'Máy đã đọc xong câu thử' + (L && L.voice ? ' bằng giọng ' + esc(L.voice) : '') + (why ? ' (đã bỏ qua ' + why + ')' : '') + '. Nếu vẫn không nghe thấy: tăng âm lượng, kiểm tra loa đang chọn trong cài đặt âm thanh của máy, tab Chrome không bị tắt tiếng (biểu tượng loa gạch chéo trên tab), tai nghe Bluetooth.' :
+      'Máy chưa phát được' + (why ? ': ' + why : '') + '. ' + (opts.length > 1 ? 'Thử chọn giọng khác ở ô trên rồi bấm Phát thử. ' : '') + esc(sayTip())) + '</p>' : '') +
+    (bad.length ? '<p class="muted sm2" style="margin-top:8px">Giọng không phát được trên máy này, web tạm không dùng trong 3 ngày: ' + bad.map(esc).join(', ') + ' · <button type="button" class="linkb" data-act="tts-unbad">Thử lại các giọng này</button></p>' : '') +
     (!canSay() || IN_APP ? '<p class="warn" style="margin-top:12px">' + esc(sayTip()) + '</p>' : '') +
     (voiceHelp() ? '<p class="muted sm2" style="margin-top:10px">Muốn giọng rõ hơn hoặc máy chưa có giọng tiếng Anh: ' + esc(voiceHelp().replace(/^Thêm giọng tiếng Anh: /, '')) + '</p>' : '') + '</section>';
 }
@@ -4433,6 +4462,7 @@ async function importData(o){
 /* ---------- Hành động ---------- */
 const ACT = {};
 ACT.say = a => { const k = a.dataset.pl; let live = true; try { live = !SS || SS.speaking || (TTS && !TTS_OFF); } catch(e){} if(S.plKey && S.plKey === k && live){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0, a.dataset.slow === '1'); act(); };
+ACT['tts-unbad'] = () => { Object.keys(VBAD).forEach(k => setBad(k, false)); S.ttsTest = null; render(); };
 ACT['tts-test'] = async () => { const r = await say('Hello. This is a sound test for Business English.', 'tts-test'); if(r === null) return; S.ttsTest = {ok:!!r, at:Date.now()}; render(); };
 ACT.tog = a => { const k = a.dataset.k; D[k] = D[k] ? 0 : 1; save(); render(); };
 ACT.tab = a => { stopSay(); if(REC) recStop(); S.role = null; S.res = null; history.replaceState(null, '', '#bai-' + S.les + '-' + a.dataset.k); S.tab = a.dataset.k; render(); window.scrollTo(0, Math.min(window.scrollY, ($('.tabs') || {offsetTop:0}).offsetTop - 70)); };
