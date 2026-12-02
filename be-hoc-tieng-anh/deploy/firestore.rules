@@ -1,0 +1,16 @@
+rules_version = '2';
+// Bé học tiếng Anh: dán toàn bộ nội dung này vào Firebase › Firestore Database › Rules, rồi bấm Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Dữ liệu của gia đình (tài khoản, tiến độ, từ riêng, lịch sử đăng nhập) nằm dưới mã gia đình bí mật 32 ký tự.
+    match /fam/{fam}/{col}/{id} {
+      allow read, write: if request.auth != null && fam.size() >= 24
+        && col in ['behoc_users', 'behoc_progress', 'behoc_words', 'behoc_logins'];
+    }
+    // Hộp chìa khoá: chỉ đọc được đúng một hộp khi biết mã hộp (tính từ tên đăng nhập + mật khẩu).
+    // Không cho liệt kê các hộp.
+    match /cap/{cap} {
+      allow get, write: if request.auth != null && cap.size() >= 40;
+    }
+  }
+}

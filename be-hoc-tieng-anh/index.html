@@ -451,6 +451,7 @@ input[type=file]{font:inherit;font-size:15px;color:var(--ink);margin-top:4px;max
 .warn a{color:inherit;font-weight:800}
 .steps{margin:6px 0 12px;padding-left:22px;display:grid;gap:5px;line-height:1.45}
 .det.move{margin-top:14px}.det.move .muted{margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle;background:#16a34a}.dot.off{background:#d97706}
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 :root[data-theme=dark] .warn{background:#33290b;border-color:#7a5f14;color:#ffe08a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .warn{background:#33290b;border-color:#7a5f14;color:#ffe08a}}
@@ -486,6 +487,7 @@ input[type=file]{font:inherit;font-size:15px;color:var(--ink);margin-top:4px;max
 <div id="ov" class="ov" hidden role="dialog" aria-modal="true" aria-label="Thẻ từ"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
+const FIREBASE_CONFIG = null;
 /* Nội dung bài học. Mỗi từ: [tiếng Anh, nghĩa tiếng Việt, hình, câu ví dụ, nghĩa câu ví dụ].
    Hình: emoji; "#xxxxxx" là ô màu; chữ số là số đếm. */
 const TOPICS = [
@@ -1865,18 +1867,41 @@ const Store = {
     return Object.keys(out).map(id => ({id, data:out[id]}));
   },
   async get(c, id){
+    if(this.mode === 'fb' && FB.db){
+      try { const s = await withTO(FB.D.getDoc(fref(c, id)), 8000); const v = s.exists() ? clone(s.data()) : null; if(v) this.lset(c, id, v); else this.ldel(c, id); return v; }
+      catch(e){ fbWarn(e); }
+    }
     if(this.mode === 'cloud'){ try { const s = await retry(() => this.db.collection(c).doc(id).get()); return s.exists ? clone(s.data()) : null; } catch(e){ this.fallback(e); } }
     return this.lget(c, id);
   },
   async set(c, id, o){
+    if(this.mode === 'fb' && FB.db){
+      this.lset(c, id, o);
+      try { await withTO(FB.D.setDoc(fref(c, id), clone(o)), 6000); } catch(e){ fbWarn(e); }   // mất mạng: Firebase tự gửi lại khi có mạng
+      return;
+    }
     if(this.mode === 'cloud'){ try { await retry(() => this.db.collection(c).doc(id).set(o)); return; } catch(e){ this.fallback(e); } }
     this.lset(c, id, o);
   },
   async del(c, id){
+    if(this.mode === 'fb' && FB.db){
+      this.ldel(c, id);
+      try { await withTO(FB.D.deleteDoc(fref(c, id)), 6000); } catch(e){ fbWarn(e); }
+      return;
+    }
     if(this.mode === 'cloud'){ try { await retry(() => this.db.collection(c).doc(id).delete()); return; } catch(e){ this.fallback(e); } }
     this.ldel(c, id);
   },
   async list(c){
+    if(this.mode === 'fb' && FB.db){
+      try {
+        const snap = await withTO(FB.D.getDocs(fcol(c)), 8000), out = snap.docs.map(d => ({id:String(d.id), data:clone(d.data())}));
+        const ids = new Set(out.map(x => x.id));
+        this.llist(c).forEach(x => { if(!ids.has(x.id)) this.ldel(c, x.id); });
+        out.forEach(x => this.lset(c, x.id, x.data));
+        return out;
+      } catch(e){ fbWarn(e); }
+    }
     if(this.mode === 'cloud'){
       try {
         const snap = await retry(() => this.db.collection(c).get());
@@ -1900,6 +1925,102 @@ const Store = {
     const n = document.getElementById('notice'); if(n){ n.textContent = S.notice; n.hidden = false; }
   }
 };
+/* ---------- Đồng bộ nhiều máy (bản GitHub Pages, khi có cấu hình Firebase) ----------
+   Dữ liệu của gia đình nằm ở fam/<mã gia đình>/<bảng>/<mã>. Mã gia đình là chuỗi ngẫu nhiên 32 ký tự, không hiện trong trang.
+   Máy mới lấy mã gia đình từ "hộp chìa khoá" cap/<mã hộp>: mã hộp và khoá giải mã đều tính từ tên đăng nhập + mật khẩu,
+   nên chỉ ai đăng nhập đúng mới mở được. Mỗi tài khoản có một hộp, ghi khi tạo tài khoản, đổi mật khẩu hoặc đăng nhập. */
+const FB_CFG = typeof FIREBASE_CONFIG === 'object' && FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId ? FIREBASE_CONFIG : null;
+const FB = {fam:null, db:null, A:null, D:null, err:'', warned:false};
+const FAMK = 'behoc2:fam';
+const famGet = () => { try { return localStorage.getItem(FAMK) || null; } catch(e){ return null; } };
+const famSet = v => { try { if(v) localStorage.setItem(FAMK, v); else localStorage.removeItem(FAMK); } catch(e){} };
+const fref = (c, id) => FB.D.doc(FB.db, 'fam', FB.fam, c, id);
+const fcol = c => FB.D.collection(FB.db, 'fam', FB.fam, c);
+function withTO(p, ms){ let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(Object.assign(new Error('timeout'), {code:'timeout'})), ms); })]).finally(() => clearTimeout(t)); }
+function fbWarn(e){
+  FB.err = (e && e.code) || 'error';
+  if(FB.warned) return; FB.warned = true;
+  S.notice = 'Chưa kết nối được dữ liệu chung, đang dùng dữ liệu trên máy này. Có mạng lại thì tải lại trang.';
+  const n = document.getElementById('notice'); if(n){ n.textContent = S.notice; n.hidden = false; }
+}
+const fbMsg = () => FB.err === 'auth/operation-not-allowed' || FB.err === 'auth/admin-restricted-operation' ? 'Firebase chưa bật đăng nhập ẩn danh (Authentication › Sign-in method › Anonymous).'
+  : FB.err === 'permission-denied' ? 'Firebase từ chối: kiểm tra lại quy tắc bảo mật (Firestore › Rules).'
+  : FB.err === 'sdk' ? 'Chưa tải được thư viện Firebase. Kiểm tra mạng rồi thử lại.' : 'Chưa kết nối được Firebase. Kiểm tra mạng rồi thử lại.';
+function fbSdk(){
+  return new Promise(res => {
+    if(window.FBSDK || window.FBSDK_ERR) return res(window.FBSDK || null);
+    addEventListener('fbsdk', () => res(window.FBSDK || null), {once:true});
+    setTimeout(() => res(window.FBSDK || null), 15000);
+  });
+}
+async function fbConnect(){
+  if(FB.db) return true;
+  if(!FB_CFG) return false;
+  const sdk = await fbSdk(); if(!sdk){ FB.err = 'sdk'; return false; }
+  try {
+    FB.A = sdk.auth; FB.D = sdk.fs;
+    const app = FB.app || (FB.app = sdk.app.initializeApp(FB_CFG, 'behoc'));
+    const auth = FB.A.getAuth(app);
+    const user = await withTO(new Promise(res => { let off = null, done = false; off = FB.A.onAuthStateChanged(auth, u => { if(done) return; done = true; if(off) off(); res(u); }); if(done && off) off(); }), 8000).catch(() => null);
+    if(!user) await withTO(FB.A.signInAnonymously(auth), 10000);
+    try { FB.db = FB.D.initializeFirestore(app, {ignoreUndefinedProperties:true, localCache:FB.D.persistentLocalCache({tabManager:FB.D.persistentMultipleTabManager()})}); }
+    catch(e){ FB.db = FB.D.getFirestore(app); }
+    FB.err = ''; return true;
+  } catch(e){ FB.err = (e && e.code) || 'connect'; FB.db = null; return false; }
+}
+const b64u = a => b64(a).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function capKeys(u, p){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(normU(u) + '\n' + String(p).normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', salt:new TextEncoder().encode('be-hoc-tieng-anh/hop-chia-khoa/v1'), iterations:150000, hash:'SHA-256'}, base, 512));
+  return {id:b64u(bits.slice(0, 32)), key:await crypto.subtle.importKey('raw', bits.slice(32), 'AES-GCM', false, ['encrypt', 'decrypt'])};
+}
+async function capWrite(u, p){
+  if(!FB.db || !FB.fam) return null;
+  try {
+    const {id, key} = await capKeys(u, p), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(FB.fam)));
+    await withTO(FB.D.setDoc(FB.D.doc(FB.db, 'cap', id), {v:1, iv:b64(iv), ct:b64(ct), t:Date.now()}), 6000);
+    return id;
+  } catch(e){ fbWarn(e); return null; }
+}
+// null: chưa có hộp; undefined: không đọc được (mất mạng, bị từ chối)
+async function capRead(u, p){
+  const {id, key} = await capKeys(u, p);
+  let s; try { s = await withTO(FB.D.getDoc(FB.D.doc(FB.db, 'cap', id)), 8000); } catch(e){ FB.err = (e && e.code) || 'error'; return undefined; }
+  if(!s.exists()) return null;
+  try { const d = s.data(), pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(d.iv)}, key, unb64(d.ct)); return {fam:new TextDecoder().decode(pt), id}; }
+  catch(e){ return null; }
+}
+async function capDel(id){ if(id && FB.db) try { await withTO(FB.D.deleteDoc(FB.D.doc(FB.db, 'cap', id)), 6000); } catch(e){} }
+// Hộp chìa khoá của tài khoản phải khớp mật khẩu hiện tại: ghi hộp mới, xoá hộp cũ
+async function capSync(acc, p){
+  if(Store.mode !== 'fb' || !FB.db || !acc) return;
+  const id = (await capKeys(acc.u, p)).id;
+  if(acc.cap === id) return;
+  if(acc.cap) capDel(acc.cap);
+  if(await capWrite(acc.u, p)){ acc.cap = id; await Store.set(T.users, acc.u, acc); if(S.acc && S.acc.u === acc.u) S.acc.cap = id; }
+}
+// Nối máy này vào dữ liệu chung; tài khoản, từ riêng chỉ có trên máy này được gộp lên
+async function fbJoin(fam){
+  const mine = {}; [T.users, T.prog, T.words, T.logins].forEach(c => { mine[c] = Store.llist(c); });
+  FB.fam = fam; famSet(fam); Store.mode = 'fb';
+  const remote = new Set((await Store.list(T.users)).map(x => x.id)), rw = new Set((await Store.list(T.words)).map(x => x.id));
+  for(const x of mine[T.users]){
+    if(remote.has(x.id) || !x.data || !x.data.hash) continue;
+    await Store.set(T.users, x.id, x.data);
+    const pr = mine[T.prog].find(y => y.id === x.id); if(pr) await Store.set(T.prog, x.id, pr.data);
+  }
+  for(const x of mine[T.words]) if(!rw.has(x.id)) await Store.set(T.words, x.id, x.data);
+  for(const x of mine[T.logins]) await Store.set(T.logins, x.id, x.data);
+  const ws = await Store.list(T.words);
+  S.words = ws.map(x => x.data).filter(w => w && w.id && w.en).sort((a, b) => (a.at || 0) - (b.at || 0)); rebuild();
+  S.fresh = false; S.adm = null;
+}
+async function fbStatus(){
+  if(!FB.fam) return null;
+  const us = (await Store.list(T.users)).map(x => x.data).filter(a => a && a.u);
+  return {n:us.length, nocap:us.filter(a => !a.cap).map(a => a.name)};
+}
 const WQ = {};
 function persist(c, id, obj, delay){
   const name = c + '/' + id, q = WQ[name] || (WQ[name] = {c, id, t:null, busy:false, next:null});
@@ -2609,6 +2730,7 @@ function vLogin(){
     (Store.owner ? '<details class="det"><summary>Quên mật khẩu? Chủ trang đặt lại tại đây</summary><form class="kform" data-form="owner-reset" novalidate>' + uField('or-u', '', 'off') + pwField('or-p', 'p', 'Mật khẩu mới', 'new-password') + '<p class="err" role="alert"></p><button type="submit" class="btn">Đặt lại mật khẩu</button></form></details>' : ''));
 }
 function moveNote(){
+  if(FB_CFG && !IN_CLAUDE) return FB.fam ? '' : '<p class="muted note2">Đã dùng ở máy khác? Đăng nhập bằng đúng tài khoản đó, máy này tự lấy tài khoản và tiến độ chung.</p>';
   if(Store.mode !== 'local') return '';
   if(IN_CLAUDE) return '<p class="warn">Chưa kết nối được dữ liệu chung trên Claude, nên máy này chỉ thấy tài khoản lưu trên chính máy này. Tải lại trang; nếu vẫn vậy, hãy mở trên máy tính hoặc dùng <a href="' + PAGES_URL + '" target="_blank" rel="noopener">bản GitHub</a>.</p>';
   return '<details class="det move"' + (S.fresh ? ' open' : '') + '><summary>Đăng nhập ở máy khác được, máy này báo sai?</summary>' +
@@ -2647,6 +2769,20 @@ async function loadAdmin(){
   if(['quan-ly', 'bao-cao'].includes(S.view)) render();
 }
 const EV = {in:'Đăng nhập', out:'Đăng xuất', fail:'Nhập sai mật khẩu'};
+function syncPanel(users){
+  if(IN_CLAUDE) return '';
+  let b;
+  if(!FB_CFG) b = '<p class="muted">Bản này đang lưu riêng trên từng máy. Để mọi điện thoại, iPad, máy tính dùng chung tài khoản và tiến độ, cần nối cơ sở dữ liệu Firebase (miễn phí): làm theo hướng dẫn trong <a href="https://github.com/nguyenlykt305-ops/nguyenlykt305-ops.github.io/blob/main/be-hoc-tieng-anh/deploy/HUONG-DAN-FIREBASE.md" target="_blank" rel="noopener">HUONG-DAN-FIREBASE</a>. Trong lúc chờ, chuyển tài khoản bằng file sao lưu bên dưới.</p>';
+  else if(!FB.fam) b = '<p class="muted">Chưa bật. Bật đồng bộ thì tài khoản tạo ở máy nào cũng đăng nhập được ở mọi máy (điện thoại, iPad, máy tính), tiến độ của bé tự cộng chung. Tài khoản đang có trên máy này được đưa lên dữ liệu chung.</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="fb-on">Bật đồng bộ</button></div>';
+  else {
+    const nocap = users.filter(a => !a.cap).map(a => '<b>' + esc(a.name) + '</b>');
+    b = '<p><span class="dot ' + (FB.db ? 'ok' : 'off') + '"></span><b>' + (FB.db ? 'Đang đồng bộ' : 'Chưa kết nối được, đang dùng dữ liệu trên máy') + '</b> · ' + users.length + ' tài khoản dùng chung.</p>' +
+      '<p class="muted">Ở máy mới: mở trang, đăng nhập bằng tài khoản của mình là xong. Tạo, xoá, đổi mật khẩu ở máy nào cũng áp dụng cho mọi máy.</p>' +
+      (nocap.length ? '<p class="muted">' + nocap.join(', ') + ' chưa từng đăng nhập từ khi bật đồng bộ, nên ở máy mới cần đăng nhập tài khoản bố mẹ trước (hoặc đặt lại mật khẩu cho bé ở đây).</p>' : '') +
+      '<div class="row" style="margin-top:10px"><button type="button" class="btn ghost sm" data-act="fb-off">Ngừng đồng bộ trên máy này</button></div>';
+  }
+  return '<section class="panel" style="margin-top:20px" id="dong-bo"><h2>Đồng bộ nhiều máy</h2>' + b + '</section>';
+}
 function vConsole(){
   if(!isParent()) return head('Quản lý', 'Chỉ tài khoản quản lý (bố mẹ hoặc cô giáo) mới vào được mục này.', false);
   const A = S.adm;
@@ -2671,7 +2807,7 @@ function vConsole(){
     (S.old.length ? '<section class="panel" style="margin-top:20px"><h2>Hồ sơ từ bản trước</h2><p class="muted">Bản trước lưu hồ sơ bé không có mật khẩu. Đặt tên đăng nhập và mật khẩu để chuyển sang tài khoản mới, giữ nguyên tiến độ.</p>' +
       S.old.map(k => '<form class="oldc" data-form="old-conv" novalidate><input type="hidden" name="key" value="' + esc(k.key) + '"><span class="who"><span class="kav2 emo" aria-hidden="true">' + esc(k.av) + '</span><b>' + esc(k.name) + '</b></span>' +
         '<label class="fld">Tên đăng nhập<input name="u" spellcheck="false" maxlength="20" autocomplete="off" value="' + esc(k.name) + '"></label><label class="fld">Mật khẩu<input name="p" type="password" maxlength="40" autocomplete="new-password"></label><button type="submit" class="btn pri sm">Chuyển</button><p class="err" role="alert"></p></form>').join('') + '</section>' : '') +
-    '<div class="pgrid" style="margin-top:20px"><section class="panel"><h2>Từ của nhà mình</h2><p class="muted">' + S.words.length + ' từ, các bé đều thấy.</p><a class="btn" href="#chu-de-nha-minh" style="margin-top:10px">Thêm hoặc sửa từ</a></section>' +
+    syncPanel(A.users) + '<div class="pgrid" style="margin-top:20px"><section class="panel"><h2>Từ của nhà mình</h2><p class="muted">' + S.words.length + ' từ, các bé đều thấy.</p><a class="btn" href="#chu-de-nha-minh" style="margin-top:10px">Thêm hoặc sửa từ</a></section>' +
     '<section class="panel"><h2>Sao lưu và khôi phục</h2><p class="muted">Gồm tài khoản, tiến độ của các bé, từ riêng và lịch sử đăng nhập. File này cũng dùng để đưa dữ liệu vào bảng (thư mục db).' + (Store.mode === 'local' ? ' Bản này lưu trên từng máy: muốn dùng tài khoản ở máy khác, tải file này rồi khôi phục trên máy kia.' : '') + '</p><div class="row" style="margin-top:10px"><button type="button" class="btn pri" data-act="bk-save">Tải file sao lưu</button><button type="button" class="btn" data-act="bk-copy">Sao chép dữ liệu</button></div>' +
       '<label class="fld" for="bk-file" style="margin-top:12px">Khôi phục từ file sao lưu<input type="file" id="bk-file" accept=".json,application/json"></label></section></div>';
 }
@@ -2762,18 +2898,29 @@ FORM.login = async f => {
   const u = normU(f.u.value), p = f.p.value;
   if(!u || !p) return ferr(f, 'Hãy nhập tên đăng nhập và mật khẩu.');
   busy(f, true); ferr(f, '');
-  const acc = await Store.get(T.users, u), ok = await pwCheck(p, acc);
+  let acc = await Store.get(T.users, u), ok = await pwCheck(p, acc);
+  // Máy chưa nối dữ liệu chung (hoặc chưa có tài khoản này): thử mở hộp chìa khoá của tài khoản
+  if((!ok || !FB.fam) && FB_CFG && !IN_CLAUDE && await fbConnect()){
+    const found = await capRead(u, p);
+    if(found){
+      if(found.fam !== FB.fam) await fbJoin(found.fam); else Store.mode = 'fb';
+      acc = await Store.get(T.users, u); ok = await pwCheck(p, acc);
+      if(ok && !acc.cap){ acc.cap = found.id; }
+    }
+  }
   busy(f, false);
   if(!ok){
     if(acc) logEv(u, 'fail');
     if(++S.fail >= 5){ S.fail = 0; S.lockUntil = Date.now() + 30000; return ferr(f, 'Sai nhiều lần, chờ 30 giây rồi thử lại.'); }
     const here = Store.mode === 'local';
+    if(!acc && FB_CFG) return ferr(f, FB.fam && FB.db ? 'Chưa có tài khoản “' + u + '”. Kiểm tra lại tên đăng nhập.' : !FB.db && FB.err ? 'Máy này chưa có tài khoản “' + u + '”, và chưa kết nối được dữ liệu chung: ' + fbMsg()
+      : 'Máy này chưa có tài khoản “' + u + '”. Nếu tài khoản tạo ở máy khác: bố mẹ bật đồng bộ ở máy đó (Quản lý › Đồng bộ nhiều máy), rồi đăng nhập ở máy này bằng tài khoản bố mẹ một lần.');
     if(!acc) return ferr(f, here ? 'Máy này chưa có tài khoản “' + u + '”. Tài khoản tạo ở máy khác phải chuyển sang máy này (xem hướng dẫn bên dưới).' : 'Chưa có tài khoản “' + u + '”. Kiểm tra lại tên đăng nhập.');
     if(here && isSys(acc) && p !== ADMIN_PW && await pwCheck(ADMIN_PW, acc)) return ferr(f, 'Mật khẩu chưa đúng. Trên máy này admin vẫn dùng mật khẩu mặc định: mật khẩu đổi ở máy khác không tự chuyển sang máy này.');
-    return ferr(f, 'Mật khẩu chưa đúng.' + (here ? ' Nếu đã đổi mật khẩu ở máy khác thì máy này vẫn giữ mật khẩu cũ.' : ''));
+    return ferr(f, 'Mật khẩu chưa đúng.' + (here && !FB_CFG ? ' Nếu đã đổi mật khẩu ở máy khác thì máy này vẫn giữ mật khẩu cũ.' : ''));
   }
   S.fail = 0; acc.last = Date.now(); acc.logins = (acc.logins || 0) + 1;
-  await enter(acc, p); saveAcc(); logEv(u, 'in');
+  await enter(acc, p); saveAcc(); logEv(u, 'in'); capSync(S.acc, p).catch(() => {});
   toast('Chào ' + acc.name + '!' + (S.defPw ? ' Nhớ đổi mật khẩu mặc định nhé.' : '')); go(S.defPw ? 'ho-so' : 'hom-nay');
 };
 FORM.first = async f => {
@@ -2804,7 +2951,8 @@ FORM['acc-new'] = async f => {
   const e = pwRules(p); if(e) return ferr(f, e);
   busy(f, true);
   if(await Store.get(T.users, u)){ busy(f, false); return ferr(f, 'Tên đăng nhập ' + name + ' đã có người dùng.'); }
-  await makeAccount({name, u, p, role, av:avOf(f)});
+  const acc = await makeAccount({name, u, p, role, av:avOf(f)});
+  await capSync(acc, p);
   busy(f, false); f.reset(); S.adm = null; toast('Đã tạo tài khoản ' + name + '.'); render();
 };
 FORM['me-edit'] = f => {
@@ -2814,7 +2962,7 @@ FORM['pw-change'] = async f => {
   const o = f.o.value, n = f.n.value;
   if(!(await pwCheck(o, S.acc))) return ferr(f, 'Mật khẩu hiện tại chưa đúng.');
   const e = pwRules(n); if(e) return ferr(f, e);
-  Object.assign(S.acc, await pwHash(n)); S.defPw = isSys(S.acc) && n === ADMIN_PW; saveAcc(); f.reset(); ferr(f, ''); toast('Đã đổi mật khẩu.'); render();
+  Object.assign(S.acc, await pwHash(n)); S.defPw = isSys(S.acc) && n === ADMIN_PW; saveAcc(); await capSync(S.acc, n); f.reset(); ferr(f, ''); toast('Đã đổi mật khẩu.'); render();
 };
 FORM['old-conv'] = async f => {
   if(!isParent()) return;
@@ -2886,6 +3034,28 @@ const ACT = {};
 ACT.say = a => { const k = a.dataset.pl; let live = true; try { live = !SS || SS.speaking || (TTS && !TTS_OFF); } catch(e){} if(S.plKey && S.plKey === k && live){ stopSay(); return; } say(a.dataset.t, k, +a.dataset.v || 0); act(); };
 ACT.tog = a => { const k = a.dataset.k; D[k] = D[k] ? 0 : 1; save(); render(); };
 ACT.open = a => { const id = a.dataset.w, list = S.ctx.includes(id) ? S.ctx.slice() : [id]; S.fc = {list, i:list.indexOf(id)}; S.res = null; renderOv(); say(WMAP[id].en, 'f' + id); act(); };
+ACT['fb-on'] = async () => {
+  if(!isParent() || !FB_CFG) return;
+  const p = await ask({title:'Bật đồng bộ nhiều máy', text:'Nhập mật khẩu của tài khoản ' + S.acc.name + ' để xác nhận. Ở máy khác, đăng nhập bằng tài khoản này là máy đó tự nối vào.', input:'Mật khẩu', pw:1, ok:'Bật đồng bộ'});
+  if(!p) return;
+  if(!(await pwCheck(p, S.acc))) return toast('Mật khẩu chưa đúng.');
+  toast('Đang kết nối…');
+  if(!(await fbConnect())) return toast(fbMsg());
+  await flushAll();
+  const found = await capRead(S.acc.u, p);   // đã bật ở máy khác thì nối vào đó, không tạo dữ liệu chung thứ hai
+  if(found === undefined) return toast(fbMsg());
+  await fbJoin(found ? found.fam : b64u(crypto.getRandomValues(new Uint8Array(24))));
+  const me = await Store.get(T.users, S.acc.u); if(me) Object.assign(S.acc, me);
+  await capSync(S.acc, p);
+  if(FB.err === 'permission-denied'){ famSet(null); FB.fam = null; Store.mode = 'local'; return toast(fbMsg()); }
+  S.adm = null; render();
+  toast(found ? 'Đã nối máy này với dữ liệu chung.' : 'Đã bật đồng bộ. Ở máy khác, đăng nhập bằng tài khoản ' + S.acc.name + ' là xong.');
+};
+ACT['fb-off'] = async () => {
+  if(!isParent()) return;
+  if(!(await ask({title:'Ngừng đồng bộ trên máy này?', text:'Máy này giữ bản sao hiện tại và lưu riêng từ đây. Các máy khác vẫn đồng bộ với nhau. Muốn nối lại, đăng nhập lại bằng tài khoản bố mẹ.', ok:'Ngừng đồng bộ'}))) return;
+  await flushAll(); famSet(null); FB.fam = null; Store.mode = 'local'; S.adm = null; render(); toast('Máy này đã ngừng đồng bộ.');
+};
 ACT['mic-retry'] = () => { DICT_OFF = false; DICT_WHY = ''; render(); };
 ACT['copy-url'] = a => {
   const u = a.dataset.u, ok = () => toast('Đã chép đường dẫn. Mở Safari, chạm vào thanh địa chỉ và dán nhé.');
@@ -2957,7 +3127,7 @@ ACT['adm-reset'] = async a => {
   if(!p) return;
   Object.assign(acc, await pwHash(p));
   if(u === S.acc.u){ Object.assign(S.acc, {salt:acc.salt, hash:acc.hash, it:acc.it}); S.defPw = isSys(acc) && p === ADMIN_PW; }
-  await Store.set(T.users, u, acc); toast('Đã đặt lại mật khẩu cho ' + acc.name + '.');
+  await Store.set(T.users, u, acc); await capSync(acc, p); toast('Đã đặt lại mật khẩu cho ' + acc.name + '.'); S.adm = null; render();
 };
 ACT['adm-del'] = async a => {
   if(!isParent()) return;
@@ -2965,7 +3135,7 @@ ACT['adm-del'] = async a => {
   const acc = S.adm && S.adm.users.find(x => x.u === u); if(!acc) return;
   if(isSys(acc)) return toast('Tài khoản admin là tài khoản hệ thống, không xóa được.');
   if(!(await ask({title:'Xóa tài khoản ' + acc.name + '?', text:'Tài khoản và toàn bộ tiến độ của ' + acc.name + ' sẽ bị xóa, không lấy lại được nếu chưa sao lưu.', ok:'Xóa tài khoản', danger:1}))) return;
-  await Store.del(T.users, u); await Store.del(T.prog, u);
+  await Store.del(T.users, u); await Store.del(T.prog, u); capDel(acc.cap);
   if(S.rep && S.rep.u === u){ S.rep = null; S.repD = null; }
   S.adm = null; toast('Đã xóa tài khoản ' + acc.name + '.'); render();
 };
@@ -3030,6 +3200,10 @@ window.addEventListener('hashchange', () => {
     });
   }
   await Store.init();
+  if(!IN_CLAUDE && FB_CFG && (FB.fam = famGet())){
+    Store.mode = 'fb';
+    if(!(await withTO(fbConnect(), 12000).catch(() => false))){ fbWarn({code:FB.err || 'connect'}); fbConnect().then(ok => { if(ok){ FB.warned = false; } }); }
+  }
   const [us, ws] = await Promise.all([Store.list(T.users), Store.list(T.words)]);
   const users = us.map(x => x.data).filter(a => a && a.u);
   await ensureAdmin(users);

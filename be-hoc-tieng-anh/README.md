@@ -2,7 +2,7 @@
 
 Web học tiếng Anh cho trẻ: 1.095 từ vựng theo chữ cái và 18 chủ đề (số đếm 0–100), 17 hội thoại ngắn, luyện nghe, luyện nói, phiên âm Anh-Mỹ theo ký hiệu toPhonetics (từ điển CMU), tài khoản riêng cho từng bé và báo cáo cho bố mẹ.
 
-- Bản GitHub Pages: https://nguyenlykt305-ops.github.io/be-hoc-tieng-anh/ (lưu trên từng máy, luyện nói bằng micro trên điện thoại, iPad, máy tính)
+- Bản GitHub Pages: https://nguyenlykt305-ops.github.io/be-hoc-tieng-anh/ (luyện nói bằng micro trên điện thoại, iPad, máy tính). Mặc định lưu trên từng máy; nối Firebase thì mọi máy dùng chung tài khoản và tiến độ, xem [deploy/HUONG-DAN-FIREBASE.md](deploy/HUONG-DAN-FIREBASE.md)
 - Bản artifact trên Claude: lưu trong database của artifact, dùng chung giữa các máy (micro chỉ dùng được trên máy tính)
 
 ## Tài khoản mặc định
@@ -20,8 +20,9 @@ Hệ thống luôn có sẵn tài khoản quản trị **admin**, mật khẩu m
 | Thư mục / file | Nội dung |
 |---|---|
 | `index.html`, `manifest.webmanifest`, `icon-*.png` | Bản GitHub Pages đã dựng (đừng sửa tay: dựng lại từ `src/`) |
-| `src/` | Mã nguồn web: `shell.html` (khung trang, CSS), `data.js` (chủ đề, từ, hội thoại), `ipa.js` (từ điển phiên âm), `app.js` (lưu trữ, đăng nhập, phân quyền, giao diện, đọc, nghe, nói, báo cáo) |
+| `src/` | Mã nguồn web: `shell.html` (khung trang, CSS), `data.js` (chủ đề, từ, hội thoại), `ipa.js` (từ điển phiên âm), `app.js` (lưu trữ, đồng bộ, đăng nhập, phân quyền, giao diện, đọc, nghe, nói, báo cáo), `firebase-config.json` (cấu hình Firebase, khi đã tạo) |
 | `tools/` | `chay_tat_ca.sh` (chạy tự động tất cả), `build.js` (dựng web), `dump_content.js`, `build_db.py` (SQLite), `build_oracle.py` (script Oracle), `ipa/` (đổi từ điển CMU sang ký hiệu toPhonetics, kiểm tra phiên âm) |
+| `deploy/` | Hướng dẫn nối Firebase để đồng bộ nhiều máy (`HUONG-DAN-FIREBASE.md`) và quy tắc bảo mật Firestore (`firestore.rules`) |
 | `db/` | Cơ sở dữ liệu SQLite (`be-hoc-tieng-anh.db`, `schema.sql`) và bộ script Oracle (`oracle/`): 20 bảng, 6 view. Xem [db/README.md](db/README.md) |
 | `test/` | Kiểm thử: tài khoản, nghe nói, giao diện iPad/điện thoại, cơ sở dữ liệu, script Oracle tự động |
 | `data/` | Chỗ đặt file sao lưu tải từ web (`sao-luu.json`) để đưa dữ liệu các bé vào bảng. Không đưa lên GitHub |
@@ -57,7 +58,8 @@ Cần Node, Python 3, Google Chrome và Playwright cho Python (`pip3 install pla
 
 ```bash
 python3 test/tai_khoan.py     # admin mặc định, tạo tài khoản, phân quyền, sao lưu (bản Claude giả lập + bản lưu trên máy)
-python3 test/hai_may.py       # dùng trên nhiều máy: báo lỗi rõ, nhận tài khoản từ máy khác
+python3 test/hai_may.py       # dùng trên nhiều máy khi chưa nối Firebase: báo lỗi rõ, nhận tài khoản từ máy khác
+python3 test/dong_bo.py       # đồng bộ nhiều máy qua Firebase (Firebase giả): tạo, đổi mật khẩu, xoá ở một máy áp dụng mọi máy
 python3 test/noi.py           # đọc mẫu sau khi dùng micro, chấm điểm nói, micro trên iPad/iPhone, chọn giọng đọc
 python3 test/giao_dien.py     # điện thoại, iPad dọc/ngang/chia đôi, máy tính
 python3 test/db_check.py      # SQLite + script Oracle (đổi sang SQLite chạy thử, so từng dòng)
